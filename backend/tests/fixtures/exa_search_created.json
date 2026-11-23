@@ -1,0 +1,49 @@
+{
+  "id": "wsearch_test_append",
+  "object": "webset_search",
+  "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+  "status": "created",
+  "query": "UK-headquartered healthtech and digital health scale-ups at Series A to C, growing fast and likely to hire senior finance, technology and commercial leaders",
+  "entity": {
+    "type": "company"
+  },
+  "criteria": [
+    {
+      "description": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+      "successRate": 100
+    },
+    {
+      "description": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+      "successRate": 94.87
+    },
+    {
+      "description": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+      "successRate": 76.92
+    },
+    {
+      "description": "Company has roughly 50 to 500 employees",
+      "successRate": 97.44
+    },
+    {
+      "description": "Company is independent: not acquired by and not a subsidiary of another company",
+      "successRate": 100
+    }
+  ],
+  "count": 30,
+  "maxPeoplePerCompany": null,
+  "behavior": "append",
+  "exclude": [],
+  "scope": [],
+  "progress": {
+    "found": 0,
+    "analyzed": 0,
+    "completion": 0,
+    "timeLeft": null
+  },
+  "recall": null,
+  "metadata": {},
+  "canceledAt": null,
+  "canceledReason": null,
+  "createdAt": "2026-11-21T22:09:37.064Z",
+  "updatedAt": "2026-11-21T22:13:01.335Z"
+}

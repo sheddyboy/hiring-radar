@@ -1,0 +1,26 @@
+# Render blueprint for the free hosted demo. Secrets are set in the Render
+# dashboard (sync: false), never here. See backend/README.md, "Hosting the demo".
+services:
+  - type: web
+    name: hiring-radar-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: ENV
+        value: production
+      - key: DEMO_MODE
+        value: replay
+      - key: PHOENIX_ENABLED
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_DIRECT
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

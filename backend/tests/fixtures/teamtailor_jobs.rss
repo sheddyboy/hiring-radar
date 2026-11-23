@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>Sokin</title>
+    <description>Job Opportunities</description>
+    <link>https://sokin.teamtailor.com/jobs</link>
+    <item>
+      <title>Senior Programme Manager - Global Licensing</title>
+      <description>&lt;p&gt;&lt;span&gt;We are looking for an ambitious, experienced Senior Programme Manager to join our team.&lt;/span&gt;&lt;/p&gt;</description>
+      <pubDate>Fri, 06 Nov 2026 23:04:27 +0000</pubDate>
+      <link>https://careers.sokin.com/jobs/8684786-senior-programme-manager-global-licensing</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>15e9f81c-f053-44b4-a936-a7c8d1a13622</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name>London</tt:name>
+          <tt:address>15 Bonhill Street</tt:address>
+          <tt:zip>EC2A 4DN</tt:zip>
+          <tt:city>London</tt:city>
+          <tt:country>United Kingdom</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Technology</tt:department>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Senior Product Manager - Stablecoins</title>
+      <description>&lt;p&gt;&lt;span&gt;&lt;strong&gt;Reports to: &lt;/strong&gt;Product Director&lt;/span&gt;&lt;/p&gt;</description>
+      <pubDate>Tue, 03 Nov 2026 14:40:37 +0000</pubDate>
+      <link>https://careers.sokin.com/jobs/8659510-senior-product-manager-stablecoins</link>
+      <remoteStatus>hybrid</remoteStatus>
+      <guid>4a5a86f9-fbcf-4e96-920c-c28b9cd7df3a</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Medellin</tt:city>
+          <tt:country>Colombia</tt:country>
+        </tt:location>
+        <tt:location>
+          <tt:name>Mexico City</tt:name>
+          <tt:address/>
+          <tt:zip/>
+          <tt:city>Mexico City</tt:city>
+          <tt:country>Mexico</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Product</tt:department>
+      <tt:role/>
+    </item>
+    <item>
+      <title>Head of Finance</title>
+      <description>&lt;p&gt;Lead finance.&lt;/p&gt;</description>
+      <pubDate>Mon, 02 Nov 2026 09:00:00 +0000</pubDate>
+      <link>https://careers.sokin.com/jobs/8650000-head-of-finance</link>
+      <remoteStatus>fully</remoteStatus>
+      <guid>0b7c1f2e-4d5a-4e6b-9c8d-7e6f5a4b3c2d</guid>
+      <tt:locations/>
+      <tt:department/>
+      <tt:role/>
+    </item>
+  </channel>
+</rss>

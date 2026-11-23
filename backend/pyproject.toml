@@ -1,0 +1,38 @@
+[project]
+name = "hiring-radar"
+version = "0.1.0"
+description = "Hiring Radar API and worker"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "alembic>=1.20.1",
+    "arize-phoenix-otel>=0.17.2",
+    "asyncpg>=0.32.0",
+    "fastapi[standard]>=0.162.0",
+    "httpx>=0.28.1",
+    "langchain-openai>=1.7.4",
+    "openinference-instrumentation-langchain>=0.1.82",
+    "pydantic-settings>=2.16.2",
+    "pyjwt[crypto]>=2.15.1",
+    "sqlalchemy[asyncio]>=2.1.8",
+    "tldextract>=5.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1.post1",
+    "ruff>=0.17.4",
+]
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

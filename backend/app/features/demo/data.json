@@ -1,0 +1,2026 @@
+{
+  "org_settings": {
+    "discovery_frequency": "manual",
+    "refresh_frequency": "daily",
+    "run_time": "07:00",
+    "weekly_day": 0,
+    "exa_monthly_budget_dollars": 15
+  },
+  "templates": [
+    {
+      "name": "UK fintech scale-ups",
+      "criteria": {
+        "description": "UK fintech scale-ups, Series B to D, that may need senior finance and operations leaders",
+        "sectors": [
+          "Fintech",
+          "Payments",
+          "Lending"
+        ],
+        "locations": [
+          "United Kingdom"
+        ],
+        "funding_stages": [
+          "Series B",
+          "Series C",
+          "Series D"
+        ],
+        "target_roles": [
+          "Chief Financial Officer",
+          "Chief Operating Officer",
+          "VP Finance"
+        ],
+        "seniority_levels": [
+          "director",
+          "vp",
+          "executive"
+        ]
+      }
+    }
+  ],
+  "exclusions": [
+    {
+      "kind": "domain",
+      "value": "harbourline.example",
+      "category": "client",
+      "reason": "Existing client"
+    },
+    {
+      "kind": "company",
+      "value": "Pinecrest Analytics",
+      "category": "live_assignment",
+      "reason": "Live CFO search"
+    },
+    {
+      "kind": "domain",
+      "value": "silverbirch.example",
+      "category": "do_not_contact",
+      "reason": "Asked not to be contacted"
+    },
+    {
+      "kind": "domain",
+      "value": "crownhill.example",
+      "category": "restricted",
+      "reason": "Off-limits agreement until 2027"
+    }
+  ],
+  "projects": [
+    {
+      "key": "fintech",
+      "name": "UK fintech scale-ups: finance and operations leaders",
+      "days_ago": 34,
+      "target_volume": 100,
+      "criteria": {
+        "description": "UK fintech scale-ups, Series B to D, likely to hire a CFO, COO or VP Finance in the next six months",
+        "sectors": [
+          "Fintech",
+          "Payments",
+          "Lending",
+          "Insurtech"
+        ],
+        "locations": [
+          "United Kingdom"
+        ],
+        "regions": [
+          "London",
+          "Manchester",
+          "Edinburgh"
+        ],
+        "company_sizes": [
+          "51-200 employees",
+          "201-500 employees",
+          "501-1000 employees"
+        ],
+        "funding_stages": [
+          "Series B",
+          "Series C",
+          "Series D"
+        ],
+        "growth_signals": [
+          "recent funding",
+          "new markets"
+        ],
+        "target_roles": [
+          "Chief Financial Officer",
+          "Chief Operating Officer",
+          "VP Finance",
+          "Head of Finance"
+        ],
+        "exclude_role_keywords": [
+          "Assistant",
+          "Intern"
+        ],
+        "seniority_levels": [
+          "director",
+          "vp",
+          "executive"
+        ],
+        "example_companies": [
+          "Northwind Pay",
+          "Tallyhawk"
+        ]
+      }
+    },
+    {
+      "key": "healthtech",
+      "name": "Healthtech Series A to C: engineering and product leaders",
+      "days_ago": 21,
+      "target_volume": 60,
+      "criteria": {
+        "description": "UK healthtech companies, Series A to C, building engineering and product leadership teams",
+        "sectors": [
+          "Healthtech",
+          "Digital health",
+          "Diagnostics"
+        ],
+        "locations": [
+          "United Kingdom"
+        ],
+        "regions": [
+          "London",
+          "Cambridge",
+          "Oxford"
+        ],
+        "funding_stages": [
+          "Series A",
+          "Series B",
+          "Series C"
+        ],
+        "target_roles": [
+          "VP Engineering",
+          "Chief Technology Officer",
+          "Head of Product",
+          "Chief Product Officer"
+        ],
+        "seniority_levels": [
+          "director",
+          "vp",
+          "executive"
+        ]
+      }
+    },
+    {
+      "key": "climate",
+      "name": "UK climate tech: commercial leaders",
+      "days_ago": 12,
+      "target_volume": 50,
+      "criteria": {
+        "description": "UK climate and energy tech companies scaling sales, likely to hire commercial leaders",
+        "sectors": [
+          "Climate tech",
+          "Energy",
+          "Clean tech"
+        ],
+        "locations": [
+          "United Kingdom"
+        ],
+        "funding_stages": [
+          "Series A",
+          "Series B",
+          "Series C"
+        ],
+        "target_roles": [
+          "Chief Revenue Officer",
+          "VP Sales",
+          "Commercial Director",
+          "Head of Partnerships"
+        ],
+        "seniority_levels": [
+          "director",
+          "vp",
+          "executive"
+        ]
+      }
+    }
+  ],
+  "companies": [
+    {
+      "key": "northwind",
+      "name": "Northwind Pay",
+      "domain": "northwindpay.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Payments",
+      "summary": "Payment infrastructure for UK marketplaces: payouts, card acceptance and split payments through one API.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Raised a $90m Series C led by growth investors",
+      "funding_days_ago": 70,
+      "geographies": [
+        "United Kingdom",
+        "Ireland",
+        "Netherlands"
+      ],
+      "ats": "greenhouse",
+      "aliases": [
+        {
+          "domain": "northwind.example",
+          "kind": "brand"
+        }
+      ],
+      "links": {
+        "fintech": {
+          "status": "priority",
+          "fit": 91,
+          "added_by": "ai",
+          "reasons": [
+            "London payments infrastructure with a recent Series C, matching sector, location and stage.",
+            "Expansion into the Netherlands points to senior finance hires for a multi-entity group."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Financial Officer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 6,
+          "status": "verified_live",
+          "extract": "We are looking for our first CFO to lead finance, treasury and investor relations as we scale across Europe.",
+          "scores": {
+            "fintech": {
+              "score": 94,
+              "own_role": true,
+              "review": "reviewed",
+              "why": "First CFO hire after a Series C: exactly the senior finance role the project targets."
+            }
+          }
+        },
+        {
+          "title": "VP Finance, Europe",
+          "location": "Amsterdam",
+          "workplace": "hybrid",
+          "days": 11,
+          "status": "verified_live",
+          "extract": "Build the finance function for our new Dutch entity and lead statutory reporting across the EU.",
+          "scores": {
+            "fintech": {
+              "score": 72,
+              "why": "Senior finance role, but based in Amsterdam rather than the UK."
+            }
+          }
+        },
+        {
+          "title": "Senior Backend Engineer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 3,
+          "status": "verified_live",
+          "extract": "Work on our payouts engine in Go and Postgres.",
+          "scores": {
+            "fintech": {
+              "score": 18,
+              "why": "Engineering role outside the project's finance and operations targets."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 70,
+          "summary": "Northwind Pay raised a $90m Series C to expand across Europe.",
+          "site": "fintechwire.example"
+        },
+        {
+          "kind": "expansion",
+          "days": 40,
+          "summary": "Northwind Pay opened an Amsterdam office to serve Dutch marketplaces.",
+          "site": "fintechwire.example"
+        },
+        {
+          "kind": "leadership_hire",
+          "days": 18,
+          "summary": "Northwind Pay's interim CFO is stepping down once a permanent CFO is found.",
+          "site": "citydesk.example"
+        }
+      ]
+    },
+    {
+      "key": "ledgerline",
+      "name": "Ledgerline",
+      "domain": "ledgerline.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Lending",
+      "summary": "Working capital loans for UK manufacturers, priced from live accounting data.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B and a new debt facility for its loan book",
+      "funding_days_ago": 120,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "ashby",
+      "links": {
+        "fintech": {
+          "status": "monitoring",
+          "fit": 82,
+          "added_by": "ai",
+          "reasons": [
+            "SME lender in London at Series B, inside the project's sectors and stage.",
+            "A new debt facility often brings a treasury or CFO hire."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Head of Finance",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 9,
+          "status": "verified_live",
+          "extract": "Own month-end, FP&A and lender reporting for our growing loan book.",
+          "scores": {
+            "fintech": {
+              "score": 81,
+              "why": "Head of Finance at a Series B lender: a target role at the right level."
+            }
+          }
+        },
+        {
+          "title": "Credit Risk Manager",
+          "location": "London",
+          "workplace": "onsite",
+          "days": 27,
+          "status": "closed",
+          "extract": "Assess applications from manufacturing businesses.",
+          "scores": {
+            "fintech": {
+              "score": 41,
+              "review": "dismissed",
+              "why": "Risk role below the seniority the project targets."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 120,
+          "summary": "Ledgerline closed a Series B and a debt facility to grow lending.",
+          "site": "fintechwire.example"
+        }
+      ]
+    },
+    {
+      "key": "brightvault",
+      "name": "Brightvault",
+      "domain": "brightvault.example",
+      "hq_location": "Manchester, United Kingdom",
+      "sector": "Fintech",
+      "summary": "A savings and investing app for first-time savers, with over a million accounts.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C to launch investing products",
+      "funding_days_ago": 200,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "lever",
+      "links": {
+        "fintech": {
+          "status": "monitoring",
+          "fit": 77,
+          "added_by": "ai",
+          "reasons": [
+            "Manchester consumer fintech at Series C, inside sector, region and stage.",
+            "Launching regulated investing products suggests a senior operations hire."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Operating Officer",
+          "location": "Manchester",
+          "workplace": "hybrid",
+          "days": 14,
+          "status": "verified_live",
+          "extract": "Lead operations, customer service and our regulated investing launch.",
+          "scores": {
+            "fintech": {
+              "score": 89,
+              "review": "reviewed",
+              "why": "COO at a Series C fintech in a target region: a strong search assignment."
+            }
+          }
+        },
+        {
+          "title": "Head of Compliance",
+          "location": "Manchester",
+          "workplace": "hybrid",
+          "days": 30,
+          "status": "verified_live",
+          "extract": "Own our FCA relationship as we add investing products.",
+          "scores": {
+            "fintech": {
+              "score": 58,
+              "why": "Senior hire, but compliance sits outside the target roles."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "product_launch",
+          "days": 25,
+          "summary": "Brightvault launched stocks and shares ISAs for its savers.",
+          "site": "citydesk.example"
+        },
+        {
+          "kind": "headcount_growth",
+          "days": 12,
+          "summary": "Brightvault plans to grow its Manchester team by 80 people this year.",
+          "site": "northernbiz.example"
+        }
+      ]
+    },
+    {
+      "key": "quaypoint",
+      "name": "Quaypoint Capital",
+      "domain": "quaypoint.example",
+      "hq_location": "Edinburgh, United Kingdom",
+      "sector": "Lending",
+      "summary": "Revenue-based finance for UK software companies.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B from fintech investors",
+      "funding_days_ago": 300,
+      "geographies": [
+        "United Kingdom",
+        "Ireland"
+      ],
+      "ats": "workable",
+      "links": {
+        "fintech": {
+          "status": "new",
+          "fit": 74,
+          "added_by": "ai",
+          "reasons": [
+            "Edinburgh lender at Series B, matching sector, region and stage."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Finance",
+          "location": "Edinburgh",
+          "workplace": "hybrid",
+          "days": 5,
+          "status": "verified_live",
+          "extract": "Lead finance and funding-line reporting as we prepare for our next raise.",
+          "scores": {
+            "fintech": {
+              "score": 86,
+              "why": "VP Finance ahead of a raise: a target role at a target company."
+            }
+          }
+        }
+      ],
+      "signals": []
+    },
+    {
+      "key": "fernbank",
+      "name": "Fernbank Money",
+      "domain": "fernbank.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Fintech",
+      "summary": "Embedded current accounts that retailers offer to their own customers.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 150,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "teamtailor",
+      "links": {
+        "fintech": {
+          "status": "new",
+          "fit": 61,
+          "added_by": "ai",
+          "reasons": [
+            "London embedded finance company, but at Series A, earlier than the project's stage."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Finance Manager",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 8,
+          "status": "verified_live",
+          "extract": "Run month-end and payroll for a team of 90.",
+          "scores": {
+            "fintech": {
+              "score": 33,
+              "why": "Mid-level finance role, below the target seniority."
+            }
+          }
+        }
+      ],
+      "signals": []
+    },
+    {
+      "key": "tallyhawk",
+      "name": "Tallyhawk",
+      "domain": "tallyhawk.example",
+      "hq_location": "Bristol, United Kingdom",
+      "sector": "Fintech",
+      "summary": "Spend management and corporate cards for mid-sized UK businesses.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B extension",
+      "funding_days_ago": 45,
+      "geographies": [
+        "United Kingdom",
+        "Germany"
+      ],
+      "ats": "greenhouse",
+      "links": {
+        "fintech": {
+          "status": "priority",
+          "fit": 88,
+          "added_by": "user",
+          "reasons": [
+            "Bristol spend management company at Series B, named as an example company in the brief.",
+            "Entering Germany usually needs a senior operations leader."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Operating Officer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 4,
+          "status": "verified_live",
+          "extract": "Scale operations across the UK and Germany and lead our partnerships with card issuers.",
+          "scores": {
+            "fintech": {
+              "score": 92,
+              "own_role": true,
+              "why": "COO at a priority company entering a new market."
+            }
+          }
+        },
+        {
+          "title": "Financial Controller",
+          "location": "Bristol",
+          "workplace": "onsite",
+          "days": 16,
+          "status": "verified_live",
+          "extract": "Own statutory accounts for UK and German entities.",
+          "scores": {
+            "fintech": {
+              "score": 63,
+              "why": "Senior finance role, one level below the target roles."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 45,
+          "summary": "Tallyhawk extended its Series B to fund a German launch.",
+          "site": "fintechwire.example"
+        },
+        {
+          "kind": "expansion",
+          "days": 20,
+          "summary": "Tallyhawk opened a Berlin office.",
+          "site": "eurotech.example"
+        }
+      ]
+    },
+    {
+      "key": "corvid",
+      "name": "Corvid Payments",
+      "domain": "corvidpay.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Payments",
+      "summary": "Cross-border business payments and FX for importers and exporters.",
+      "size_band": "501-1000 employees",
+      "funding_stage": "Series D",
+      "funding_note": "Series D",
+      "funding_days_ago": 400,
+      "geographies": [
+        "United Kingdom",
+        "Singapore",
+        "United States"
+      ],
+      "ats": "ashby",
+      "links": {
+        "fintech": {
+          "status": "monitoring",
+          "fit": 70,
+          "added_by": "ai",
+          "reasons": [
+            "London payments company at Series D, at the top of the project's stage range."
+          ],
+          "flags": [
+            {
+              "code": "funding_stage_conflict",
+              "detail": "Exa's funding check passed, but its funding stage is Private equity backed",
+              "values": {
+                "exa_check": "The company announced a Series D; a later report describes a private equity investment.",
+                "funding_stage": "Private equity backed"
+              },
+              "source_urls": [
+                "https://corvidpay.example/news/series-d",
+                "https://citydesk.example/corvid-investment"
+              ]
+            }
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Finance, Treasury",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 22,
+          "status": "verified_live",
+          "extract": "Lead treasury, FX exposure and banking partners across three regions.",
+          "scores": {
+            "fintech": {
+              "score": 79,
+              "why": "VP-level finance role at a large payments company."
+            }
+          }
+        },
+        {
+          "title": "Head of Finance Operations",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 2,
+          "status": "possibly_live",
+          "source": "search",
+          "site": "jobsboard.example",
+          "extract": "Found on a job board: lead finance operations for a cross-border payments firm.",
+          "scores": {
+            "fintech": {
+              "score": 71,
+              "why": "Director-level finance role; found by web search, not yet on the company's own board."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "acquisition",
+          "days": 60,
+          "summary": "Corvid Payments acquired a Singapore FX broker.",
+          "site": "asiapay.example"
+        }
+      ]
+    },
+    {
+      "key": "oakhollow",
+      "name": "Oakhollow Credit",
+      "domain": "oakhollow.example",
+      "hq_location": "Leeds, United Kingdom",
+      "sector": "Lending",
+      "summary": "Car finance through dealerships in the north of England.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Private equity backed",
+      "funding_note": "Owned by a private equity firm",
+      "funding_days_ago": null,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": null,
+      "links": {
+        "fintech": {
+          "status": "archived",
+          "fit": 52,
+          "added_by": "ai",
+          "reasons": [
+            "Lender in Leeds, but private equity backed rather than venture funded."
+          ]
+        }
+      },
+      "vacancies": [],
+      "signals": []
+    },
+    {
+      "key": "pennant",
+      "name": "Pennant Insure",
+      "domain": "pennant.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Insurtech",
+      "summary": "Insurance for freelancers and small businesses, sold through accounting apps.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 240,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "lever",
+      "links": {
+        "fintech": {
+          "status": "researching",
+          "fit": 73,
+          "added_by": "ai",
+          "reasons": [
+            "London insurtech at Series B; insurtech is one of the project's sectors."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Financial Officer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 35,
+          "status": "closed",
+          "extract": "Lead finance through our next funding round.",
+          "scores": {
+            "fintech": {
+              "score": 90,
+              "review": "reviewed",
+              "why": "CFO at a Series B insurtech; the role has since closed."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "leadership_hire",
+          "days": 15,
+          "summary": "Pennant Insure appointed a new Chief Financial Officer.",
+          "site": "citydesk.example"
+        }
+      ]
+    },
+    {
+      "key": "carbonfold",
+      "name": "Carbonfold",
+      "domain": "carbonfold.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Climate tech",
+      "summary": "Carbon accounting software for banks and their business customers.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 90,
+      "geographies": [
+        "United Kingdom",
+        "France"
+      ],
+      "ats": "lever",
+      "links": {
+        "climate": {
+          "status": "monitoring",
+          "fit": 84,
+          "added_by": "ai",
+          "reasons": [
+            "London climate software at Series A, selling to banks: a strong commercial-hire profile."
+          ]
+        },
+        "fintech": {
+          "status": "new",
+          "fit": 55,
+          "added_by": "ai",
+          "reasons": [
+            "Sells to banks, but is a climate software company rather than a fintech."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Sales, Financial Services",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 7,
+          "status": "verified_live",
+          "extract": "Build our sales team selling to UK and French banks.",
+          "scores": {
+            "climate": {
+              "score": 90,
+              "why": "VP Sales at a climate company selling into banks."
+            },
+            "fintech": {
+              "score": 38,
+              "why": "Commercial role outside the fintech project's finance targets."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 90,
+          "summary": "Carbonfold raised a Series A to expand into France.",
+          "site": "greenbiz.example"
+        }
+      ]
+    },
+    {
+      "key": "lumen",
+      "name": "Lumen Clinic",
+      "domain": "lumenclinic.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Digital health",
+      "summary": "Virtual GP and specialist appointments for employers' health plans.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 55,
+      "geographies": [
+        "United Kingdom",
+        "Ireland"
+      ],
+      "ats": "ashby",
+      "links": {
+        "healthtech": {
+          "status": "priority",
+          "fit": 90,
+          "added_by": "ai",
+          "reasons": [
+            "London digital health company at Series B, matching sector, region and stage.",
+            "A new specialist product line suggests engineering leadership hires."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Engineering",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 5,
+          "status": "verified_live",
+          "extract": "Lead four product teams building our clinician and patient apps.",
+          "scores": {
+            "healthtech": {
+              "score": 93,
+              "own_role": true,
+              "review": "reviewed",
+              "why": "VP Engineering at a priority Series B healthtech."
+            }
+          }
+        },
+        {
+          "title": "Head of Product, Specialist Care",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 10,
+          "status": "verified_live",
+          "extract": "Own the roadmap for our new specialist referrals product.",
+          "scores": {
+            "healthtech": {
+              "score": 84,
+              "why": "Head of Product for a new product line: a target role."
+            }
+          }
+        },
+        {
+          "title": "Clinical Operations Lead",
+          "location": "London",
+          "workplace": "onsite",
+          "days": 19,
+          "status": "verified_live",
+          "extract": "Coordinate our clinician rota and quality reviews.",
+          "scores": {
+            "healthtech": {
+              "score": 29,
+              "why": "Operations role outside the engineering and product targets."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 55,
+          "summary": "Lumen Clinic raised a Series B to add specialist care.",
+          "site": "healthwire.example"
+        },
+        {
+          "kind": "product_launch",
+          "days": 24,
+          "summary": "Lumen Clinic launched specialist referrals for employers.",
+          "site": "healthwire.example"
+        },
+        {
+          "kind": "leadership_hire",
+          "days": 9,
+          "summary": "Lumen Clinic's founding CTO moved to an advisory role.",
+          "site": "healthwire.example"
+        }
+      ]
+    },
+    {
+      "key": "cardiola",
+      "name": "Cardiola",
+      "domain": "cardiola.example",
+      "hq_location": "Cambridge, United Kingdom",
+      "sector": "Diagnostics",
+      "summary": "AI-assisted ECG analysis for NHS trusts and private clinics.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 180,
+      "geographies": [
+        "United Kingdom",
+        "Germany"
+      ],
+      "ats": "greenhouse",
+      "links": {
+        "healthtech": {
+          "status": "monitoring",
+          "fit": 85,
+          "added_by": "ai",
+          "reasons": [
+            "Cambridge diagnostics company at Series B, inside sector, region and stage."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Technology Officer",
+          "location": "Cambridge",
+          "workplace": "hybrid",
+          "days": 13,
+          "status": "verified_live",
+          "extract": "Lead engineering, data science and our regulatory software process.",
+          "scores": {
+            "healthtech": {
+              "score": 95,
+              "review": "reviewed",
+              "why": "CTO at a Series B diagnostics company in a target region."
+            }
+          }
+        },
+        {
+          "title": "Senior ML Engineer",
+          "location": "Cambridge",
+          "workplace": "hybrid",
+          "days": 6,
+          "status": "verified_live",
+          "extract": "Train and validate ECG models.",
+          "scores": {
+            "healthtech": {
+              "score": 37,
+              "why": "Individual contributor role, below the target seniority."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "expansion",
+          "days": 33,
+          "summary": "Cardiola began selling to clinics in Germany.",
+          "site": "medtechnews.example"
+        }
+      ]
+    },
+    {
+      "key": "tidewell",
+      "name": "Tidewell Health",
+      "domain": "tidewell.example",
+      "hq_location": "Manchester, United Kingdom",
+      "sector": "Healthtech",
+      "summary": "Software that schedules and records home care visits for care providers.",
+      "size_band": "501-1000 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C",
+      "funding_days_ago": 260,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "teamtailor",
+      "links": {
+        "healthtech": {
+          "status": "monitoring",
+          "fit": 79,
+          "added_by": "ai",
+          "reasons": [
+            "Manchester healthtech at Series C; outside the named regions but in the UK."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Product Officer",
+          "location": "Manchester",
+          "workplace": "hybrid",
+          "days": 17,
+          "status": "verified_live",
+          "extract": "Lead product across our scheduling, records and family apps.",
+          "scores": {
+            "healthtech": {
+              "score": 88,
+              "why": "CPO at a Series C healthtech."
+            }
+          }
+        },
+        {
+          "title": "Engineering Manager",
+          "location": "Remote, UK",
+          "workplace": "remote",
+          "days": 28,
+          "status": "closed",
+          "extract": "Lead our mobile team.",
+          "scores": {
+            "healthtech": {
+              "score": 52,
+              "why": "Manager role, one level below the targets; now closed."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "restructuring",
+          "days": 50,
+          "summary": "Tidewell Health merged its two product teams under one leader.",
+          "site": "northernbiz.example"
+        }
+      ]
+    },
+    {
+      "key": "medisync",
+      "name": "Medisync Labs",
+      "domain": "medisync.example",
+      "hq_location": "Oxford, United Kingdom",
+      "sector": "Healthtech",
+      "summary": "Clinical trial data capture for university hospitals.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 100,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "workable",
+      "links": {
+        "healthtech": {
+          "status": "new",
+          "fit": 76,
+          "added_by": "ai",
+          "reasons": [
+            "Oxford healthtech at Series A, matching region and stage."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Head of Engineering",
+          "location": "Oxford",
+          "workplace": "hybrid",
+          "days": 3,
+          "status": "verified_live",
+          "extract": "Grow our engineering team from 12 to 30.",
+          "scores": {
+            "healthtech": {
+              "score": 83,
+              "why": "Head of Engineering scaling a team at Series A."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "headcount_growth",
+          "days": 14,
+          "summary": "Medisync Labs plans to more than double its engineering team.",
+          "site": "healthwire.example"
+        }
+      ]
+    },
+    {
+      "key": "kindred",
+      "name": "Kindred Pharmacy",
+      "domain": "kindredrx.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Digital health",
+      "summary": "An online pharmacy for repeat prescriptions, delivered next day.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 330,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "lever",
+      "links": {
+        "healthtech": {
+          "status": "new",
+          "fit": 68,
+          "added_by": "user",
+          "reasons": [
+            "Added by a consultant: London digital health at Series B."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Head of Product",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 26,
+          "status": "verified_live",
+          "extract": "Own the prescription ordering experience.",
+          "scores": {
+            "healthtech": {
+              "score": 80,
+              "why": "Head of Product at a Series B digital health company."
+            }
+          }
+        },
+        {
+          "title": "Head of Product (via agency)",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 20,
+          "status": "possibly_live",
+          "source": "search",
+          "site": "apexrecruit.example",
+          "agency": true,
+          "extract": "Our client, a fast-growing online pharmacy, seeks a Head of Product.",
+          "scores": {
+            "healthtech": {
+              "score": 0,
+              "why": "Advert from a recruitment agency."
+            }
+          }
+        }
+      ],
+      "signals": []
+    },
+    {
+      "key": "halden",
+      "name": "Halden Bio",
+      "domain": "haldenbio.example",
+      "hq_location": "Cambridge, United Kingdom",
+      "sector": "Healthtech",
+      "summary": "Genomic testing that helps oncologists choose treatments.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 75,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": null,
+      "links": {
+        "healthtech": {
+          "status": "researching",
+          "fit": 72,
+          "added_by": "ai",
+          "reasons": [
+            "Cambridge genomics company at Series A; no jobs board found yet."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Software Engineering",
+          "location": "Cambridge",
+          "workplace": "hybrid",
+          "days": 8,
+          "status": "unverified",
+          "source": "search",
+          "site": "jobsboard.example",
+          "extract": "Found on a job board: lead software for a genomics testing company.",
+          "scores": {
+            "healthtech": {
+              "score": 78,
+              "why": "Target role found by web search; not confirmed on the company's own site."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 75,
+          "summary": "Halden Bio raised a Series A to build its testing lab.",
+          "site": "medtechnews.example"
+        }
+      ]
+    },
+    {
+      "key": "gridspring",
+      "name": "Gridspring",
+      "domain": "gridspring.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Energy",
+      "summary": "Software that lets battery and solar owners trade flexibility with grid operators.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 65,
+      "geographies": [
+        "United Kingdom",
+        "Spain",
+        "Australia"
+      ],
+      "ats": "ashby",
+      "links": {
+        "climate": {
+          "status": "priority",
+          "fit": 92,
+          "added_by": "ai",
+          "reasons": [
+            "London energy software at Series B entering new markets.",
+            "Three new countries in a year usually means a senior commercial hire."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Chief Revenue Officer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 4,
+          "status": "verified_live",
+          "extract": "Lead sales, partnerships and customer success across four markets.",
+          "scores": {
+            "climate": {
+              "score": 96,
+              "own_role": true,
+              "review": "reviewed",
+              "why": "CRO at a priority company expanding abroad."
+            }
+          }
+        },
+        {
+          "title": "Head of Partnerships, Spain",
+          "location": "Madrid",
+          "workplace": "hybrid",
+          "days": 15,
+          "status": "verified_live",
+          "extract": "Sign partnerships with Spanish energy retailers.",
+          "scores": {
+            "climate": {
+              "score": 66,
+              "why": "Target role, but based in Spain."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "funding",
+          "days": 65,
+          "summary": "Gridspring raised a Series B to expand into Spain and Australia.",
+          "site": "greenbiz.example"
+        },
+        {
+          "kind": "expansion",
+          "days": 30,
+          "summary": "Gridspring opened a Madrid office.",
+          "site": "eurotech.example"
+        }
+      ]
+    },
+    {
+      "key": "solace",
+      "name": "Solace Heat",
+      "domain": "solaceheat.example",
+      "hq_location": "Glasgow, United Kingdom",
+      "sector": "Clean tech",
+      "summary": "Heat pump installation and financing for homeowners.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C",
+      "funding_days_ago": 140,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "greenhouse",
+      "links": {
+        "climate": {
+          "status": "monitoring",
+          "fit": 81,
+          "added_by": "ai",
+          "reasons": [
+            "Glasgow clean tech at Series C with a consumer sales team."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Commercial Director",
+          "location": "Glasgow",
+          "workplace": "onsite",
+          "days": 12,
+          "status": "verified_live",
+          "extract": "Lead our installer network and housing association sales.",
+          "scores": {
+            "climate": {
+              "score": 85,
+              "why": "Commercial Director at a Series C clean tech company."
+            }
+          }
+        },
+        {
+          "title": "Sales Development Representative",
+          "location": "Glasgow",
+          "workplace": "onsite",
+          "days": 2,
+          "status": "verified_live",
+          "extract": "Book surveys with homeowners.",
+          "scores": {
+            "climate": {
+              "score": 8,
+              "why": "Junior sales role."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "headcount_growth",
+          "days": 22,
+          "summary": "Solace Heat plans to train 200 new installers this year.",
+          "site": "greenbiz.example"
+        }
+      ]
+    },
+    {
+      "key": "voltaire",
+      "name": "Voltaire Fleet",
+      "domain": "voltairefleet.example",
+      "hq_location": "Birmingham, United Kingdom",
+      "sector": "Energy",
+      "summary": "Charging hardware and software for van and lorry fleets.",
+      "size_band": "501-1000 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C",
+      "funding_days_ago": 210,
+      "geographies": [
+        "United Kingdom",
+        "Germany"
+      ],
+      "ats": "workable",
+      "links": {
+        "climate": {
+          "status": "new",
+          "fit": 75,
+          "added_by": "ai",
+          "reasons": [
+            "Birmingham fleet charging company at Series C."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "VP Sales, Fleet",
+          "location": "Birmingham",
+          "workplace": "hybrid",
+          "days": 9,
+          "status": "verified_live",
+          "extract": "Win contracts with logistics and delivery fleets.",
+          "scores": {
+            "climate": {
+              "score": 87,
+              "why": "VP Sales at a Series C energy company."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "other",
+          "days": 40,
+          "summary": "Voltaire Fleet won a contract to electrify a national parcel fleet.",
+          "site": "fleetnews.example"
+        }
+      ]
+    },
+    {
+      "key": "mossbank",
+      "name": "Mossbank Materials",
+      "domain": "mossbank.example",
+      "hq_location": "Sheffield, United Kingdom",
+      "sector": "Clean tech",
+      "summary": "Low-carbon cement made from industrial waste.",
+      "size_band": "11-50 employees",
+      "funding_stage": "Seed",
+      "funding_note": "Seed round",
+      "funding_days_ago": 110,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": null,
+      "links": {
+        "climate": {
+          "status": "new",
+          "fit": 58,
+          "added_by": "ai",
+          "reasons": [
+            "Sheffield clean tech, but at seed, earlier than the project's stage."
+          ]
+        }
+      },
+      "vacancies": [],
+      "signals": []
+    },
+    {
+      "key": "brightwater",
+      "name": "Brightwater Hydro",
+      "domain": "brightwater.example",
+      "hq_location": "Aberdeen, United Kingdom",
+      "sector": "Energy",
+      "summary": "Electrolysers that turn offshore wind into hydrogen.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 160,
+      "geographies": [
+        "United Kingdom",
+        "Norway"
+      ],
+      "ats": "teamtailor",
+      "links": {
+        "climate": {
+          "status": "monitoring",
+          "fit": 78,
+          "added_by": "ai",
+          "reasons": [
+            "Aberdeen hydrogen company at Series B moving to commercial projects."
+          ]
+        }
+      },
+      "vacancies": [
+        {
+          "title": "Head of Business Development",
+          "location": "Aberdeen",
+          "workplace": "hybrid",
+          "days": 18,
+          "status": "verified_live",
+          "extract": "Win our first commercial hydrogen projects in the North Sea.",
+          "scores": {
+            "climate": {
+              "score": 82,
+              "why": "Senior commercial role at a company moving to sales."
+            }
+          }
+        }
+      ],
+      "signals": [
+        {
+          "kind": "other",
+          "days": 35,
+          "summary": "Brightwater Hydro signed its first commercial supply agreement.",
+          "site": "energydesk.example"
+        }
+      ]
+    }
+  ],
+  "research": {
+    "company": "lumen",
+    "project": "healthtech",
+    "days": 3,
+    "effort": "medium",
+    "notes": {
+      "overview": "Lumen Clinic runs virtual GP and specialist appointments that employers offer through their health plans. It is based in London and serves the UK and Ireland.",
+      "ownership": "Independent, venture backed",
+      "funding": [
+        {
+          "round": "Series B",
+          "date": null,
+          "amount": "£32m",
+          "url": "https://healthwire.example/lumen-clinic-series-b"
+        },
+        {
+          "round": "Series A",
+          "date": null,
+          "amount": "£9m",
+          "url": "https://lumenclinic.example/news"
+        }
+      ],
+      "recent_developments": [
+        {
+          "summary": "Launched specialist referrals for employers, starting with dermatology and physiotherapy.",
+          "date": null,
+          "url": "https://lumenclinic.example/news/specialist-referrals"
+        },
+        {
+          "summary": "Began serving employers in Ireland.",
+          "date": null,
+          "url": "https://lumenclinic.example/news"
+        }
+      ],
+      "leadership_changes": [
+        {
+          "role": "Chief Technology Officer",
+          "change": "left",
+          "date": null,
+          "url": "https://healthwire.example/lumen-cto-advisory"
+        },
+        {
+          "role": "Chief Medical Officer",
+          "change": "joined",
+          "date": null,
+          "url": "https://lumenclinic.example/about/leadership"
+        }
+      ],
+      "hiring_signals": [
+        {
+          "summary": "The careers page lists a VP Engineering and a Head of Product for specialist care.",
+          "date": null,
+          "url": "https://lumenclinic.example/careers"
+        }
+      ],
+      "bd_angle": "Fresh Series B money, a new specialist product and a departing founding CTO point to senior engineering and product hires in the next few months.",
+      "open_questions": [
+        "Whether the CTO role will be replaced or covered by the new VP Engineering."
+      ]
+    }
+  },
+  "runs": [
+    {
+      "kind": "discovery",
+      "project": "fintech",
+      "days": 33,
+      "minutes": 9,
+      "status": "done",
+      "events": [
+        "Planned an Exa search with 5 criteria",
+        "Exa found 10 of 10, 412 analysed, about $0.42 so far (cap $3.00)",
+        "9 of 10 companies passed our checks",
+        "Saved 9 companies"
+      ],
+      "stats": {
+        "target": 10,
+        "count": 10,
+        "exa_found": 10,
+        "exa_analyzed": 412,
+        "saved": 9,
+        "new_companies": 9,
+        "scored": 9,
+        "below_threshold": 1,
+        "flagged": 1,
+        "exa_cost_dollars": 0.48,
+        "exa_cost_source": "exa"
+      },
+      "exa": {
+        "kind": "webset_search",
+        "cost": 0.48,
+        "source": "exa",
+        "units": {
+          "count": 10,
+          "found": 10
+        }
+      }
+    },
+    {
+      "kind": "enrich",
+      "project": "fintech",
+      "days": 33,
+      "minutes": 4,
+      "status": "done",
+      "events": [
+        "Reading 9 company websites",
+        "Asked Exa for facts on 2 companies",
+        "Enriched 9 companies"
+      ],
+      "stats": {
+        "companies": 9,
+        "enriched": 9,
+        "hq_location": 2,
+        "size_band": 3,
+        "funding": 4,
+        "exa_companies": 2,
+        "llm_calls": 9
+      },
+      "exa": {
+        "kind": "enrich_webset",
+        "cost": 0.08,
+        "source": "estimate",
+        "units": {
+          "items": 2,
+          "companies": 2
+        }
+      }
+    },
+    {
+      "kind": "refresh",
+      "project": "fintech",
+      "days": 1,
+      "minutes": 3,
+      "status": "done",
+      "events": [
+        "Checking 7 jobs boards",
+        "Found 3 new roles and closed 1",
+        "Scored 3 roles"
+      ],
+      "stats": {
+        "companies": 7,
+        "fetched": 7,
+        "jobs_seen": 12,
+        "new": 3,
+        "closed": 1,
+        "verified": 8,
+        "scored": 3,
+        "llm_calls": 1,
+        "exa_searches": 2,
+        "exa_cost_dollars": 0.01
+      },
+      "exa": {
+        "kind": "search",
+        "cost": 0.01,
+        "source": "exa",
+        "units": {
+          "searches": 2
+        }
+      }
+    },
+    {
+      "kind": "signals",
+      "project": "fintech",
+      "days": 2,
+      "minutes": 2,
+      "status": "done",
+      "events": [
+        "Checking news for 7 companies",
+        "Found 2 new signals"
+      ],
+      "stats": {
+        "companies": 7,
+        "checked": 7,
+        "signals": 2,
+        "evidence": 2,
+        "exa_searches": 7,
+        "exa_cost_dollars": 0.04,
+        "llm_calls": 7
+      },
+      "exa": {
+        "kind": "search",
+        "cost": 0.04,
+        "source": "exa",
+        "units": {
+          "searches": 7
+        }
+      }
+    },
+    {
+      "kind": "discovery",
+      "project": "healthtech",
+      "days": 20,
+      "minutes": 11,
+      "status": "done",
+      "events": [
+        "Planned an Exa search with 4 criteria",
+        "Exa found 8 of 10, 530 analysed, about $0.51 so far (cap $3.00)",
+        "6 of 8 companies passed our checks",
+        "Saved 6 companies"
+      ],
+      "stats": {
+        "target": 10,
+        "count": 10,
+        "exa_found": 8,
+        "exa_analyzed": 530,
+        "saved": 6,
+        "new_companies": 6,
+        "scored": 6,
+        "below_threshold": 2,
+        "flagged": 0,
+        "exa_cost_dollars": 0.55,
+        "exa_cost_source": "exa"
+      },
+      "exa": {
+        "kind": "webset_search",
+        "cost": 0.55,
+        "source": "exa",
+        "units": {
+          "count": 10,
+          "found": 8
+        }
+      }
+    },
+    {
+      "kind": "refresh",
+      "project": "healthtech",
+      "days": 1,
+      "minutes": 3,
+      "status": "done",
+      "events": [
+        "Checking 5 jobs boards",
+        "Found 2 new roles",
+        "Scored 2 roles"
+      ],
+      "stats": {
+        "companies": 5,
+        "fetched": 5,
+        "jobs_seen": 9,
+        "new": 2,
+        "closed": 0,
+        "verified": 7,
+        "scored": 2,
+        "llm_calls": 1,
+        "exa_searches": 1,
+        "exa_cost_dollars": 0.01
+      },
+      "exa": {
+        "kind": "search",
+        "cost": 0.01,
+        "source": "exa",
+        "units": {
+          "searches": 1
+        }
+      }
+    },
+    {
+      "kind": "research",
+      "project": "healthtech",
+      "days": 3,
+      "minutes": 1,
+      "status": "done",
+      "company": "lumen",
+      "events": [
+        "Researching Lumen Clinic with Exa",
+        "Saved research on Lumen Clinic with 7 sources"
+      ],
+      "stats": {
+        "effort": "medium",
+        "items": 9,
+        "sources": 7,
+        "dropped_items": 0,
+        "dropped_sources": 1,
+        "exa_cost_dollars": 0.1,
+        "exa_cost_source": "exa"
+      },
+      "exa": {
+        "kind": "agent",
+        "cost": 0.1,
+        "source": "exa",
+        "units": {
+          "searches": 8
+        }
+      }
+    },
+    {
+      "kind": "discovery",
+      "project": "climate",
+      "days": 11,
+      "minutes": 2,
+      "status": "cancelled",
+      "events": [
+        "Planned an Exa search with 4 criteria"
+      ],
+      "stats": {
+        "target": 10,
+        "exa_cost_dollars": 0.03,
+        "stop_reason": "cancelled"
+      },
+      "exa": {
+        "kind": "webset_search",
+        "cost": 0.03,
+        "source": "estimate",
+        "units": {
+          "count": 10,
+          "found": 0
+        }
+      }
+    },
+    {
+      "kind": "discovery",
+      "project": "climate",
+      "days": 11,
+      "minutes": 8,
+      "status": "done",
+      "events": [
+        "Planned an Exa search with 4 criteria",
+        "Exa found 7 of 10, 360 analysed, about $0.38 so far (cap $3.00)",
+        "6 of 7 companies passed our checks",
+        "Saved 6 companies"
+      ],
+      "stats": {
+        "target": 10,
+        "count": 10,
+        "exa_found": 7,
+        "exa_analyzed": 360,
+        "saved": 6,
+        "new_companies": 6,
+        "scored": 6,
+        "below_threshold": 1,
+        "flagged": 0,
+        "exa_cost_dollars": 0.4,
+        "exa_cost_source": "exa"
+      },
+      "exa": {
+        "kind": "webset_search",
+        "cost": 0.4,
+        "source": "exa",
+        "units": {
+          "count": 10,
+          "found": 7
+        }
+      }
+    },
+    {
+      "kind": "refresh",
+      "project": "climate",
+      "days": 0.2,
+      "minutes": 2,
+      "status": "failed",
+      "error": "A jobs board returned an error twice; the run stopped after 4 of 6 companies",
+      "events": [
+        "Checking 6 jobs boards",
+        "Found 1 new role"
+      ],
+      "stats": {
+        "companies": 6,
+        "fetched": 4,
+        "jobs_seen": 6,
+        "new": 1,
+        "fetch_failures": 2
+      }
+    }
+  ],
+  "replay": {
+    "refresh": [
+      {
+        "company": "northwind",
+        "close": [
+          "VP Finance, Europe"
+        ],
+        "new": [
+          {
+            "title": "Head of Treasury",
+            "location": "London",
+            "workplace": "hybrid",
+            "days": 0.5,
+            "extract": "Own cash, FX and banking partners as we expand across Europe.",
+            "scores": {
+              "fintech": {
+                "score": 86,
+                "why": "Senior finance hire at a priority Series C payments company."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "company": "lumen",
+        "new": [
+          {
+            "title": "Director of Data Engineering",
+            "location": "London",
+            "workplace": "hybrid",
+            "days": 0.5,
+            "extract": "Build the data platform behind our clinician and employer reporting.",
+            "scores": {
+              "healthtech": {
+                "score": 82,
+                "why": "Director-level engineering hire at a priority healthtech."
+              }
+            }
+          }
+        ]
+      },
+      {
+        "company": "gridspring",
+        "new": [
+          {
+            "title": "VP Sales, UK and Ireland",
+            "location": "London",
+            "workplace": "hybrid",
+            "days": 0.5,
+            "extract": "Lead our sales team selling to battery and solar owners in the UK and Ireland.",
+            "scores": {
+              "climate": {
+                "score": 91,
+                "why": "VP Sales at a priority climate company: a target commercial role."
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "news": [
+      {
+        "company": "brightvault",
+        "kind": "funding",
+        "days": 1,
+        "site": "northernbiz.example",
+        "title": "Brightvault raises debt facility for lending launch",
+        "text": "Manchester savings app Brightvault (brightvault.example) has agreed a £40m debt facility to launch personal loans next year."
+      },
+      {
+        "company": "tallyhawk",
+        "kind": "headcount_growth",
+        "days": 2,
+        "site": "eurotech.example",
+        "title": "Tallyhawk to double its Berlin team",
+        "text": "Spend management company Tallyhawk (tallyhawk.example) plans to double its Berlin team to 60 people by the summer."
+      },
+      {
+        "company": "gridspring",
+        "kind": "leadership_hire",
+        "days": 1,
+        "site": "greenbiz.example",
+        "title": "Gridspring's Chief Commercial Officer to step down",
+        "text": "Gridspring (gridspring.example) said its Chief Commercial Officer will step down at the end of the year after leading its expansion into Spain."
+      },
+      {
+        "company": "cardiola",
+        "kind": "expansion",
+        "days": 3,
+        "site": "medtechnews.example",
+        "title": "Cardiola opens a Berlin office",
+        "text": "Cambridge diagnostics company Cardiola (cardiola.example) has opened a Berlin office to support German clinics."
+      }
+    ],
+    "research": [
+      {
+        "company": "northwind",
+        "notes": {
+          "overview": "Northwind Pay provides payment infrastructure for UK marketplaces: payouts, card acceptance and split payments through one API. It is based in London and is expanding into the Netherlands.",
+          "ownership": "Independent, venture backed",
+          "funding": [
+            {
+              "round": "Series C",
+              "date": null,
+              "amount": "$90m",
+              "url": "https://fintechwire.example/northwind-pay-series-c"
+            }
+          ],
+          "recent_developments": [
+            {
+              "summary": "Opened an Amsterdam office to serve Dutch marketplaces.",
+              "date": null,
+              "url": "https://northwindpay.example/news/amsterdam"
+            }
+          ],
+          "leadership_changes": [
+            {
+              "role": "Interim Chief Financial Officer",
+              "change": "left",
+              "date": null,
+              "url": "https://citydesk.example/northwind-interim-cfo"
+            }
+          ],
+          "hiring_signals": [
+            {
+              "summary": "The careers page lists a Chief Financial Officer and a VP Finance for Europe.",
+              "date": null,
+              "url": "https://northwindpay.example/careers"
+            }
+          ],
+          "bd_angle": "A Series C, a new EU entity and an interim CFO stepping down point to a permanent CFO search and senior finance hires in Europe.",
+          "open_questions": [
+            "Whether the VP Finance, Europe will report to the new CFO."
+          ]
+        }
+      },
+      {
+        "company": "gridspring",
+        "notes": {
+          "overview": "Gridspring builds software that lets battery and solar owners trade flexibility with grid operators. It is based in London and operates in the UK, Spain and Australia.",
+          "ownership": "Independent, venture backed",
+          "funding": [
+            {
+              "round": "Series B",
+              "date": null,
+              "amount": "£45m",
+              "url": "https://greenbiz.example/gridspring-series-b"
+            }
+          ],
+          "recent_developments": [
+            {
+              "summary": "Opened a Madrid office.",
+              "date": null,
+              "url": "https://gridspring.example/news/madrid"
+            }
+          ],
+          "leadership_changes": [
+            {
+              "role": "Chief Commercial Officer",
+              "change": "left",
+              "date": null,
+              "url": "https://greenbiz.example/gridspring-cco"
+            }
+          ],
+          "hiring_signals": [
+            {
+              "summary": "The careers page lists a Chief Revenue Officer and a Head of Partnerships for Spain.",
+              "date": null,
+              "url": "https://gridspring.example/careers"
+            }
+          ],
+          "bd_angle": "Three new markets and a departing commercial leader make a Chief Revenue Officer search likely now.",
+          "open_questions": []
+        }
+      }
+    ],
+    "research_fallback": {
+      "overview": "Demo mode has no recorded research for this company. In the live product, Exa's research agent reads the company's site, press and filings and returns sourced notes like the ones on Northwind Pay and Gridspring.",
+      "ownership": null,
+      "funding": [],
+      "recent_developments": [],
+      "leadership_changes": [],
+      "hiring_signals": [],
+      "bd_angle": "",
+      "open_questions": [
+        "Try Research on Northwind Pay or Gridspring to see a full note."
+      ]
+    }
+  }
+}

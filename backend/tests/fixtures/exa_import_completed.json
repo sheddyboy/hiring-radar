@@ -1,0 +1,17 @@
+{
+  "id": "import_test_01",
+  "object": "import",
+  "status": "completed",
+  "format": "csv",
+  "entity": {
+    "type": "company"
+  },
+  "title": "Hiring Radar exclusions test",
+  "count": 2,
+  "metadata": {},
+  "failedReason": null,
+  "failedAt": null,
+  "failedMessage": null,
+  "createdAt": "2026-11-21T22:00:00.000Z",
+  "updatedAt": "2026-11-21T22:00:00.000Z"
+}

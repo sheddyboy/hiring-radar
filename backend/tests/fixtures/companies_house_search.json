@@ -1,0 +1,66 @@
+{
+  "kind": "search#companies",
+  "total_results": 4,
+  "items_per_page": 20,
+  "start_index": 0,
+  "items": [
+    {
+      "kind": "searchresults#company",
+      "company_number": "12345678",
+      "title": "NORTHWIND PAY LIMITED",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2019-03-04",
+      "address_snippet": "1 Example Street, London, EC1A 1AA",
+      "address": {
+        "address_line_1": "1 Example Street",
+        "locality": "London",
+        "postal_code": "EC1A 1AA",
+        "country": "United Kingdom"
+      }
+    },
+    {
+      "kind": "searchresults#company",
+      "company_number": "08765432",
+      "title": "NORTHWIND PAY SERVICES LTD",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2014-06-01",
+      "address_snippet": "2 Harbour Road, Leeds, LS1 4AB",
+      "address": {
+        "address_line_1": "2 Harbour Road",
+        "locality": "Leeds",
+        "postal_code": "LS1 4AB",
+        "country": "England"
+      }
+    },
+    {
+      "kind": "searchresults#company",
+      "company_number": "06543210",
+      "title": "NORTHWIND PAY LIMITED",
+      "company_status": "dissolved",
+      "company_type": "ltd",
+      "date_of_creation": "2008-01-15",
+      "address_snippet": "9 Old Lane, Bristol, BS1 2CD",
+      "address": {
+        "address_line_1": "9 Old Lane",
+        "locality": "Bristol",
+        "postal_code": "BS1 2CD"
+      }
+    },
+    {
+      "kind": "searchresults#company",
+      "company_number": "11223344",
+      "title": "NORTHWIND HOLDINGS LIMITED",
+      "company_status": "active",
+      "company_type": "ltd",
+      "date_of_creation": "2018-09-09",
+      "address_snippet": "1 Example Street, London, EC1A 1AA",
+      "address": {
+        "address_line_1": "1 Example Street",
+        "locality": "London",
+        "postal_code": "EC1A 1AA"
+      }
+    }
+  ]
+}

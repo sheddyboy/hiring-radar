@@ -1,0 +1,1209 @@
+{
+  "data": [
+    {
+      "id": "witem_01m802j7ajz3v95w8zz3v95w8z",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://qureight.com",
+        "description": "Qureight is an end-to-end imaging CRO on a mission to accelerate clinical trials. We provide enterprise-grade imaging and precision endpoints for the biopharmaceutical industry. Our AI-powered data and imaging curation platform permits the analysis of clinical imaging and other healthcare data fr...",
+        "company": {
+          "name": "Qureight",
+          "location": "cambridge, United Kingdom",
+          "employees": 43,
+          "industry": null,
+          "about": "Qureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation platform. They aim to accelerate the time to impact new life-saving therapies in lung and heart disease. Qureight...",
+          "foundedYear": 2018,
+          "headquarters": {
+            "address": "50-60 Station Road",
+            "city": "cambridge",
+            "state": "cambridgeshire",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 1000000,
+            "fundingTotal": 11181013,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 9106,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page gives an employee count of 69 and a company size of 51\u2013200 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Qureight",
+              "snippet": "# Qureight\n\nQureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation p...",
+              "url": "https://qureight.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page lists the company type as privately held and does not state that it has been acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Qureight",
+              "snippet": "# Qureight\n\nQureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation p...",
+              "url": "https://qureight.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "The page describes an AI-powered data and imaging curation platform for clinical imaging and healthcare data, including lung and heart disease. It characterizes Qureight as an imaging CRO serving the biopharmaceutical industry, but does not state that its core business is pharmaceuticals, biotech...",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Qureight",
+              "snippet": "# Qureight\n\nQureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation p...",
+              "url": "https://qureight.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies Cambridge, United Kingdom as its headquarters and says its team is based in Cambridge and London, UK.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Qureight",
+              "snippet": "# Qureight\n\nQureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation p...",
+              "url": "https://qureight.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The page lists a Series B round dated 2026-07-01, within the specified date range, and shows no later equity round.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Qureight",
+              "snippet": "# Qureight\n\nQureight is a Hospitals and Health Care company. Qureight is a tech-first, ai-powered imaging cro that delivers their suite of products through a proprietary data and imaging curation p...",
+              "url": "https://qureight.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series B"
+          ],
+          "reasoning": "The profile lists the latest funding as Series B, and Qureight's announcement identifies its $20 million round as a Series B.",
+          "references": [
+            {
+              "title": "Qureight closes $20 million Series B financing - Qureight",
+              "snippet": null,
+              "url": "https://www.qureight.com/news/qureight-closes-20-million-series-b-financing"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2026-07-29"
+          ],
+          "reasoning": "Qureight's announcement says it raised the Series B on 29 July 2026.",
+          "references": [
+            {
+              "title": "Qureight closes $20 million Series B financing - Qureight",
+              "snippet": null,
+              "url": "https://www.qureight.com/news/qureight-closes-20-million-series-b-financing"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": null,
+          "reasoning": "The provided company profile reports 69 employees.",
+          "references": [],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": null,
+          "reasoning": "The company profile lists Cambridge as headquarters.",
+          "references": [],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://www.qureight.com/careers"
+          ],
+          "reasoning": "Qureight's official website has a Careers page at this URL.",
+          "references": [
+            {
+              "title": "Careers - Qureight",
+              "snippet": null,
+              "url": "https://www.qureight.com/careers"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": null,
+          "reasoning": "The provided profile's workforce breakdown lists the United Kingdom, United States, and Switzerland.",
+          "references": [],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:24.210Z",
+      "updatedAt": "2026-11-21T22:10:24.210Z"
+    },
+    {
+      "id": "witem_01m802j9rwbp2ew4jbbp2ew4jb",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://hexarad.com",
+        "description": "Hexarad is the only end-to-end radiology solution.\n\nThe Hexarad Platform consists of ReportRad, our award-winning Teleradiology solution built by Radiologists, and OptiRad, our market-leading software solution to oversee, organise and optimise your Radiology department.",
+        "company": {
+          "name": "Hexarad",
+          "location": "London, United Kingdom",
+          "employees": 88,
+          "industry": null,
+          "about": "Hexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the heart of what they do. Hexarad has 80-90 employees (+40% YoY) and has annual revenue in the $1M-$10M range, fou...",
+          "foundedYear": 2016,
+          "headquarters": {
+            "address": "163 Tower Bridge Road, 2nd Floor",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 4200000,
+            "fundingTotal": null,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 8368,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page lists 125 employees and a company size of 51\u2013200 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Hexarad",
+              "snippet": "# Hexarad\n\nHexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the ...",
+              "url": "https://hexarad.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The company is described as privately held, and the page does not state that it was acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Hexarad",
+              "snippet": "# Hexarad\n\nHexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the ...",
+              "url": "https://hexarad.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "The page describes a teleradiology solution and software for radiology departments.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Hexarad",
+              "snippet": "# Hexarad\n\nHexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the ...",
+              "url": "https://hexarad.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies its headquarters as London, United Kingdom, and says it has an office in Harrow.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Hexarad",
+              "snippet": "# Hexarad\n\nHexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the ...",
+              "url": "https://hexarad.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The latest listed equity round is Series B, dated 2024-08-15.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Hexarad",
+              "snippet": "# Hexarad\n\nHexarad is a Hospitals and Health Care company. Hexarad is a company founded by consultant radiologists that understands the inherent challenges of radiology and puts the patient at the ...",
+              "url": "https://hexarad.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Private equity backed"
+          ],
+          "reasoning": "MTIP is described as a growth equity firm leading the 2024 growth round and platform investment in Hexarad, indicating private equity backing.",
+          "references": [
+            {
+              "title": "MTIP Leads Growth Financing Round for Hexarad | MTIP AG News",
+              "snippet": null,
+              "url": "https://www.mtip.ch/stories/mtip-leads-growth-financing-round-for-hexarad"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2024-08-15"
+          ],
+          "reasoning": "The MTIP announcement is dated August 15, 2024, and states it led the Hexarad growth financing round.",
+          "references": [
+            {
+              "title": "MTIP Leads Growth Financing Round for Hexarad | MTIP AG News",
+              "snippet": null,
+              "url": "https://www.mtip.ch/stories/mtip-leads-growth-financing-round-for-hexarad"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "125"
+          ],
+          "reasoning": "The provided company profile lists Hexarad as employing 125 people.",
+          "references": [
+            {
+              "title": "hexarad",
+              "snippet": null,
+              "url": "https://linkedin.com/company/hexarad"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company profile identifies London as Hexarad\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "hexarad",
+              "snippet": null,
+              "url": "https://linkedin.com/company/hexarad"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://hexarad.com/jobs-1"
+          ],
+          "reasoning": "Hexarad's official website has a Careers at Hexarad page at this URL.",
+          "references": [
+            {
+              "title": "Careers at Hexarad | Healthtech jobs in radiology",
+              "snippet": null,
+              "url": "https://hexarad.com/jobs-1"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Ireland, Saudi Arabia, United Kingdom"
+          ],
+          "reasoning": "MTIP\u2019s announcement states Hexarad serves customers across the UK, Ireland, and Saudi Arabia.",
+          "references": [
+            {
+              "title": "MTIP Leads Growth Financing Round for Hexarad | MTIP AG News",
+              "snippet": null,
+              "url": "https://www.mtip.ch/stories/mtip-leads-growth-financing-round-for-hexarad"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.716Z",
+      "updatedAt": "2026-11-21T22:10:26.716Z"
+    },
+    {
+      "id": "witem_01m802j9rykttwaskkkttwaskk",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://evaro.com",
+        "description": "We enable brands to seamlessly integrate prescription medication services into their product offerings with just one line of code. \n\nEvaro is a turnkey solution for forward-thinking brands looking to enter the digital health space. Evaro handles the technology, regulation, and fulfilment from our...",
+        "company": {
+          "name": "Evaro",
+          "location": "Norwich, United Kingdom",
+          "employees": 46,
+          "industry": null,
+          "about": "Evaro is a Health and Human Services company. Evaro is a company that provides digital health integration services to connect more customers to the care they need. They offer a fully licensed and regulated digital health platform, including prescriptions, medication delivery, aftercare, and marke...",
+          "foundedYear": 2017,
+          "headquarters": {
+            "address": null,
+            "city": "Norwich",
+            "state": null,
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": null,
+            "fundingTotal": null,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 19279,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page reports 94 employees and a company size of 51\u2013200 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": "# Evaro\n\nEvaro is a Health and Human Services company. Evaro is a healthcare platform integration company that provides prescription healthcare solutions to its customers. They offer regulatory com...",
+              "url": "https://evaro.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page describes Evaro as privately held and does not state that it has been acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": "# Evaro\n\nEvaro is a Health and Human Services company. Evaro is a healthcare platform integration company that provides prescription healthcare solutions to its customers. They offer regulatory com...",
+              "url": "https://evaro.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Evaro provides technology, regulatory, clinical oversight and fulfilment services that help brands offer prescription healthcare digitally.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": "# Evaro\n\nEvaro is a Health and Human Services company. Evaro is a healthcare platform integration company that provides prescription healthcare solutions to its customers. They offer regulatory com...",
+              "url": "https://evaro.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies Norwich, United Kingdom, as Evaro\u2019s headquarters and lists its headquarters and offices there.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": "# Evaro\n\nEvaro is a Health and Human Services company. Evaro is a healthcare platform integration company that provides prescription healthcare solutions to its customers. They offer regulatory com...",
+              "url": "https://evaro.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The latest equity round shown is a $25 million Series A dated 2026-01-01, within the specified date range.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": "# Evaro\n\nEvaro is a Health and Human Services company. Evaro is a healthcare platform integration company that provides prescription healthcare solutions to its customers. They offer regulatory com...",
+              "url": "https://evaro.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series A"
+          ],
+          "reasoning": "The profile identifies the latest equity round as Series A, and AlbionVC\u2019s announcement confirms the Series A round.",
+          "references": [
+            {
+              "title": "Evaro raises $25m to let any consumer brand become a digital healthcare provider - AlbionVC",
+              "snippet": null,
+              "url": "https://albion.vc/spotlight/news/evaro-raises-25m-series-a/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2026-01-26"
+          ],
+          "reasoning": "AlbionVC posted its announcement of Evaro\u2019s Series A on January 26, 2026.",
+          "references": [
+            {
+              "title": "Evaro raises $25m to let any consumer brand become a digital healthcare provider - AlbionVC",
+              "snippet": null,
+              "url": "https://albion.vc/spotlight/news/evaro-raises-25m-series-a/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "94"
+          ],
+          "reasoning": "The supplied company profile states a worldwide workforce of 94 employees.",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": null,
+              "url": "https://evaro.com/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Norwich"
+          ],
+          "reasoning": "The supplied company profile lists Norwich as Evaro\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Evaro",
+              "snippet": null,
+              "url": "https://evaro.com/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://careers.evaro.com/jobs"
+          ],
+          "reasoning": "Evaro\u2019s official careers job board lists current openings.",
+          "references": [
+            {
+              "title": "Current job openings - Evaro",
+              "snippet": null,
+              "url": "https://careers.evaro.com/jobs"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "United Kingdom"
+          ],
+          "reasoning": "Evaro\u2019s official careers page says it serves patients across the UK; no other operating country is stated in the retrieved sources.",
+          "references": [
+            {
+              "title": "Meet Evaro | Evaro Careers - Evaro",
+              "snippet": null,
+              "url": "https://careers.evaro.com/pages/meet-evaro"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.718Z",
+      "updatedAt": "2026-11-21T22:10:26.718Z"
+    },
+    {
+      "id": "witem_01m802j9s0qygnwmvqqygnwmvq",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://intelligentlilli.com",
+        "description": "Lilli Is the Future of Independent Living - We believe that regardless of a person's medical condition, ability or age, everyone has the right to maintain their independence. Using unobtrusive technology, we give people the confidence they need to remain happy, secure and self-sufficient within t...",
+        "company": {
+          "name": "Lilli",
+          "location": "London, United Kingdom",
+          "employees": 15,
+          "industry": null,
+          "about": "Lilli is a Home Health Care Services company. Intelligent Lilli empowers vulnerable people to live independently, safely and happily within their home using proactive monitoring technology. Lilli has 10-20 employees (+2-3% YoY), founded in 2014. Headquartered in London, England, United Kingdom, w...",
+          "foundedYear": 2014,
+          "headquarters": {
+            "address": "128 City Road",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": null,
+            "fundingTotal": 16614574,
+            "fundingLatestRound": null
+          },
+          "webTraffic": null
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page reports 56 employees, although it also lists a company size of 11\u201350 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Lilli",
+              "snippet": "# Lilli\n\nLilli is a Home Health Care Services company. Lilli employs 56 people (+14.3% YoY, +7 people), founded in 2014. Headquartered in London, England, United Kingdom, with offices in Woking and...",
+              "url": "https://intelligentlilli.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page identifies Lilli as a public company and does not state that it has been acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Lilli",
+              "snippet": "# Lilli\n\nLilli is a Home Health Care Services company. Lilli employs 56 people (+14.3% YoY, +7 people), founded in 2014. Headquartered in London, England, United Kingdom, with offices in Woking and...",
+              "url": "https://intelligentlilli.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "The page describes unobtrusive technology-enabled care that provides real-time data and insights to people responsible for care.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Lilli",
+              "snippet": "# Lilli\n\nLilli is a Home Health Care Services company. Lilli employs 56 people (+14.3% YoY, +7 people), founded in 2014. Headquartered in London, England, United Kingdom, with offices in Woking and...",
+              "url": "https://intelligentlilli.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies London, United Kingdom, as its headquarters and says it has offices in Woking and Surrey.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Lilli",
+              "snippet": "# Lilli\n\nLilli is a Home Health Care Services company. Lilli employs 56 people (+14.3% YoY, +7 people), founded in 2014. Headquartered in London, England, United Kingdom, with offices in Woking and...",
+              "url": "https://intelligentlilli.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The page lists a Series A round dated 2024-02-08, after earlier Seed and Series A rounds.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Lilli",
+              "snippet": "# Lilli\n\nLilli is a Home Health Care Services company. Lilli employs 56 people (+14.3% YoY, +7 people), founded in 2014. Headquartered in London, England, United Kingdom, with offices in Woking and...",
+              "url": "https://intelligentlilli.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Public"
+          ],
+          "reasoning": "The provided company profile classifies Lilli as a public company, which takes priority over funding-round stage.",
+          "references": [
+            {
+              "title": "lilli",
+              "snippet": null,
+              "url": "https://linkedin.com/company/intelligentlilli"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2024-02-08"
+          ],
+          "reasoning": "Lilli's funding announcement states it announced its Series A round on February 8, 2024.",
+          "references": [
+            {
+              "title": "Lilli secures \u00a38.2 million to power growth in second consecutive oversubscribed financing round",
+              "snippet": null,
+              "url": "https://www.intelligentlilli.com/news/lilli-secures-8-2-million-to-power-growth-in-financing-round"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "56"
+          ],
+          "reasoning": "The provided company profile reports 56 employees.",
+          "references": [
+            {
+              "title": "lilli",
+              "snippet": null,
+              "url": "https://linkedin.com/company/intelligentlilli"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company profile lists London as Lilli's headquarters city.",
+          "references": [
+            {
+              "title": "lilli",
+              "snippet": null,
+              "url": "https://linkedin.com/company/intelligentlilli"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://www.intelligentlilli.com/careers"
+          ],
+          "reasoning": "Lilli's official website has a Careers page.",
+          "references": [
+            {
+              "title": "Careers",
+              "snippet": null,
+              "url": "https://www.intelligentlilli.com/careers"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "United Arab Emirates, United Kingdom"
+          ],
+          "reasoning": "The provided company profile says its workforce is distributed across the United Arab Emirates and the United Kingdom.",
+          "references": [
+            {
+              "title": "lilli",
+              "snippet": null,
+              "url": "https://linkedin.com/company/intelligentlilli"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.720Z",
+      "updatedAt": "2026-11-21T22:10:26.720Z"
+    },
+    {
+      "id": "witem_01m802jewe71k3y1s771k3y1s7",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://micrima.com",
+        "description": "At Micrima, we're advancing women's breast health through objective breast density measurement and personalised breast cancer risk assessment.\n\nOur CE-marked Mi~Scan\u00ae technology uses radio frequency and advanced data analysis to measure breast tissue properties and provide an objective breast den...",
+        "company": {
+          "name": "Micrima Limited",
+          "location": "Bristol, United States",
+          "employees": 17,
+          "industry": null,
+          "about": "Micrima Limited is a Medical Equipment Manufacturing company. Micrima Limited has 10-20 employees (-100% YoY) and has annual revenue in the $1M-$10M range, founded in 2005. Headquartered in Bristol, United States. Its workforce is distributed across United Kingdom, Chile, and Australia. with 11 p...",
+          "foundedYear": 2005,
+          "headquarters": {
+            "address": "Two Glass Wharf; Temple Quay",
+            "city": "Bristol",
+            "state": "Bs2 0El",
+            "postalCode": null,
+            "country": "United States",
+            "countryCode": "US"
+          },
+          "financials": {
+            "revenueAnnual": 5000000,
+            "fundingTotal": null,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 3892,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The workforce section gives 59 employees, though it also lists the company size as 11\u201350 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Micrima Limited",
+              "snippet": "# Micrima Limited\n\nMicrima Limited is a Medical Equipment Manufacturing company. Micrima is a company that develops Mi~Scan\u00ae, a radiowave tool that can analyze breast tissue ahead of selecting the ...",
+              "url": "https://micrima.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The company details call it privately held; the page does not state that it was acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Micrima Limited",
+              "snippet": "# Micrima Limited\n\nMicrima Limited is a Medical Equipment Manufacturing company. Micrima is a company that develops Mi~Scan\u00ae, a radiowave tool that can analyze breast tissue ahead of selecting the ...",
+              "url": "https://micrima.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "It develops Mi~Scan and Mi~Score for breast-density measurement and personalised breast-cancer risk assessment.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Micrima Limited",
+              "snippet": "# Micrima Limited\n\nMicrima Limited is a Medical Equipment Manufacturing company. Micrima is a company that develops Mi~Scan\u00ae, a radiowave tool that can analyze breast tissue ahead of selecting the ...",
+              "url": "https://micrima.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The profile identifies its headquarters as Bristol, United Kingdom.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Micrima Limited",
+              "snippet": "# Micrima Limited\n\nMicrima Limited is a Medical Equipment Manufacturing company. Micrima is a company that develops Mi~Scan\u00ae, a radiowave tool that can analyze breast tissue ahead of selecting the ...",
+              "url": "https://micrima.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The financials list a Series C round dated 2025-04-01.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Micrima Limited",
+              "snippet": "# Micrima Limited\n\nMicrima Limited is a Medical Equipment Manufacturing company. Micrima is a company that develops Mi~Scan\u00ae, a radiowave tool that can analyze breast tissue ahead of selecting the ...",
+              "url": "https://micrima.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series C"
+          ],
+          "reasoning": "The provided financial profile lists the latest announced equity round as Series C in 2025.",
+          "references": [
+            {
+              "title": "micrima limited",
+              "snippet": null,
+              "url": "https://linkedin.com/company/micrima"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2025-04-01"
+          ],
+          "reasoning": "The profile gives the Series C funding date as 2025-04-01; no distinct announcement date was stated.",
+          "references": [
+            {
+              "title": "micrima limited",
+              "snippet": null,
+              "url": "https://linkedin.com/company/micrima"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "59"
+          ],
+          "reasoning": "The supplied company profile reports 59 employees worldwide.",
+          "references": [
+            {
+              "title": "micrima limited",
+              "snippet": null,
+              "url": "https://linkedin.com/company/micrima"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Bristol"
+          ],
+          "reasoning": "The profile identifies the company's headquarters city as Bristol.",
+          "references": [
+            {
+              "title": "micrima limited",
+              "snippet": null,
+              "url": "https://linkedin.com/company/micrima"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://www.micrima.com/"
+          ],
+          "reasoning": "The official Micrima website is provided, but no official careers or jobs page URL was stated.",
+          "references": [
+            {
+              "title": "Micrima",
+              "snippet": null,
+              "url": "https://www.micrima.com/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Australia, India, United Kingdom"
+          ],
+          "reasoning": "The company profile states its workforce is distributed across Australia, India, and the United Kingdom.",
+          "references": [
+            {
+              "title": "micrima limited",
+              "snippet": null,
+              "url": "https://linkedin.com/company/micrima"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:31.950Z",
+      "updatedAt": "2026-11-21T22:10:31.950Z"
+    },
+    {
+      "id": "witem_01m802jewja94kjn8aa94kjn8a",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://scarlet.cc",
+        "description": "Scarlet certifies AI medical devices. Get your life-changing technology to the people who need it, with the global AI certification body.\n\nWe pull medical technology from the future to solve human health. We believe healthcare can be solved by the next generation of medical technology. Our missio...",
+        "company": {
+          "name": "Scarlet",
+          "location": "London, United Kingdom",
+          "employees": 63,
+          "industry": null,
+          "about": "Scarlet is a Hospitals and Health Care company. Scarlet is a company that certifies medical software and provides a continuous and scalable way to build and surveil software products. They aim to provide accessible, affordable healthcare for everyone. Scarlet has 60-70 employees (+50% YoY), found...",
+          "foundedYear": 2020,
+          "headquarters": {
+            "address": "Marylebone",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": null,
+            "fundingTotal": 26550891,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 9874,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page gives an employee count of 103 and a company size of 51\u2013200 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": "# Scarlet\n\nScarlet is a Hospitals and Health Care company. Scarlet is a medical device certification process built for SaMD and AIaMD manufacturers. Scarlet employs 103 people (+60.9% YoY, +39 peop...",
+              "url": "https://scarlet.cc/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The profile lists Scarlet as privately held and states no acquisition or subsidiary relationship.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": "# Scarlet\n\nScarlet is a Hospitals and Health Care company. Scarlet is a medical device certification process built for SaMD and AIaMD manufacturers. Scarlet employs 103 people (+60.9% YoY, +39 peop...",
+              "url": "https://scarlet.cc/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Scarlet certifies AI medical devices and supports regulatory approval and certification for medical-device manufacturers. The page describes healthcare technology services, not pharmaceuticals, biotechnology, or drug discovery.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": "# Scarlet\n\nScarlet is a Hospitals and Health Care company. Scarlet is a medical device certification process built for SaMD and AIaMD manufacturers. Scarlet employs 103 people (+60.9% YoY, +39 peop...",
+              "url": "https://scarlet.cc/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The profile identifies Scarlet's headquarters as London, United Kingdom, and says its main base is there, with presence in the Netherlands.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": "# Scarlet\n\nScarlet is a Hospitals and Health Care company. Scarlet is a medical device certification process built for SaMD and AIaMD manufacturers. Scarlet employs 103 people (+60.9% YoY, +39 peop...",
+              "url": "https://scarlet.cc/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The page lists a Series B announcement dated 12 October 2026, within the specified date range; the listed 2024 Series A is earlier.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": "# Scarlet\n\nScarlet is a Hospitals and Health Care company. Scarlet is a medical device certification process built for SaMD and AIaMD manufacturers. Scarlet employs 103 people (+60.9% YoY, +39 peop...",
+              "url": "https://scarlet.cc/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series B"
+          ],
+          "reasoning": "Scarlet\u2019s official announcement states it raised $50 million in Series B on October 12, 2026, and it is privately held rather than publicly listed or PE-controlled.",
+          "references": [
+            {
+              "title": "Scarlet\u2019s $50m Series B: Building a global AI certification body - Scarlet - Certify your AI medical device without u...",
+              "snippet": null,
+              "url": "https://www.scarlet.company/blog/scarlet-s-50m-series-b-building-a-global-ai-certification-body"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2026-10-12"
+          ],
+          "reasoning": "Scarlet\u2019s announcement is dated 12 October 2026 and announces its Series B round.",
+          "references": [
+            {
+              "title": "Scarlet\u2019s $50m Series B: Building a global AI certification body - Scarlet - Certify your AI medical device without u...",
+              "snippet": null,
+              "url": "https://www.scarlet.company/blog/scarlet-s-50m-series-b-building-a-global-ai-certification-body"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "103"
+          ],
+          "reasoning": "The supplied company profile reports a worldwide workforce of 103 employees.",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": null,
+              "url": "https://scarlet.cc/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The supplied company profile identifies London as Scarlet\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": null,
+              "url": "https://scarlet.cc/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://www.scarlet.cc/careers"
+          ],
+          "reasoning": "Scarlet\u2019s official website careers page lists its open positions.",
+          "references": [
+            {
+              "title": "Join us to help bring about the next generation of healthcare",
+              "snippet": null,
+              "url": "https://www.scarlet.cc/careers"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Netherlands, United Kingdom"
+          ],
+          "reasoning": "The supplied company description identifies its presence in the Netherlands and its headquarters in the United Kingdom; no additional current operating countries are stated.",
+          "references": [
+            {
+              "title": "Scarlet",
+              "snippet": null,
+              "url": "https://scarlet.cc/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:31.954Z",
+      "updatedAt": "2026-11-21T22:10:31.954Z"
+    }
+  ],
+  "hasMore": true,
+  "nextCursor": "cursor_page_2"
+}

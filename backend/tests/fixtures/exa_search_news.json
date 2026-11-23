@@ -1,0 +1,66 @@
+{
+  "requestId": "req_test",
+  "results": [
+    {
+      "id": "https://news.example.com/northwind-pay-series-b",
+      "title": "Northwind Pay raises $40m Series B to expand across Europe",
+      "url": "https://news.example.com/northwind-pay-series-b",
+      "publishedDate": "2026-10-14T00:00:00.000Z",
+      "highlights": [
+        "London payments start-up Northwind Pay (northwindpay.co.uk) has raised a $40m Series B led by Example Ventures. The company plans to open an office in Berlin next year."
+      ]
+    },
+    {
+      "id": "https://fintech.example.com/northwind-pay-cfo",
+      "title": "Northwind Pay appoints former bank executive as CFO",
+      "url": "https://fintech.example.com/northwind-pay-cfo",
+      "publishedDate": "Tue, 03 Nov 2026 09:00:00 GMT",
+      "highlights": [
+        "Northwind Pay, the London start-up building payments for small businesses, has appointed a new chief financial officer ahead of its European expansion."
+      ]
+    },
+    {
+      "id": "https://au-news.example.com/northwind-pay-group",
+      "title": "Northwind Pay Group closes A$10m round",
+      "url": "https://au-news.example.com/northwind-pay-group",
+      "publishedDate": "2026-09-20T00:00:00.000Z",
+      "highlights": [
+        "Sydney lender Northwind Pay Group has raised A$10m to grow its consumer loans book."
+      ]
+    },
+    {
+      "id": "https://jobs-news.example.com/northwind-pay-hiring",
+      "title": "Northwind Pay hires in London",
+      "url": "https://jobs-news.example.com/northwind-pay-hiring",
+      "publishedDate": null,
+      "highlights": [
+        "Northwind Pay (northwindpay.co.uk) is hiring across engineering."
+      ]
+    },
+    {
+      "id": "https://old-news.example.com/northwind-pay-seed",
+      "title": "Northwind Pay wins seed funding",
+      "url": "https://old-news.example.com/northwind-pay-seed",
+      "publishedDate": "2024-01-10T00:00:00.000Z",
+      "highlights": [
+        "Northwind Pay (northwindpay.co.uk) raised a $5m seed round."
+      ]
+    },
+    {
+      "id": "https://www.linkedin.com/posts/northwind-pay_growth-activity-1",
+      "title": "Northwind Pay on LinkedIn: we are growing",
+      "url": "https://www.linkedin.com/posts/northwind-pay_growth-activity-1",
+      "publishedDate": "2026-11-01T00:00:00.000Z",
+      "highlights": [
+        "Northwind Pay (northwindpay.co.uk) now has 400 employees."
+      ]
+    }
+  ],
+  "costDollars": {
+    "total": 0.007,
+    "search": {
+      "neural": 0.007
+    }
+  },
+  "searchTime": 812.5
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Careers at Acme</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "item": {
+        "@type": "JobPosting",
+        "title": "Chief Financial Officer",
+        "url": "/careers/cfo",
+        "identifier": {"@type": "PropertyValue", "name": "Acme", "value": "CFO-1"},
+        "datePosted": "2026-10-01",
+        "validThrough": "2099-12-31",
+        "employmentType": "FULL_TIME",
+        "description": "<p>Lead <b>finance</b> at Acme.</p>",
+        "jobLocation": {
+          "@type": "Place",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "London",
+            "addressCountry": {"@type": "Country", "name": "GB"}
+          }
+        }
+      }
+    },
+    {
+      "@type": "JobPosting",
+      "title": "Head of Sales",
+      "url": "https://jobs.example-agency.com/acme/head-of-sales",
+      "datePosted": "2026-10-02"
+    },
+    {
+      "@type": "JobPosting",
+      "title": "Finance Director",
+      "url": "https://careers.acme.com/jobs/fd",
+      "validThrough": "2020-01-01T00:00:00Z"
+    },
+    {
+      "@type": "JobPosting",
+      "title": "Untitled link back to this page"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{ this is not valid json </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {"@type": "Organization", "name": "Acme"},
+    {
+      "@type": ["JobPosting"],
+      "title": "VP Engineering",
+      "url": "https://careers.acme.com/jobs/vp-eng",
+      "jobLocationType": "TELECOMMUTE",
+      "employmentType": ["FULL_TIME", "CONTRACTOR"],
+      "datePosted": "2026-10-03T09:00:00"
+    }
+  ]
+}
+</script>
+</head>
+<body><h1>Join Acme</h1></body>
+</html>

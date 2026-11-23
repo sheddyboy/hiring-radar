@@ -1,0 +1,25 @@
+{
+  "company_number": "12345678",
+  "company_name": "NORTHWIND PAY LIMITED",
+  "company_status": "active",
+  "type": "ltd",
+  "date_of_creation": "2019-03-04",
+  "sic_codes": [
+    "64999",
+    "66190"
+  ],
+  "registered_office_address": {
+    "address_line_1": "1 Example Street",
+    "locality": "London",
+    "postal_code": "EC1A 1AA",
+    "country": "United Kingdom"
+  },
+  "has_charges": false,
+  "accounts": {
+    "last_accounts": {
+      "made_up_to": "2025-12-31",
+      "type": "small"
+    },
+    "next_due": "2026-09-30"
+  }
+}

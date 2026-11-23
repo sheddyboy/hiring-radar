@@ -1,0 +1,1273 @@
+{
+  "data": [
+    {
+      "id": "witem_01m802j9sgssg75dgsssg75dgs",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://semble.io",
+        "description": "Semble is a healthcare management platform for outpatient providers. Founded to address the deep fragmentation in how care is delivered, Semble connects and orchestrates every stage of the patient journey, helping solo clinicians, growing group practices and complex enterprise organisations deliv...",
+        "company": {
+          "name": "Semble",
+          "location": "London, United Kingdom",
+          "employees": 111,
+          "industry": null,
+          "about": "Semble is a Software Development company. Semble is a flexible practice management system and EHR for private healthcare. It connects tools, teams, and data to deliver high-quality patient care. Semble has 100-150 employees (+50% YoY). Headquartered in London, England, United Kingdom. Its workfor...",
+          "foundedYear": null,
+          "headquarters": {
+            "address": "18 Finsbury Square",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": null,
+            "fundingTotal": 28943567,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 840005,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page reports 162 employees and a company size of 51\u2013200 employees.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Semble",
+              "snippet": "# Semble\n\nSemble is a Software Development company. Semble is a private practice management software company that provides a connected and scalable system for healthcare organizations. They offer a...",
+              "url": "https://semble.io/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page describes Semble as privately held and does not state that it was acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Semble",
+              "snippet": "# Semble\n\nSemble is a Software Development company. Semble is a private practice management software company that provides a connected and scalable system for healthcare organizations. They offer a...",
+              "url": "https://semble.io/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Semble provides a healthcare management platform for outpatient providers, including electronic health record and telehealth services.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Semble",
+              "snippet": "# Semble\n\nSemble is a Software Development company. Semble is a private practice management software company that provides a connected and scalable system for healthcare organizations. They offer a...",
+              "url": "https://semble.io/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies London, United Kingdom as its headquarters and says it is headquartered there.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Semble",
+              "snippet": "# Semble\n\nSemble is a Software Development company. Semble is a private practice management software company that provides a connected and scalable system for healthcare organizations. They offer a...",
+              "url": "https://semble.io/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The latest equity round listed is a \u00a330 million Series C dated 2026-06-01, within the stated date range.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Semble",
+              "snippet": "# Semble\n\nSemble is a Software Development company. Semble is a private practice management software company that provides a connected and scalable system for healthcare organizations. They offer a...",
+              "url": "https://semble.io/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series C"
+          ],
+          "reasoning": "The profile identifies the latest equity round as Series C, and the company\u2019s official article confirms a \u00a330 million Series C announcement.",
+          "references": [
+            {
+              "title": "Semble\u2019s \u00a330m Series C Funding Explained",
+              "snippet": null,
+              "url": "https://www.semble.io/articles/sembles-ps30m-series-c-funding-explained"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2026-06-20"
+          ],
+          "reasoning": "The provided profile lists the Series C announcement on 2026-06-20; the official article published June 24 says the round was announced earlier that month.",
+          "references": [
+            {
+              "title": "Semble\u2019s \u00a330m Series C Funding Explained",
+              "snippet": null,
+              "url": "https://www.semble.io/articles/sembles-ps30m-series-c-funding-explained"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "162"
+          ],
+          "reasoning": "The supplied company profile states Semble employs 162 people worldwide.",
+          "references": [
+            {
+              "title": "semble",
+              "snippet": null,
+              "url": "https://linkedin.com/company/semble-health"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The supplied profile lists the headquarters city as London.",
+          "references": [
+            {
+              "title": "semble",
+              "snippet": null,
+              "url": "https://linkedin.com/company/semble-health"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://www.semble.io/careers"
+          ],
+          "reasoning": "Semble\u2019s official website links to its Careers page at this URL.",
+          "references": [
+            {
+              "title": "Careers",
+              "snippet": null,
+              "url": "https://www.semble.io/careers"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "France, United Kingdom"
+          ],
+          "reasoning": "Semble\u2019s official funding article describes its growth across the UK and Europe and says its customers are in the UK and France; the company\u2019s profile also identifies these as its operating markets.",
+          "references": [
+            {
+              "title": "Semble\u2019s \u00a330m Series C Funding Explained",
+              "snippet": null,
+              "url": "https://www.semble.io/articles/sembles-ps30m-series-c-funding-explained"
+            },
+            {
+              "title": "semble",
+              "snippet": null,
+              "url": "https://linkedin.com/company/semble-health"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.736Z",
+      "updatedAt": "2026-11-21T22:10:26.736Z"
+    },
+    {
+      "id": "witem_01m802j9s8s63nqa6ss63nqa6s",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://numan.com",
+        "description": "Numan is on a mission to make people healthier. We provide healthcare as people need it, and treat common health conditions with personalised plans that alleviate symptoms and fix root causes. We offer integrated care - including diagnostics, medication & supplements, 1-1 clinical care, and digit...",
+        "company": {
+          "name": "Numan",
+          "location": "London, United Kingdom",
+          "employees": 244,
+          "industry": null,
+          "about": "Numan is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan has 200-300 employees (+30% YoY) and has annual revenue in the $10M-$20M range, founded in 2018. Headquartered i...",
+          "foundedYear": 2018,
+          "headquarters": {
+            "address": "33 Farringdon Road",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 15000000,
+            "fundingTotal": 129268149,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 637849,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page reports 493 employees and a company size of 201\u2013500.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": "# Numan\n\nNuman is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan emp...",
+              "url": "https://numan.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page describes Numan as privately held and lists an acquisition of Vi-Health by Numan, not an acquisition of Numan.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": "# Numan\n\nNuman is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan emp...",
+              "url": "https://numan.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "The page describes a digital platform providing diagnostics, medication, clinical care, and digital programs for patients.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": "# Numan\n\nNuman is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan emp...",
+              "url": "https://numan.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies Numan's headquarters as London, United Kingdom.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": "# Numan\n\nNuman is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan emp...",
+              "url": "https://numan.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The most recent equity round shown is Series B, dated 16 August 2025; the later listed 2026 item is non-equity assistance.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": "# Numan\n\nNuman is a Wellness and Fitness Services company. Numan is a company that offers convenient care and treatments for weight loss, diagnostics, erectile dysfunction, and hair loss. Numan emp...",
+              "url": "https://numan.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series B"
+          ],
+          "reasoning": "The latest financing was explicitly described as an extension of Numan\u2019s Series B round in Tech.eu\u2019s July 16, 2025 announcement.",
+          "references": [
+            {
+              "title": "Numan secures $60M to scale preventive digital health platform - Tech.eu",
+              "snippet": null,
+              "url": "https://tech.eu/2025/07/16/numan-secures-60m-to-scale-preventive-digital-health-platform/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2025-07-16"
+          ],
+          "reasoning": "Tech.eu states the latest equity round was announced on July 16, 2025.",
+          "references": [
+            {
+              "title": "Numan secures $60M to scale preventive digital health platform - Tech.eu",
+              "snippet": null,
+              "url": "https://tech.eu/2025/07/16/numan-secures-60m-to-scale-preventive-digital-health-platform/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "493"
+          ],
+          "reasoning": "The provided company page and structured profile report 493 employees.",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": null,
+              "url": "https://numan.com/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company page and structured profile identify London as Numan\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": null,
+              "url": "https://numan.com/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://jobs.eu.lever.co/numan/"
+          ],
+          "reasoning": "Numan\u2019s official Lever job board lists its open positions.",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": null,
+              "url": "https://jobs.eu.lever.co/numan/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Australia, Cyprus, Egypt, Germany, Greece, Lithuania, Netherlands, Romania, South Africa, United States, United Kingdom"
+          ],
+          "reasoning": "The provided profile says staff are distributed across 14 countries and names only five; the company careers page mentions working locations in Greece and the UK, but the complete set of current operating countries is not stated in the sources.",
+          "references": [
+            {
+              "title": "Numan",
+              "snippet": null,
+              "url": "https://numan.com/"
+            },
+            {
+              "title": "Numan | Life at Numan",
+              "snippet": null,
+              "url": "https://www.numan.com/life-at-numan"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.728Z",
+      "updatedAt": "2026-11-21T22:10:26.728Z"
+    },
+    {
+      "id": "witem_01m802jewcv71kz3svv71kz3sv",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://tympahealth.com",
+        "description": "Tympa is a team of doctors and technology experts united by a mission to help the world achieve better ear and hearing health. We set out to create the world\u2019s first all-in-one ear and hearing healthcare assessment platform, designed to deliver and accelerate both diagnosis and treatment within a...",
+        "company": {
+          "name": "TympaHealth Technologies Ltd",
+          "location": "London, United Kingdom",
+          "employees": 57,
+          "industry": null,
+          "about": "TympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly into any healthcare environment and empower new ways of delivering care. TympaHealth Technologies Ltd has 50-60 employees (+10% YoY) ...",
+          "foundedYear": null,
+          "headquarters": {
+            "address": null,
+            "city": "London",
+            "state": "London",
+            "postalCode": "W1D 2LF",
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 3200000,
+            "fundingTotal": null,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 8444,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "The page reports 69 employees and a company size of 51\u2013200.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": "# TympaHealth Technologies Ltd\n\nTympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly i...",
+              "url": "https://tympahealth.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "The page lists the company as privately held and does not state that it was acquired or is a subsidiary.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": "# TympaHealth Technologies Ltd\n\nTympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly i...",
+              "url": "https://tympahealth.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "The page describes an ear and hearing healthcare assessment platform that supports diagnosis and treatment.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": "# TympaHealth Technologies Ltd\n\nTympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly i...",
+              "url": "https://tympahealth.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "The page identifies its headquarters as London, United Kingdom.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": "# TympaHealth Technologies Ltd\n\nTympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly i...",
+              "url": "https://tympahealth.com/"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "The latest equity round shown is Series A, dated 2025-11-01; the later 2026 entry is debt financing.",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": "# TympaHealth Technologies Ltd\n\nTympaHealth Technologies Ltd is a Hospitals and Health Care company. TympaHealth is a fully comprehensive ear and hearing health solution built to fit effortlessly i...",
+              "url": "https://tympahealth.com/"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series A"
+          ],
+          "reasoning": "The latest announced equity round is identified as Series A in the funding information, while the 2026 financing is debt.",
+          "references": [
+            {
+              "title": "TympaHealth company information, funding & investors | Dealroom.co",
+              "snippet": null,
+              "url": "https://app.dealroom.co/companies/tympahealth"
+            },
+            {
+              "title": "TympaHealth \u2014 venture-backed company profile | Dealroom",
+              "snippet": null,
+              "url": "https://dealroom.co/companies/tympahealth/"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": null,
+          "reasoning": "Sources give the latest Series A as November 2025 and separately report allotments or closing details, but do not state its announcement date.",
+          "references": [],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "69"
+          ],
+          "reasoning": "The supplied company profile states a total workforce of 69 employees.",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": null,
+              "url": "https://linkedin.com/company/tympahealth-technologies-ltd"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The supplied company profile identifies London as the headquarters city.",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": null,
+              "url": "https://linkedin.com/company/tympahealth-technologies-ltd"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://tympahealth.bamboohr.com/careers/49"
+          ],
+          "reasoning": "The official BambooHR job board for TympaHealth lists its open position.",
+          "references": [
+            {
+              "title": "Tympa Health Technologies Limited at Tympahealth",
+              "snippet": null,
+              "url": "https://tympahealth.bamboohr.com/careers/49"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "United Kingdom, United States"
+          ],
+          "reasoning": "The supplied profile says the workforce is distributed across the United Kingdom and United States.",
+          "references": [
+            {
+              "title": "TympaHealth Technologies Ltd",
+              "snippet": null,
+              "url": "https://linkedin.com/company/tympahealth-technologies-ltd"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:31.948Z",
+      "updatedAt": "2026-11-21T22:10:31.948Z"
+    },
+    {
+      "id": "witem_test_fernbrook",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://fernbrookhealth.com",
+        "description": "Fernbrook Health builds software for UK clinics.",
+        "company": {
+          "name": "Fernbrook Health",
+          "location": "London, United Kingdom",
+          "employees": 244,
+          "industry": null,
+          "about": "Fernbrook Health builds software for UK clinics.",
+          "foundedYear": 2019,
+          "headquarters": {
+            "address": "33 Farringdon Road",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 15000000,
+            "fundingTotal": 129268149,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 637849,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "Fernbrook Health meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Fernbrook Health",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "Fernbrook Health meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Fernbrook Health",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Fernbrook Health meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Fernbrook Health",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "Fernbrook Health meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Fernbrook Health",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "Fernbrook Health meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Fernbrook Health",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series B"
+          ],
+          "reasoning": "Set for the funding_stage test case.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2019-02-18"
+          ],
+          "reasoning": "Set for the funding_date test case.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "493"
+          ],
+          "reasoning": "The provided company page and structured profile report 493 employees.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company page and structured profile identify London as Numan\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://jobs.eu.lever.co/numan/"
+          ],
+          "reasoning": "Numan\u2019s official Lever job board lists its open positions.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Australia, Cyprus, Egypt, Germany, Greece, Lithuania, Netherlands, Romania, South Africa, United States, United Kingdom"
+          ],
+          "reasoning": "The provided profile says staff are distributed across 14 countries and names only five; the company careers page mentions working locations in Greece and the UK, but the complete set of current operating countries is not stated in the sources.",
+          "references": [
+            {
+              "title": "Fernbrook Health news",
+              "snippet": null,
+              "url": "https://fernbrookhealth.com/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.728Z",
+      "updatedAt": "2026-11-21T22:10:26.728Z"
+    },
+    {
+      "id": "witem_test_oakhurst",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://oakhurstcare.co.uk",
+        "description": "Oakhurst Care builds software for UK clinics.",
+        "company": {
+          "name": "Oakhurst Care",
+          "location": "London, United Kingdom",
+          "employees": 244,
+          "industry": null,
+          "about": "Oakhurst Care builds software for UK clinics.",
+          "foundedYear": 2019,
+          "headquarters": {
+            "address": "33 Farringdon Road",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 15000000,
+            "fundingTotal": 129268149,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 637849,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "Oakhurst Care meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Oakhurst Care",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "Oakhurst Care meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Oakhurst Care",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Oakhurst Care meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Oakhurst Care",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "Oakhurst Care meets this criterion (test case).",
+          "satisfied": "unclear",
+          "references": [
+            {
+              "title": "Oakhurst Care",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "Oakhurst Care meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Oakhurst Care",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series A"
+          ],
+          "reasoning": "Set for the funding_stage test case.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2027-03-01"
+          ],
+          "reasoning": "Set for the funding_date test case.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "493"
+          ],
+          "reasoning": "The provided company page and structured profile report 493 employees.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company page and structured profile identify London as Numan\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://jobs.eu.lever.co/numan/"
+          ],
+          "reasoning": "Numan\u2019s official Lever job board lists its open positions.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Australia, Cyprus, Egypt, Germany, Greece, Lithuania, Netherlands, Romania, South Africa, United States, United Kingdom"
+          ],
+          "reasoning": "The provided profile says staff are distributed across 14 countries and names only five; the company careers page mentions working locations in Greece and the UK, but the complete set of current operating countries is not stated in the sources.",
+          "references": [
+            {
+              "title": "Oakhurst Care news",
+              "snippet": null,
+              "url": "https://oakhurstcare.co.uk/news"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.728Z",
+      "updatedAt": "2026-11-21T22:10:26.728Z"
+    },
+    {
+      "id": "witem_test_pellmell",
+      "object": "webset_item",
+      "source": "search",
+      "sourceId": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "properties": {
+        "type": "company",
+        "url": "https://pellmellclinics.com",
+        "description": "Pellmell Clinics builds software for UK clinics.",
+        "company": {
+          "name": "Pellmell Clinics",
+          "location": "London, United Kingdom",
+          "employees": 244,
+          "industry": null,
+          "about": "Pellmell Clinics builds software for UK clinics.",
+          "foundedYear": 2019,
+          "headquarters": {
+            "address": "33 Farringdon Road",
+            "city": "London",
+            "state": "England",
+            "postalCode": null,
+            "country": "United Kingdom",
+            "countryCode": "GB"
+          },
+          "financials": {
+            "revenueAnnual": 15000000,
+            "fundingTotal": 129268149,
+            "fundingLatestRound": null
+          },
+          "webTraffic": {
+            "visitsMonthly": 637849,
+            "uniqueVisitors": null
+          }
+        }
+      },
+      "evaluations": [
+        {
+          "criterion": "Company has roughly 50 to 500 employees",
+          "reasoning": "Pellmell Clinics meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Pellmell Clinics",
+              "snippet": null,
+              "url": "https://pellmellclinics.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company is independent: not acquired by and not a subsidiary of another company",
+          "reasoning": "Pellmell Clinics meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Pellmell Clinics",
+              "snippet": null,
+              "url": "https://pellmellclinics.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "reasoning": "Pellmell Clinics meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Pellmell Clinics",
+              "snippet": null,
+              "url": "https://pellmellclinics.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "reasoning": "Pellmell Clinics meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Pellmell Clinics",
+              "snippet": null,
+              "url": "https://pellmellclinics.com"
+            }
+          ]
+        },
+        {
+          "criterion": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "reasoning": "Pellmell Clinics meets this criterion (test case).",
+          "satisfied": "yes",
+          "references": [
+            {
+              "title": "Pellmell Clinics",
+              "snippet": null,
+              "url": "https://pellmellclinics.com"
+            }
+          ]
+        }
+      ],
+      "enrichments": [
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "options",
+          "result": [
+            "Series C"
+          ],
+          "reasoning": "Set for the funding_stage test case.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50000mb6a3fj00d4g"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "date",
+          "result": [
+            "2025-05-01"
+          ],
+          "reasoning": "Set for the funding_date test case.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50001mb6aj6dab5li"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "number",
+          "result": [
+            "493"
+          ],
+          "reasoning": "The provided company page and structured profile report 493 employees.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50002mb6aruutydjo"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "London"
+          ],
+          "reasoning": "The provided company page and structured profile identify London as Numan\u2019s headquarters city.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50003mb6a5twzlxx4"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "url",
+          "result": [
+            "https://jobs.eu.lever.co/numan/"
+          ],
+          "reasoning": "Numan\u2019s official Lever job board lists its open positions.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50004mb6a4gfyhlt6"
+        },
+        {
+          "object": "enrichment_result",
+          "status": "completed",
+          "format": "text",
+          "result": [
+            "Australia, Cyprus, Egypt, Germany, Greece, Lithuania, Netherlands, Romania, South Africa, United States, United Kingdom"
+          ],
+          "reasoning": "The provided profile says staff are distributed across 14 countries and names only five; the company careers page mentions working locations in Greece and the UK, but the complete set of current operating countries is not stated in the sources.",
+          "references": [
+            {
+              "title": "Profile",
+              "snippet": null,
+              "url": "https://www.crunchbase.com/organization/pellmell"
+            },
+            {
+              "title": "Company page",
+              "snippet": null,
+              "url": "https://www.linkedin.com/company/pellmell"
+            }
+          ],
+          "enrichmentId": "wenrich_cmwqynom50005mb6aaeopyxpl"
+        }
+      ],
+      "createdAt": "2026-11-21T22:10:26.728Z",
+      "updatedAt": "2026-11-21T22:10:26.728Z"
+    }
+  ],
+  "hasMore": false,
+  "nextCursor": null
+}

@@ -1,0 +1,40 @@
+{
+  "search": {
+    "entity": {"type": "company"},
+    "criteria": [
+      {"description": "Company is headquartered in the United Kingdom"},
+      {"description": "Company operates in financial technology"}
+    ]
+  },
+  "enrichments": [],
+  "items": [
+    {
+      "id": "witem_preview_1",
+      "createdAt": "2026-11-22T09:00:00.000Z",
+      "properties": {
+        "type": "company",
+        "url": "https://www.acmepay.co.uk/",
+        "description": "Acme Pay builds payment infrastructure for UK small businesses. It raised a Series B in 2025 and employs about 200 people across London and Manchester, serving merchants in retail and hospitality with card acceptance and open banking payments.",
+        "content": "Full page text that must never reach the response or a trace.",
+        "company": {
+          "name": "Acme Pay",
+          "location": "London, England",
+          "employees": 200,
+          "industry": "Financial Services",
+          "logoUrl": "https://media.licdn.com/dms/image/acme.png",
+          "headquarters": {"city": "London", "country": "United Kingdom"}
+        }
+      }
+    },
+    {
+      "id": "witem_preview_2",
+      "createdAt": "2026-11-22T09:00:00.000Z",
+      "properties": {
+        "type": "company",
+        "url": "not a url",
+        "description": "",
+        "company": {"name": "Odd Ltd"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.ruff_cache/
+*.db
+.DS_Store
+node_modules/
+
+# Saved responses from the Exa spike (Nov 2026), source for test fixtures
+backend/spikes/

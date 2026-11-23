@@ -1,0 +1,41 @@
+{
+  "id": "agent_run_01test0000000000000000000",
+  "object": "agent_run",
+  "status": "completed",
+  "stopReason": "schema_satisfied",
+  "createdAt": "2026-11-22T10:00:00.000Z",
+  "completedAt": "2026-11-22T10:01:44.000Z",
+  "request": null,
+  "error": null,
+  "output": {
+    "text": "Acme Pay is a London payments company.",
+    "structured": {
+      "overview": "Acme Pay builds payment APIs for UK marketplaces and is headquartered in London.",
+      "ownership": "Independent, venture backed",
+      "funding": [
+        {"round": "Series C", "date": "2025-06", "amount": "GBP 40m", "url": "https://acmepay.co.uk/news/series-c"},
+        {"round": "Series B", "date": "2023-02", "amount": null, "url": "https://www.crunchbase.com/organization/acme-pay"}
+      ],
+      "recent_developments": [
+        {"summary": "Opened an office in Dublin", "date": "2026-03-10", "url": "https://acmepay.co.uk/news/dublin"},
+        {"summary": "Named in a fintech list", "date": null, "url": "mailto:press@acmepay.co.uk"}
+      ],
+      "leadership_changes": [
+        {"name": "Sam Example", "role": "Chief Financial Officer", "change": "joined", "date": "2026-01", "url": "https://acmepay.co.uk/news/new-cfo"},
+        {"role": "VP Engineering", "change": "left", "date": "2025-11", "url": "https://uk.linkedin.com/in/alex-example"}
+      ],
+      "hiring_signals": [
+        {"summary": "Careers page lists a Head of Risk", "date": null, "url": "https://acmepay.co.uk/careers"}
+      ],
+      "bd_angle": "Fresh Series C money and a Dublin office point to new senior finance and engineering hires.",
+      "open_questions": ["Whether the VP Engineering role has been filled"]
+    },
+    "grounding": [
+      {"field": "funding", "citations": [{"url": "https://acmepay.co.uk/news/series-c", "title": "Acme Pay raises Series C"}, {"url": "https://www.crunchbase.com/organization/acme-pay"}], "confidence": "high"},
+      {"field": "leadership_changes", "citations": [{"url": "https://acmepay.co.uk/news/new-cfo", "title": "Welcoming our CFO"}, {"url": "https://uk.linkedin.com/in/alex-example"}], "confidence": "medium"},
+      {"field": "overview", "citations": [{"url": "https://acmepay.co.uk/news/series-c"}], "confidence": "high"}
+    ]
+  },
+  "usage": {"agentComputeUnits": 0.4, "searches": 12, "emails": 0, "phoneNumbers": 0},
+  "costDollars": {"total": 0.1, "agentCompute": 0.04, "search": 0.06, "emails": 0, "phoneNumbers": 0}
+}

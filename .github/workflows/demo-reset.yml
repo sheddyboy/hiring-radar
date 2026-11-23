@@ -1,0 +1,57 @@
+name: Reset demo
+
+# Nightly: reload the hosted demo's fictional data (undoing visitors' changes)
+# and set the shared demo account's password back. The query also keeps the
+# free Supabase project from pausing. Skipped when the secrets are not set.
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
+      DATABASE_URL_DIRECT: ${{ secrets.DEMO_DATABASE_URL }}
+      SUPABASE_URL: ${{ secrets.DEMO_SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.DEMO_SUPABASE_SECRET_KEY }}
+      DEMO_ORG_ID: ${{ secrets.DEMO_ORG_ID }}
+      DEMO_USER_ID: ${{ secrets.DEMO_USER_ID }}
+      DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+      PHOENIX_ENABLED: "false"
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Check the demo is configured
+        id: check
+        working-directory: .
+        run: |
+          if [ -n "$DATABASE_URL" ] && [ -n "$DEMO_ORG_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Demo secrets not set; nothing to reset."
+          fi
+      - if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+      - if: steps.check.outputs.ready == 'true'
+        uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.13"
+      - if: steps.check.outputs.ready == 'true'
+        run: uv sync --locked --no-dev
+      - name: Reload the demo data
+        if: steps.check.outputs.ready == 'true'
+        run: uv run python -m app.features.demo.seed load --org-id "$DEMO_ORG_ID"
+      - name: Set the demo password back
+        if: steps.check.outputs.ready == 'true' && env.SUPABASE_SECRET_KEY != '' && env.DEMO_USER_ID != ''
+        run: |
+          auth=()
+          # Legacy service_role keys are JWTs and go in Authorization as well.
+          case "$SUPABASE_SECRET_KEY" in eyJ*) auth=(-H "Authorization: Bearer $SUPABASE_SECRET_KEY");; esac
+          body=$(jq -n --arg p "$DEMO_PASSWORD" '{password: $p}')
+          curl -sf -o /dev/null -X PUT "$SUPABASE_URL/auth/v1/admin/users/$DEMO_USER_ID" \
+            -H "apikey: $SUPABASE_SECRET_KEY" "${auth[@]}" \
+            -H "Content-Type: application/json" -d "$body"
+          echo "Demo password reset."

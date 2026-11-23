@@ -1,0 +1,5 @@
+{
+  "requestId": "req_preview_422",
+  "error": "Unable to detect entity or criteria from query",
+  "statusCode": 422
+}

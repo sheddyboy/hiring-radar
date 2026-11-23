@@ -1,0 +1,202 @@
+{
+  "id": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+  "object": "webset",
+  "status": "idle",
+  "externalId": null,
+  "title": "Hiring Radar project test",
+  "searches": [
+    {
+      "id": "wsearch_01m802gs98dg369vtn82sgfhxt",
+      "object": "webset_search",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "status": "completed",
+      "query": "UK-headquartered healthtech and digital health scale-ups at Series A to C, growing fast and likely to hire senior finance, technology and commercial leaders",
+      "entity": {
+        "type": "company"
+      },
+      "criteria": [
+        {
+          "description": "Company's headquarters and main base of operations is in the United Kingdom, not just a UK office",
+          "successRate": 100
+        },
+        {
+          "description": "Company's core business is healthtech, digital health or health software, and it is not a pharma, biotech or drug discovery company",
+          "successRate": 94.87
+        },
+        {
+          "description": "Company's most recent equity funding round is Series A, Series B or Series C, and it was announced in the last 3 years",
+          "successRate": 76.92
+        },
+        {
+          "description": "Company has roughly 50 to 500 employees",
+          "successRate": 97.44
+        },
+        {
+          "description": "Company is independent: not acquired by and not a subsidiary of another company",
+          "successRate": 100
+        }
+      ],
+      "count": 30,
+      "maxPeoplePerCompany": null,
+      "behavior": "override",
+      "exclude": [],
+      "scope": [],
+      "progress": {
+        "found": 27,
+        "analyzed": 4532,
+        "completion": 100,
+        "timeLeft": 0
+      },
+      "recall": null,
+      "costDollars": {
+        "total": 1.126,
+        "agentCompute": 0.626,
+        "search": 0.5,
+        "emails": 0,
+        "phoneNumbers": 0
+      },
+      "metadata": {},
+      "canceledAt": null,
+      "canceledReason": null,
+      "createdAt": "2026-11-21T22:09:37.064Z",
+      "updatedAt": "2026-11-21T22:13:01.335Z"
+    }
+  ],
+  "imports": [],
+  "enrichments": [
+    {
+      "id": "wenrich_cmwqynom50005mb6aaeopyxpl",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "Countries",
+      "description": "Countries the company operates in, comma separated",
+      "format": "text",
+      "options": null,
+      "instructions": "List the countries where the company currently operates using their common English short names, sorted alphabetically and separated by a comma and a single space (e.g., 'France, Germany, United Kingdom'), with no duplicates, abbreviations, or additional text.",
+      "metadata": {
+        "key": "operating_countries"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    },
+    {
+      "id": "wenrich_cmwqynom50000mb6a3fj00d4g",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "Funding Stage",
+      "description": "Latest equity funding stage of the company",
+      "format": "options",
+      "options": [
+        {
+          "label": "Seed"
+        },
+        {
+          "label": "Series A"
+        },
+        {
+          "label": "Series B"
+        },
+        {
+          "label": "Series C"
+        },
+        {
+          "label": "Series D"
+        },
+        {
+          "label": "Series E or later"
+        },
+        {
+          "label": "Private equity backed"
+        },
+        {
+          "label": "Public"
+        },
+        {
+          "label": "Bootstrapped"
+        },
+        {
+          "label": "Unknown"
+        }
+      ],
+      "instructions": "Return the company's latest equity funding stage as exactly one of 'Seed', 'Series A', 'Series B', 'Series C', 'Series D', 'Series E or later', 'Private equity backed', 'Public', 'Bootstrapped', or 'Unknown', prioritizing current public listing status, then current private equity control, then the latest announced equity round's explicit stage, mapping pre-seed to 'Seed' and Series E onward to 'Series E or later', ignoring debt and grants, using 'Bootstrapped' only when the absence of external equity funding is explicitly confirmed, and otherwise using 'Unknown', with no additional text.",
+      "metadata": {
+        "key": "funding_stage"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    },
+    {
+      "id": "wenrich_cmwqynom50001mb6aj6dab5li",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "Funding Date",
+      "description": "Date the company announced its latest equity funding round",
+      "format": "date",
+      "options": null,
+      "instructions": "Find the announcement date of the company's most recent equity funding round and return it in ISO format 'YYYY-MM-DD' (e.g., '2025-03-18'), using the announcement date rather than the closing date.",
+      "metadata": {
+        "key": "funding_date"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    },
+    {
+      "id": "wenrich_cmwqynom50002mb6aruutydjo",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "Employee Count",
+      "description": "Current number of employees (best estimate)",
+      "format": "number",
+      "options": null,
+      "instructions": "Estimate the company's current total number of employees worldwide and return a single plain integer with no commas, units, ranges, or additional text (e.g., 150).",
+      "metadata": {
+        "key": "employees"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    },
+    {
+      "id": "wenrich_cmwqynom50003mb6a5twzlxx4",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "HQ City",
+      "description": "City of the company's headquarters",
+      "format": "text",
+      "options": null,
+      "instructions": "Find the city of the company's headquarters and return only the city name with proper capitalization (e.g., 'London'), without any region, country, postal code, or additional text.",
+      "metadata": {
+        "key": "hq_city"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    },
+    {
+      "id": "wenrich_cmwqynom50004mb6a4gfyhlt6",
+      "object": "webset_enrichment",
+      "status": "completed",
+      "websetId": "webset_01m802grn5gzb8rg4m6vjbkrr8",
+      "title": "Careers URL",
+      "description": "URL of the company's own careers or jobs page",
+      "format": "url",
+      "options": null,
+      "instructions": "Find the company's official careers or jobs page on its own website or its official externally hosted job board and return a single full absolute URL with no additional text.",
+      "metadata": {
+        "key": "careers_url"
+      },
+      "createdAt": "2026-11-21T22:09:37.373Z",
+      "updatedAt": "2026-11-21T22:13:00.352Z"
+    }
+  ],
+  "monitors": [],
+  "excludes": [],
+  "metadata": {},
+  "dashboardUrl": "https://websets.exa.ai/websets/webset_01m802grn5gzb8rg4m6vjbkrr8",
+  "createdAt": "2026-11-21T22:09:36.421Z",
+  "updatedAt": "2026-11-21T22:13:01.335Z",
+  "items": []
+}

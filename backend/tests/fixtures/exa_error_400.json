@@ -1,0 +1,4 @@
+{
+  "error": "Bad Request",
+  "message": "search.criteria must contain at most 5 items"
+}

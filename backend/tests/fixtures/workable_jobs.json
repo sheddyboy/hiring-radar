@@ -1,0 +1,156 @@
+{
+  "name": "Plum Fintech",
+  "description": "<p>Plum is your smart saving and investing app.</p>",
+  "jobs": [
+    {
+      "title": "Staff AI Engineer",
+      "shortcode": "101E7D62A8",
+      "code": "",
+      "employment_type": "",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/101E7D62A8",
+      "shortlink": "https://apply.workable.com/j/101E7D62A8",
+      "application_url": "https://apply.workable.com/j/101E7D62A8/apply",
+      "published_on": "2026-11-08",
+      "created_at": "2026-11-08",
+      "country": "United Kingdom",
+      "city": "London",
+      "state": "England",
+      "education": "",
+      "experience": "",
+      "function": "Engineering",
+      "industry": "Financial Services",
+      "locations": [
+        {
+          "country": "United Kingdom",
+          "countryCode": "GB",
+          "city": "London",
+          "region": "England",
+          "hidden": false
+        }
+      ],
+      "description": "<p><strong>About the role</strong></p><p>Join Plum to build the money app of the future.</p>"
+    },
+    {
+      "title": "Staff AI Engineer",
+      "shortcode": "101E7D62A8",
+      "code": "",
+      "employment_type": "",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/101E7D62A8",
+      "shortlink": "https://apply.workable.com/j/101E7D62A8",
+      "application_url": "https://apply.workable.com/j/101E7D62A8/apply",
+      "published_on": "2026-11-08",
+      "created_at": "2026-11-08",
+      "country": "Greece",
+      "city": "Athens",
+      "state": "Attica",
+      "education": "",
+      "experience": "",
+      "function": "Engineering",
+      "industry": "Financial Services",
+      "locations": [
+        {
+          "country": "Greece",
+          "countryCode": "GR",
+          "city": "Athens",
+          "region": "Attica",
+          "hidden": false
+        }
+      ],
+      "description": "<p><strong>About the role</strong></p><p>Join Plum to build the money app of the future.</p>"
+    },
+    {
+      "title": "Staff AI Engineer",
+      "shortcode": "101E7D62A8",
+      "code": "",
+      "employment_type": "",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/101E7D62A8",
+      "shortlink": "https://apply.workable.com/j/101E7D62A8",
+      "application_url": "https://apply.workable.com/j/101E7D62A8/apply",
+      "published_on": "2026-11-08",
+      "created_at": "2026-11-08",
+      "country": "Cyprus",
+      "city": "Nicosia",
+      "state": "Nicosia",
+      "education": "",
+      "experience": "",
+      "function": "Engineering",
+      "industry": "Financial Services",
+      "locations": [
+        {
+          "country": "Cyprus",
+          "countryCode": "CY",
+          "city": "Nicosia",
+          "region": "Nicosia",
+          "hidden": false
+        }
+      ],
+      "description": "<p><strong>About the role</strong></p><p>Join Plum to build the money app of the future.</p>"
+    },
+    {
+      "title": "Backend Engineer",
+      "shortcode": "6671EA9508",
+      "code": "Q425",
+      "employment_type": "Full-time",
+      "telecommuting": false,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/6671EA9508",
+      "shortlink": "https://apply.workable.com/j/6671EA9508",
+      "application_url": "https://apply.workable.com/j/6671EA9508/apply",
+      "published_on": "2026-06-09",
+      "created_at": "2026-04-02",
+      "country": "Greece",
+      "city": "Athens",
+      "state": "Attica",
+      "education": "",
+      "experience": "Mid-Senior level",
+      "function": "Engineering",
+      "industry": "Financial Services",
+      "locations": [
+        {
+          "country": "Greece",
+          "countryCode": "GR",
+          "city": "Athens",
+          "region": "Attica",
+          "hidden": false
+        }
+      ],
+      "description": "<p><strong>About the role</strong></p><p>Join Plum to build the money app of the future.</p>"
+    },
+    {
+      "title": "Senior Data Analyst",
+      "shortcode": "AB12CD34EF",
+      "code": "Q425",
+      "employment_type": "Contract",
+      "telecommuting": true,
+      "department": "Engineering",
+      "url": "https://apply.workable.com/j/AB12CD34EF",
+      "shortlink": "https://apply.workable.com/j/AB12CD34EF",
+      "application_url": "https://apply.workable.com/j/AB12CD34EF/apply",
+      "published_on": "2026-10-01",
+      "created_at": "2026-04-02",
+      "country": "United Kingdom",
+      "city": "",
+      "state": "",
+      "education": "",
+      "experience": "Mid-Senior level",
+      "function": "Engineering",
+      "industry": "Financial Services",
+      "locations": [
+        {
+          "country": "United Kingdom",
+          "countryCode": "GB",
+          "city": "",
+          "region": "",
+          "hidden": false
+        }
+      ],
+      "description": "<p><strong>About the role</strong></p><p>Join Plum to build the money app of the future.</p>"
+    }
+  ]
+}
