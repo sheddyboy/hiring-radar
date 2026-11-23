@@ -1,7 +1,7 @@
 {
   "org_settings": {
     "discovery_frequency": "manual",
-    "refresh_frequency": "daily",
+    "refresh_frequency": "manual",
     "run_time": "07:00",
     "weekly_day": 0,
     "exa_monthly_budget_dollars": 15

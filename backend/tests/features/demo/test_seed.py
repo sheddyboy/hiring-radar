@@ -11,6 +11,7 @@ import pytest
 from app.db import metadata
 from app.features.demo import seed
 from app.features.demo.build import TABLES, build_rows, load_data
+from app.features.schedules.rules import schedule_for
 from app.features.signals.tables import KINDS as SIGNAL_KINDS
 from app.features.spend.tables import KINDS as EXA_KINDS
 
@@ -176,3 +177,23 @@ async def test_load_wipes_the_org_then_inserts_every_table() -> None:
     assert "organisations" not in deleted and "profiles" not in deleted
     assert set(TABLES) <= deleted
     assert all(counts[t] > 0 for t in TABLES)
+
+
+def test_the_scheduler_never_runs_the_demo_by_itself(rows) -> None:
+    # Visitors start refresh, news and discovery themselves, so each sees the
+    # replayed new roles and signals appear instead of finding them used up.
+    org = rows["org_settings"][0]
+    for project in rows["projects"]:
+        row = {
+            "search_frequency": project.get("search_frequency", "default"),
+            "refresh_frequency": project.get("refresh_frequency", "default"),
+            "org_discovery_frequency": org["discovery_frequency"],
+            "org_refresh_frequency": org["refresh_frequency"],
+            "run_time": "default",
+            "org_run_time": org["run_time"],
+            "org_weekly_day": org["weekly_day"],
+            "monitors_companies": True,
+        }
+        for kind in ("discovery", "refresh", "signals"):
+            schedule = schedule_for(row | {f"last_{kind}_at": None}, kind, NOW)
+            assert schedule["state"] == "manual", (project["name"], kind)

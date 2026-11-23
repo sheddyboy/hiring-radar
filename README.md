@@ -4,6 +4,8 @@
 
 **Finds the companies an executive search firm should be talking to, and tells it the moment they start hiring senior people.**
 
+**[Try the live demo](https://hiring-radar-eosin.vercel.app)**: one click, fictional data, nothing charged. The demo's server sleeps when idle, so the first load can take about a minute.
+
 ![Refreshing vacancies live: the run reads each jobs board, finds a new role and scores it](docs/images/check-jobs.gif)
 
 Hiring Radar started as a prototype for a UK executive search firm and is now developed independently as a portfolio project. Everything shown here runs on fictional demo data.
