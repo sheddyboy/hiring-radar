@@ -254,7 +254,13 @@
           "scores": {
             "fintech": {
               "score": 72,
-              "why": "Senior finance role, but based in Amsterdam rather than the UK."
+              "why": "Senior finance role, but based in Amsterdam rather than the UK.",
+              "parts": {
+                "location": [
+                  30,
+                  "Amsterdam, outside the project's UK locations"
+                ]
+              }
             }
           }
         },
@@ -436,7 +442,13 @@
           "scores": {
             "fintech": {
               "score": 58,
-              "why": "Senior hire, but compliance sits outside the target roles."
+              "why": "Senior hire, but compliance sits outside the target roles.",
+              "parts": {
+                "role_fit": [
+                  35,
+                  "Compliance is outside the finance and operations target roles"
+                ]
+              }
             }
           }
         }
@@ -852,7 +864,13 @@
             },
             "fintech": {
               "score": 38,
-              "why": "Commercial role outside the fintech project's finance targets."
+              "why": "Commercial role outside the fintech project's finance targets.",
+              "parts": {
+                "role_fit": [
+                  20,
+                  "A sales role, outside the finance and operations targets"
+                ]
+              }
             }
           }
         }
@@ -1319,7 +1337,13 @@
           "scores": {
             "climate": {
               "score": 66,
-              "why": "Target role, but based in Spain."
+              "why": "Target role, but based in Spain.",
+              "parts": {
+                "location": [
+                  25,
+                  "Madrid, outside the project's UK locations"
+                ]
+              }
             }
           }
         }

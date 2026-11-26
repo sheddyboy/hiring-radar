@@ -74,7 +74,10 @@ def clamp(score: int) -> int:
     return max(0, min(100, score))
 
 
-def dimensions(score: int, vacancy: dict, company: dict) -> list[dict[str, Any]]:
+def dimensions(s: dict, vacancy: dict, company: dict) -> list[dict[str, Any]]:
+    # Each part is the overall plus a fixed offset, unless data.json gives the
+    # part that holds the overall down ("parts": {name: [score, reason]}).
+    score = s["score"]
     reasons = {
         "sector": f"{company['sector']} is in the project's sectors",
         "role_fit": f"{vacancy['title']} against the project's target roles",
@@ -87,9 +90,13 @@ def dimensions(score: int, vacancy: dict, company: dict) -> list[dict[str, Any]]
         if score >= 70
         else "Could be filled in-house",
     }
-    return [
-        {"dimension": d, "score": clamp(score + offset), "reason": reasons[d]}
+    parts = {
+        d: (clamp(score + offset), reasons[d])
         for d, offset in DIMENSION_OFFSETS.items()
+    } | {d: tuple(part) for d, part in s.get("parts", {}).items()}
+    return [
+        {"dimension": d, "score": part[0], "reason": part[1]}
+        for d, part in parts.items()
     ]
 
 
@@ -295,7 +302,7 @@ def project_score(vacancy, criteria, s, v, c) -> dict[str, Any]:
         }
     return {
         "relevance_score": s["score"],
-        "score_dimensions": dimensions(s["score"], v, c),
+        "score_dimensions": dimensions(s, v, c),
         "score_reasons": [{"reason": s["why"], "evidence_url": vacancy["url"]}],
     }
 

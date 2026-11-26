@@ -52,7 +52,7 @@ def score_relevance(text: str) -> dict[str, Any]:
             continue
         c, v = found
         s = next(iter(v["scores"].values()))
-        dims = {d["dimension"]: d for d in dimensions(s["score"], v, c)}
+        dims = {d["dimension"]: d for d in dimensions(s, v, c)}
         scores.append(
             {"role": key, "score": s["score"], "reasons": [s["why"]]}
             | {

@@ -1,7 +1,7 @@
 name: Reset demo
 
-# Nightly: reload the hosted demo's fictional data (undoing visitors' changes)
-# and set the shared demo account's password back. The query also keeps the
+# Nightly: bring the hosted demo's schema up to date, reload its fictional data
+# (undoing visitors' changes) and set the shared demo account's password back. The query also keeps the
 # free Supabase project from pausing. Skipped when the secrets are not set.
 on:
   schedule:
@@ -13,7 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       DATABASE_URL: ${{ secrets.DEMO_DATABASE_URL }}
-      DATABASE_URL_DIRECT: ${{ secrets.DEMO_DATABASE_URL }}
+      # Migrations need the session pooler (port 5432); asyncpg fails on the
+      # transaction pooler that DATABASE_URL uses.
+      DATABASE_URL_DIRECT: ${{ secrets.DEMO_DATABASE_URL_DIRECT }}
       SUPABASE_URL: ${{ secrets.DEMO_SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.DEMO_SUPABASE_SECRET_KEY }}
       DEMO_ORG_ID: ${{ secrets.DEMO_ORG_ID }}
@@ -41,6 +43,14 @@ jobs:
           python-version: "3.13"
       - if: steps.check.outputs.ready == 'true'
         run: uv sync --locked --no-dev
+      - name: Apply new migrations
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          if [ -z "$DATABASE_URL_DIRECT" ]; then
+            echo "::warning::DEMO_DATABASE_URL_DIRECT is not set; migrations skipped."
+          else
+            uv run alembic upgrade head
+          fi
       - name: Reload the demo data
         if: steps.check.outputs.ready == 'true'
         run: uv run python -m app.features.demo.seed load --org-id "$DEMO_ORG_ID"

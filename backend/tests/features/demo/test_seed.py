@@ -12,7 +12,7 @@ from app.db import metadata
 from app.features.candidates.checks import has_contact_details
 from app.features.candidates.schemas import CandidateCreate
 from app.features.demo import seed
-from app.features.demo.build import TABLES, build_rows, load_data
+from app.features.demo.build import TABLES, build_rows, dimensions, load_data
 from app.features.demo.drafts import compose
 from app.features.opportunities.checks import checked_guess
 from app.features.outreach.checks import all_flags
@@ -428,3 +428,24 @@ def test_on_a_weekday_follow_up_one_is_due_today() -> None:
     rows = build_rows(load_data(), uuid4(), uuid4(), wednesday)
     step_one = next(t for t in rows["tasks"] if t["step"] == 1)
     assert step_one["due_on"] == date(2026, 11, 25)
+
+
+def test_a_seeded_part_override_names_what_holds_the_overall_down() -> None:
+    s = {"score": 72, "why": "x", "parts": {"location": [30, "Outside the UK"]}}
+    vacancy = {"title": "VP Finance", "location": "Amsterdam"}
+    parts = {d["dimension"]: d for d in dimensions(s, vacancy, {"sector": "Payments"})}
+    assert parts["location"] == {
+        "dimension": "location",
+        "score": 30,
+        "reason": "Outside the UK",
+    }
+    # The other parts keep their offsets from the overall.
+    assert parts["sector"]["score"] == 78 and parts["role_fit"]["score"] == 74
+    assert list(parts) == [
+        "sector",
+        "role_fit",
+        "location",
+        "seniority",
+        "commercial",
+        "agency_demand",
+    ]
