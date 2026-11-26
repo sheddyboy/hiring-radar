@@ -9,15 +9,21 @@ from sqlalchemy.ext.asyncio import create_async_engine
 # Import feature table modules here as slices add them, so autogenerate sees them.
 import app.audit  # noqa: E402, F401
 import app.features.accounts.tables  # noqa: E402, F401
+import app.features.candidates.tables  # noqa: E402, F401
 import app.features.companies.discovery.tables  # noqa: E402, F401
 import app.features.companies.tables  # noqa: E402, F401
+import app.features.contacts.tables  # noqa: E402, F401
 import app.features.exclusions.tables  # noqa: E402, F401
+import app.features.opportunities.tables  # noqa: E402, F401
+import app.features.outreach.tables  # noqa: E402, F401
 import app.features.projects.tables  # noqa: E402, F401
+import app.features.replies.tables  # noqa: E402, F401
 import app.features.research.tables  # noqa: E402, F401
 import app.features.runs.tables  # noqa: E402, F401
 import app.features.schedules.tables  # noqa: E402, F401
 import app.features.signals.tables  # noqa: E402, F401
 import app.features.spend.tables  # noqa: E402, F401
+import app.features.tasks.tables  # noqa: E402, F401
 import app.features.templates.tables  # noqa: E402, F401
 import app.features.vacancies.tables  # noqa: E402, F401
 from app.config import get_settings

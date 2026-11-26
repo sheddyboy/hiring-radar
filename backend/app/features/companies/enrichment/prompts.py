@@ -26,6 +26,10 @@ def enrich_company(
             "null if none.\n"
             "- geographies: countries or cities where the company has offices or "
             "operates. The headquarters counts. Empty if none stated.\n"
+            "- sector: what the company does, as a short industry label of two "
+            'to four words (e.g. "Payments", "Energy software", "Digital '
+            'health"); quote the words that describe its business. null if no '
+            "source says what it does.\n"
             "- Never guess. Leave a fact out rather than infer it."
         ),
         HumanMessage(

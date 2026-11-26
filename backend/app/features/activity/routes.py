@@ -1,5 +1,6 @@
 """GET /activity: what the background worker is doing for the org, what failed
 lately and when each active project's discovery and refresh are next due.
+GET /activity/schedule-check: what the check would queue and its Exa estimate.
 POST /activity/schedule-check: queue the org's due runs now."""
 
 import logging
@@ -14,20 +15,23 @@ from app.audit import write_audit
 from app.auth import CurrentUser, get_current_user
 from app.config import get_settings
 from app.db import get_conn
-from app.features.activity import queries
+from app.features.activity import check_preview, queries
 from app.features.activity.schemas import (
     ActivityOut,
     ActivityRunOut,
     CancelQueuedOut,
+    CheckPreviewOut,
     CompanyScheduleOut,
     ProjectScheduleOut,
     ScheduleCheckOut,
     ScheduleItemOut,
     WorkerOut,
 )
+from app.features.demo.server import require_run_server
 from app.features.runs import queries as run_queries
 from app.features.schedules import queries as schedule_queries
 from app.features.schedules.rules import company_schedule_for, schedule_for
+from app.features.spend import queries as spend
 
 logger = logging.getLogger(__name__)
 
@@ -84,10 +88,32 @@ async def get_activity(user: User, conn: Conn) -> ActivityOut:
     )
 
 
+@router.get("/schedule-check")
+async def schedule_check_preview(user: User, conn: Conn) -> CheckPreviewOut:
+    # What the check below would queue and its Exa estimate; queues nothing.
+    now = datetime.now(UTC)
+    due = await cron.due_project_runs(conn, user.org_id, now)
+    hosts = await cron.due_company_hosts(conn, user.org_id, now)
+    projects = await schedule_queries.list_project_schedules(conn, user.org_id)
+    active = await queries.list_active_runs(conn, user.org_id)
+    out = check_preview.preview(
+        due,
+        hosts,
+        {(r["project_id"], r["kind"]) for r in active},
+        {p["id"]: p["name"] for p in projects},
+        await spend.month_spend(conn, user.org_id, now),
+        await spend.monthly_cap(conn, user.org_id),
+        get_settings(),
+    )
+    return CheckPreviewOut(**out)
+
+
 @router.post("/schedule-check")
 async def schedule_check(user: User, conn: Conn) -> ScheduleCheckOut:
     # The same check the worker runs on its own, for this org only. It queues
-    # only what is due, so any member may run it.
+    # only what is due, so any member may run it. Not on a server whose worker
+    # would never take the runs (demo/server.py).
+    require_run_server(user)
     counts = await cron.queue_due(conn, user.org_id)
     await write_audit(
         conn, user.org_id, user.user_id, "schedule", user.org_id, "check", after=counts

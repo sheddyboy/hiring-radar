@@ -14,6 +14,7 @@ from uuid import UUID, uuid4
 
 from app.features.demo.feeds import job_id, parse_job
 from app.features.demo.history import run_rows
+from app.features.demo.pipeline import add_candidates, add_opportunities
 from app.features.vacancies.matching import allowed_levels, rule_reason, seniority
 from app.features.vacancies.scoring import filtered_row
 
@@ -38,6 +39,13 @@ TABLES = (
     "run_events",
     "exa_calls",
     "company_research",
+    "contacts",
+    "opportunities",
+    "opportunity_events",
+    "candidates",
+    "opportunity_candidates",
+    "tasks",
+    "outreach_messages",
     "audit_log",
 )
 
@@ -46,6 +54,7 @@ SOURCED_FIELDS = ("hq_location", "size_band", "funding_note", "operating_geograp
 
 DIMENSION_OFFSETS = {
     "sector": 6,
+    "role_fit": 2,
     "location": 3,
     "seniority": 0,
     "commercial": -2,
@@ -68,6 +77,7 @@ def clamp(score: int) -> int:
 def dimensions(score: int, vacancy: dict, company: dict) -> list[dict[str, Any]]:
     reasons = {
         "sector": f"{company['sector']} is in the project's sectors",
+        "role_fit": f"{vacancy['title']} against the project's target roles",
         "location": f"{vacancy['location']} against the project's locations",
         "seniority": f"{seniority(vacancy['title']).title()} level against the targets",
         "commercial": "Senior hire central to the business"
@@ -138,6 +148,19 @@ def build_rows(
         c = c | {"index": index}
         companies[c["key"]] = add_company(rows, base, c, projects, owner_id, ago, audit)
 
+    candidates = add_candidates(rows, base, data["candidates"], owner_id, ago)
+    add_opportunities(
+        rows,
+        base,
+        data["opportunities"],
+        projects,
+        companies,
+        candidates,
+        data["sender"],
+        owner_id,
+        ago,
+        audit,
+    )
     research = data["research"]
     run_rows(rows, base, data["runs"], projects, companies, research, owner_id, ago)
     return rows

@@ -30,6 +30,14 @@ Progress = Callable[[dict[str, Any]], Awaitable[None]]
 StopCheck = Callable[[dict[str, Any]], str | None]
 
 
+def poll_seconds() -> float:
+    # Replayed searches (demo) finish in a few polls; real ones take minutes.
+    settings = get_settings()
+    if settings.demo_mode == "replay":
+        return settings.demo_poll_seconds
+    return settings.exa_poll_seconds
+
+
 def search_label(body: dict[str, Any]) -> str:
     search = body.get("search", body)
     return json.dumps(
@@ -182,7 +190,6 @@ async def wait_for_search(
     # finished and the webset is idle, so enrichments are final too. A stopped
     # search is cancelled and keeps what it found; the wait then lets the
     # found items' enrichments finish, for at most CANCEL_GRACE_SECONDS.
-    settings = get_settings()
     started = time.monotonic()
     running_since: float | None = None
     stopped: str | None = None
@@ -223,7 +230,7 @@ async def wait_for_search(
                         await cancel_search(webset_id, search_id)
             elif now - stopped_at > CANCEL_GRACE_SECONDS:
                 break
-            await sleep(settings.exa_poll_seconds)
+            await sleep(poll_seconds())
         progress = progress_of(search)
         cost = cost_of(search)
         span.set_attribute("exa.status", search["status"])
@@ -297,7 +304,7 @@ async def wait_for_webset(
             if time.monotonic() - started > settings.exa_max_wait_seconds:
                 timed_out = True
                 break
-            await sleep(settings.exa_poll_seconds)
+            await sleep(poll_seconds())
         span.set_attribute("exa.status", webset["status"])
         set_json_output(
             span,

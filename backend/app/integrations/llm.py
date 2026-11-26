@@ -40,9 +40,11 @@ async def call_llm[T: BaseModel](
     # Returns None when the reply does not fit the schema, so one bad reply
     # skips a step instead of failing the run.
     if get_settings().demo_mode == "replay":
+        from app.features.demo.limits import live_llm
         from app.features.demo.replay_llm import reply
 
-        return reply(node, schema, messages)
+        if not live_llm(node):
+            return reply(node, schema, messages)
     # One direct call, so Phoenix shows a single LLM span named "score_fit.llm".
     msg = await get_llm(kind).ainvoke(
         messages, response_format=schema, config={"run_name": f"{node}.llm"}

@@ -16,13 +16,13 @@ export function AppShell({ children }: { children: ReactNode }) {
     <AuthGate>
       {(me) => (
         <>
-          <DemoBanner on={me.demo_mode} />
+          <DemoBanner on={me.demo_mode} liveAi={me.demo_live_llm} />
           <header className="border-b">
             <div className="mx-auto flex h-14 max-w-6xl items-center gap-6 px-6">
-              <Link href="/projects" className="font-semibold">
+              <Link href="/projects" className="font-semibold whitespace-nowrap">
                 Hiring Radar
               </Link>
-              <nav className="flex gap-4 text-sm">
+              <nav className="flex gap-4 text-sm whitespace-nowrap">
                 <Link href="/projects" className="text-muted-foreground hover:text-foreground">
                   Projects
                 </Link>
@@ -32,6 +32,21 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link href="/templates" className="text-muted-foreground hover:text-foreground">
                   Templates
                 </Link>
+                {me.people_features && (
+                  <Link href="/candidates" className="text-muted-foreground hover:text-foreground">
+                    Candidates
+                  </Link>
+                )}
+                {me.people_features && (
+                  <Link href="/outreach" className="text-muted-foreground hover:text-foreground">
+                    Outreach
+                  </Link>
+                )}
+                {me.people_features && (
+                  <Link href="/tasks" className="text-muted-foreground hover:text-foreground">
+                    Tasks
+                  </Link>
+                )}
                 <Link href="/activity" className="text-muted-foreground hover:text-foreground">
                   Activity
                 </Link>
@@ -41,8 +56,10 @@ export function AppShell({ children }: { children: ReactNode }) {
               </nav>
               <div className="ml-auto flex items-center gap-3 text-sm">
                 <SchedulesOffBadge />
-                <span className="text-muted-foreground">
-                  {me.full_name} · {me.org_name}
+                {/* The name only, so the header stays on one line with every link;
+                    the workspace shows on hover. */}
+                <span className="whitespace-nowrap text-muted-foreground" title={me.org_name}>
+                  {me.full_name}
                 </span>
                 <Button
                   variant="ghost"

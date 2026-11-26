@@ -3,6 +3,7 @@
 import { formatStat } from "@/features/runs/format";
 import type { SseEvent } from "@/features/runs/sse";
 import { useRunStream } from "@/features/runs/use-run-stream";
+import { formatClock } from "@/lib/dates";
 
 // The API sends each event's body as {message, data, created_at}.
 type EventBody = { message?: string; data?: Record<string, unknown>; created_at?: string };
@@ -40,7 +41,7 @@ export function RunLog({ runId, projectId }: { runId: string; projectId: string 
           return (
             <li key={event.id ?? index} className={event.event === "failed" ? "text-destructive" : ""}>
               <span className="text-muted-foreground">
-                {created_at ? new Date(created_at).toLocaleTimeString() : ""}
+                {created_at ? formatClock(created_at) : ""}
               </span>{" "}
               {message ?? event.event}
             </li>

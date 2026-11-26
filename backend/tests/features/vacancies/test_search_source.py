@@ -79,9 +79,12 @@ async def test_search_excludes_own_ats_and_blocked_sites(world) -> None:
     await search.search_roles(company(), [DOMAIN], NOW)
     [(query, options)] = world["searches"]
     assert query.startswith("Job advert at Monzo (")
-    assert (NOW.date() - options["start_published"]).days == 30
+    # No publish-date filter: Exa drops undated pages (25 Nov review).
+    assert "start_published" not in options
     excluded = options["exclude_domains"]
     assert {"linkedin.com", DOMAIN, "greenhouse.io", "ashbyhq.com"} <= set(excluded)
+    # Exa's people library took result slots with profiles of real people.
+    assert "exa.ai" in excluded
 
 
 async def test_keeps_quoted_single_adverts_as_unverified(world) -> None:
@@ -208,3 +211,55 @@ async def test_role_searches_are_charged(world) -> None:
     budget = {"cap": 1.0, "spent": 0.0, "searches": 0, "skipped": 0, "reported": True}
     await search.search_roles(company(), [DOMAIN], NOW, budget)
     assert budget["searches"] == 1 and budget["spent"] == 0.007
+
+
+def test_query_names_the_projects_target_roles() -> None:
+    # A generic query missed Sunsave's Finance Director (25 Nov review).
+    roles = ["Finance Director", "CFO", "COO"]
+    assert search.query(company(), roles) == (
+        "Job advert at Monzo (monzo.com) for a Finance Director, CFO or COO role, "
+        "with a job description and how to apply"
+    )
+    assert "for a CFO role," in search.query(company(), ["CFO"])
+    assert "senior director, head of or lead role" in search.query(company(), [])
+    many = [f"Role {n}" for n in range(12)]
+    assert "Role 7 role" in search.query(company(), many)
+    assert "Role 8" not in search.query(company(), many)
+
+
+async def test_target_roles_reach_the_search(world) -> None:
+    world["replies"]["SearchRoleList"] = SearchRoleList(roles=[])
+    await search.search_roles(company(), [DOMAIN], NOW, None, ["Finance Director"])
+    [(query, _)] = world["searches"]
+    assert "for a Finance Director role" in query
+
+
+async def test_old_and_closed_adverts_are_dropped_undated_kept(world) -> None:
+    extra = "https://jobs.example.com/monzo-"
+    world["extra"] = [
+        {
+            "title": "Finance Director at Monzo",
+            "url": extra + "old",
+            "content": "Monzo is hiring a Finance Director.",
+            "published_date": "2026-08-01T00:00:00Z",
+        },
+        {
+            "title": "Strategic Finance Lead at Monzo",
+            "url": extra + "paused",
+            "content": "Applications are temporarily paused for this Monzo role.",
+            "published_date": "2026-11-01T00:00:00Z",
+        },
+        {
+            "title": "Finance Director at Monzo",
+            "url": extra + "undated",
+            "content": "Monzo is hiring a Finance Director in London.",
+            "published_date": None,
+        },
+    ]
+    world["replies"]["SearchRoleList"] = SearchRoleList(roles=[])
+    found = await search.search_roles(company(), [DOMAIN], NOW)
+    skipped = found["report"]["skipped"]
+    assert skipped["too_old"] == 1 and skipped["closed"] == 1
+    [prompt] = world["prompts"]
+    assert extra + "undated" in prompt
+    assert extra + "old" not in prompt and extra + "paused" not in prompt

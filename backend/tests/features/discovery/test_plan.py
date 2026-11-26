@@ -139,3 +139,49 @@ async def test_compile_plan_reports_dropped_rules(monkeypatch) -> None:
     result, usage = await plan.compile_plan(CRITERIA)
     assert [c.description for c in result.criteria] == ["HQ in the UK"]
     assert usage["plan_rules_dropped"] == 1
+
+
+def test_prompt_example_names_no_sector() -> None:
+    # The old example ("not a pharma company") was copied into every plan.
+    assert "pharma" not in plan.prompts.plan(CRITERIA, 3)[0].content
+
+
+def test_unasked_exclusion_clauses_are_stripped() -> None:
+    compiled = ExaPlan(
+        query="UK climate tech",
+        criteria=[
+            criterion(
+                "Company operates in climate technology, and is not primarily "
+                "a pharmaceutical company.",
+                "sector",
+            ),
+            criterion("Company has between 50 and 500 employees.", "size"),
+            criterion(
+                "Company is VC-backed and is not a subsidiary of another company.",
+                "ownership",
+            ),
+        ],
+    )
+    kept, stripped = plan.strip_unasked_exclusions(compiled, CRITERIA)
+    # The ownership rule keeps its "not a subsidiary": that is its subject.
+    assert [c.description for c in kept.criteria] == [
+        "Company operates in climate technology.",
+        "Company has between 50 and 500 employees.",
+        "Company is VC-backed and is not a subsidiary of another company.",
+    ]
+    assert stripped == 1
+
+    asked = {**CRITERIA, "exclude_keywords": ["pharmaceutical"]}
+    kept, stripped = plan.strip_unasked_exclusions(compiled, asked)
+    assert kept == compiled and stripped == 0
+
+
+async def test_compile_plan_reports_stripped_exclusions(monkeypatch) -> None:
+    reply = ExaPlan(
+        query="UK healthtech",
+        criteria=[criterion("Company is in healthtech and is not a bank.", "sector")],
+    )
+    monkeypatch.setattr(llm, "get_llm", fake_llm({"ExaPlan": reply}, [], []))
+    result, usage = await plan.compile_plan(CRITERIA)
+    assert [c.description for c in result.criteria] == ["Company is in healthtech."]
+    assert usage["plan_exclusions_stripped"] == 1

@@ -2,7 +2,9 @@
 that the company's own ATS or careers page may not list. Network only, no
 database; refresh stores what this returns.
 
-One Exa search per company (slice 26d), published in the last 30 days.
+One Exa search per company (slice 26d), naming the project's target roles;
+results dated more than search_role_max_age_days ago or saying the advert is
+closed are dropped, undated ones kept (25 Nov review).
 Results on the company's
 own domains, ATS hosts (read directly by refresh) and blocked sites are dropped,
 and a result must name the company. One fast LLM call picks out pages that
@@ -94,12 +96,41 @@ MAX_TITLE = 200
 MAX_SNIPPET = 800
 
 
-def query(company: dict[str, Any]) -> str:
+# Titles named in one query: enough for a project's roles and synonyms.
+MAX_QUERY_ROLES = 8
+# Adverts that say they are closed; the rules drop them before the LLM.
+CLOSED_PHRASES = re.compile(
+    r"\b(no longer accepting applications|applications are (?:temporarily )?"
+    r"(?:paused|closed)|this job is no longer available|job has expired"
+    r"|position has been filled)\b",
+    re.I,
+)
+
+
+def query(company: dict[str, Any], target_roles: list[str] | None = None) -> str:
     # Exa matches meaning, not quoted keywords, so the advert is described.
+    # Naming the project's roles found the Finance Director a generic query
+    # missed (25 Nov review); with none, any senior role.
+    roles = [r.strip() for r in (target_roles or []) if r.strip()][:MAX_QUERY_ROLES]
+    if not roles:
+        wanted = "a senior director, head of or lead role"
+    elif len(roles) == 1:
+        wanted = f"a {roles[0]} role"
+    else:
+        wanted = f"a {', '.join(roles[:-1])} or {roles[-1]} role"
     return (
-        f"Job advert at {company['name']} ({company['domain']}) for a senior "
-        "director, head of or lead role, with a job description and how to apply"
+        f"Job advert at {company['name']} ({company['domain']}) for {wanted}, "
+        "with a job description and how to apply"
     )
+
+
+def too_old(published: str | None, now: datetime) -> bool:
+    # Dated before search_role_max_age_days; an undated result is kept.
+    when = parse_date(published) if published else None
+    if when is None:
+        return False
+    oldest = now - timedelta(days=get_settings().search_role_max_age_days)
+    return when < oldest
 
 
 def agency_rule(url: str, text: str) -> str | None:
@@ -119,10 +150,20 @@ def names_company(result: SearchResult, name: str, anchors: list[str]) -> bool:
 
 
 def usable(
-    results: list[SearchResult], company: dict[str, Any], anchors: list[str]
+    results: list[SearchResult],
+    company: dict[str, Any],
+    anchors: list[str],
+    now: datetime,
 ) -> tuple[dict[str, dict[str, Any]], dict[str, int]]:
     # Results worth reading, by URL, and how many were dropped and why.
-    dropped = {"blocked": 0, "own_site": 0, "ats": 0, "other_company": 0}
+    dropped = {
+        "blocked": 0,
+        "own_site": 0,
+        "ats": 0,
+        "other_company": 0,
+        "too_old": 0,
+        "closed": 0,
+    }
     sources: dict[str, dict[str, Any]] = {}
     for result in results:
         domain = domain_from_url(result.url)
@@ -134,6 +175,10 @@ def usable(
             dropped["ats"] += 1
         elif not names_company(result, company["name"], anchors):
             dropped["other_company"] += 1
+        elif too_old(result.published_date, now):
+            dropped["too_old"] += 1
+        elif CLOSED_PHRASES.search(f"{result.title} {result.content}"):
+            dropped["closed"] += 1
         elif page_key(result.url) not in {page_key(url) for url in sources}:
             sources[result.url] = {
                 "url": result.url,
@@ -204,6 +249,7 @@ async def gather(
     anchors: list[str],
     now: datetime,
     budget: dict[str, Any] | None = None,
+    target_roles: list[str] | None = None,
 ) -> dict[str, Any]:
     # Returns {jobs, counts, report, complete}; complete is False when the
     # search or the LLM reply failed, so the company is searched again soon.
@@ -220,10 +266,11 @@ async def gather(
         return found
     found["counts"]["searches"] += 1
     try:
+        # No publish-date filter: Exa would drop undated pages, and a
+        # company's own job page is often undated; too_old() filters instead.
         outcome = await exa_search.search(
-            query(company),
+            query(company, target_roles),
             num_results=settings.search_roles_results,
-            start_published=(now - timedelta(days=30)).date(),
             exclude_domains=[*BLOCKED_DOMAINS, *anchors, *ATS_HOSTS],
         )
     except httpx.HTTPError as exc:
@@ -235,7 +282,7 @@ async def gather(
         search_budget.charge(budget, outcome.cost_dollars)
     results = outcome.results
     found["report"]["results"] = len(results)
-    sources, found["report"]["skipped"] = usable(results, company, anchors)
+    sources, found["report"]["skipped"] = usable(results, company, anchors, now)
     if not sources:
         return found
     messages = extract_search_roles(
@@ -258,11 +305,14 @@ async def search_roles(
     anchors: list[str],
     now: datetime | None = None,
     budget: dict[str, Any] | None = None,
+    target_roles: list[str] | None = None,
 ) -> dict[str, Any]:
     with chain_span(
         "refresh.search_roles", f"{company['name']} ({company['domain']})"
     ) as span:
         span.set_attribute("company.id", str(company["id"]))
-        found = await gather(company, anchors, now or datetime.now(UTC), budget)
+        found = await gather(
+            company, anchors, now or datetime.now(UTC), budget, target_roles
+        )
         set_json_output(span, found["report"])
     return found

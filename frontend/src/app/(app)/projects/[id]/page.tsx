@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useProjectCompanies } from "@/features/companies/api";
 import { CompaniesTab, type CompanyFilter } from "@/features/companies/companies-tab";
 import { HistoryList } from "@/features/history/history-list";
+import { PipelineTab } from "@/features/opportunities/pipeline-tab";
 import {
   STATUS_LABELS,
   useCloneProject,
@@ -41,6 +42,8 @@ export default function ProjectPage() {
   const [reviewClicks, setReviewClicks] = useState(0);
   // Companies discovery proposed (scheduled or manual) that nobody has triaged yet.
   const proposed = useProjectCompanies(id, "new");
+  // Every company in the project, so a new, empty project can say where to start.
+  const allCompanies = useProjectCompanies(id, null);
 
   if (project.isPending) return <p className="text-muted-foreground">Loading project…</p>;
   if (project.error) return <p className="text-destructive">{project.error.message}</p>;
@@ -124,10 +127,32 @@ export default function ProjectPage() {
           <TabsTrigger value="companies">Companies</TabsTrigger>
           <TabsTrigger value="vacancies">Vacancies</TabsTrigger>
           <TabsTrigger value="signals">Signals</TabsTrigger>
+          <TabsTrigger value="pipeline">Pipeline</TabsTrigger>
           <TabsTrigger value="runs">Runs</TabsTrigger>
           <TabsTrigger value="history">History</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview" className="pt-4">
+        <TabsContent value="overview" className="flex flex-col gap-4 pt-4">
+          {allCompanies.data && allCompanies.data.length === 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Get started</CardTitle>
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3 text-sm">
+                <p>
+                  No companies yet. Preview the search to check the criteria the AI writes from
+                  this brief, then find companies. Or add your own list on Companies.
+                </p>
+                <div className="flex gap-2">
+                  <Button size="sm" onClick={() => setTab("runs")}>
+                    Go to Runs
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => setTab("companies")}>
+                    Go to Companies
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           <Card>
             <CardHeader>
               <CardTitle>Criteria</CardTitle>
@@ -146,6 +171,9 @@ export default function ProjectPage() {
         </TabsContent>
         <TabsContent value="signals" className="pt-4">
           <SignalsTab projectId={p.id} />
+        </TabsContent>
+        <TabsContent value="pipeline" className="pt-4">
+          <PipelineTab projectId={p.id} />
         </TabsContent>
         <TabsContent value="runs" className="pt-4">
           <RunsTab

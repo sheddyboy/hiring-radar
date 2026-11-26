@@ -68,6 +68,26 @@ class ScheduleCheckOut(BaseModel):
     company_refresh: KindCountsOut
 
 
+class CheckPreviewItemOut(BaseModel):
+    # One run the check would queue; already_active ones it skips.
+    project_id: UUID
+    project_name: str
+    kind: Literal["discovery", "refresh", "signals", "company_refresh"]
+    companies: int | None
+    already_active: bool
+    exa_estimate: float
+
+
+class CheckPreviewOut(BaseModel):
+    # What POST /activity/schedule-check would queue now, and its Exa estimate
+    # against what is left of the month (activity/check_preview.py).
+    items: list[CheckPreviewItemOut]
+    runs_to_queue: int
+    exa_estimate: float
+    month_spent: float
+    monthly_cap: float
+
+
 class CancelQueuedOut(BaseModel):
     cancelled: int
 

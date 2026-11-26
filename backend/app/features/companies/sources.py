@@ -27,4 +27,7 @@ BLOCKED_DOMAINS = (
     "craft.co",
     "growjo.com",
     "getlatka.com",
+    # Exa's own people library (exa.ai/library/person/...): profiles of real
+    # people that took role search slots (25 Nov review).
+    "exa.ai",
 )

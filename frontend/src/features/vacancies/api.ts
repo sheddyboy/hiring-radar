@@ -26,6 +26,7 @@ export const REVIEW_LABELS: Record<ReviewStatus, string> = {
 
 export const DIMENSION_LABELS: Record<ScoreDimension["dimension"], string> = {
   sector: "Sector",
+  role_fit: "Role fit",
   location: "Location",
   seniority: "Seniority",
   commercial: "Commercial relevance",

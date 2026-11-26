@@ -64,6 +64,7 @@ async def search_company_roles(
     company: dict[str, Any],
     now: datetime,
     budget: dict[str, Any] | None = None,
+    target_roles: list[str] | None = None,
 ) -> dict[str, int]:
     if not due(company, now):
         return {}
@@ -72,7 +73,7 @@ async def search_company_roles(
         a["alias_domain"]
         for a in await company_queries.list_aliases(conn, org_id, company_id)
     ]
-    found = await search_roles(company, anchors, now, budget)
+    found = await search_roles(company, anchors, now, budget, target_roles)
     counts = {"searched": 1, **found["counts"]}
     if not found["complete"]:
         return counts

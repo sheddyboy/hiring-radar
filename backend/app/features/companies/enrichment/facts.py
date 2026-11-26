@@ -8,9 +8,13 @@ from typing import Any
 from app.features.companies.enrichment.shapes import EnrichmentFacts, Funding
 from app.features.companies.enrichment.size import band_from_headcount
 from app.features.companies.website import page_key
+from app.features.opportunities.checks import has_contact
 
 MAX_GEOGRAPHIES = 10
 MAX_PLACE = 100
+# A sector is a short label ("Energy software"), never a sentence.
+MAX_SECTOR_CHARS = 40
+MAX_SECTOR_WORDS = 5
 MIN_QUOTE = 3
 MAX_TRACE_QUOTE = 200
 
@@ -60,6 +64,16 @@ def funding_date(value: str | None) -> date | None:
 def funding_note(funding: Funding) -> str | None:
     parts = [p for p in (funding.stage, funding.amount, funding.date) if p]
     return ", ".join(parts) or None
+
+
+def sector_label(value: str) -> str | None:
+    # The label tidied, or None when it is empty, too long or holds a contact.
+    label = " ".join(value.split()).strip(" .")
+    if not label or len(label) > MAX_SECTOR_CHARS:
+        return None
+    if len(label.split()) > MAX_SECTOR_WORDS or has_contact(label):
+        return None
+    return label[0].upper() + label[1:]
 
 
 def drop(
@@ -127,3 +141,14 @@ def apply_facts(
             evidence.append(evidence_item(source, geo.quote))
         if places:
             values["operating_geographies"] = list(places.values())
+    sector = facts.sector
+    if "sector" in want and sector:
+        source, reason = quoted_source(sector.source_url, sector.quote, sources)
+        label = sector_label(sector.label)
+        if source and label:
+            values["sector"] = label
+            refs["sector"] = source["url"]
+            evidence.append(evidence_item(source, sector.quote))
+        else:
+            reason = reason or "bad_value"
+            drop(found, "sector", sector.source_url, sector.quote, reason)

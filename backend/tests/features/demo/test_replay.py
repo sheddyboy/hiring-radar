@@ -179,14 +179,16 @@ async def test_call_llm_replays_signals_for_replayed_articles(monkeypatch) -> No
 
 def test_a_node_with_no_replay_skips(caplog) -> None:
     with caplog.at_level(logging.WARNING):
-        reply, usage = replay_llm.reply("score_fit", RoleScoreList, [])
+        reply, usage = replay_llm.reply("no_such_node", RoleScoreList, [])
     assert reply is None
     assert usage["llm_calls"] == 1
     assert "demo replay miss" in caplog.text
 
 
 def test_demo_refuses_only_unsupported_kinds_and_only_in_replay(monkeypatch) -> None:
-    assert not demo_refuses("discovery")
+    assert not demo_refuses("llm_demo")
     monkeypatch.setattr(get_settings(), "demo_mode", "replay")
-    assert demo_refuses("discovery") and demo_refuses("enrich")
+    assert demo_refuses("llm_demo")
+    # Slice 27c: discovery and enrichment replay too.
+    assert not demo_refuses("discovery") and not demo_refuses("enrich")
     assert not demo_refuses("refresh") and not demo_refuses("research")

@@ -8,6 +8,9 @@ import tldextract
 _extract = tldextract.TLDExtract(suffix_list_urls=(), include_psl_private_domains=True)
 
 DOMAIN_RE = re.compile(r"^[a-z0-9-]+(\.[a-z0-9-]+)+$")
+# RFC 2606 reserves .example; the demo's fictional companies use it (slice
+# 27c), and the public suffix list does not know it.
+RESERVED_SUFFIX = ".example"
 
 
 def clean_host(value: str) -> str:
@@ -25,6 +28,8 @@ def canonical_domain(value: str) -> str:
     host = clean_host(value)
     if not DOMAIN_RE.match(host):
         raise ValueError("Not a valid domain")
+    if host.endswith(RESERVED_SUFFIX):
+        return ".".join(host.split(".")[-2:])
     domain = _extract(host).top_domain_under_public_suffix
     if not domain:
         raise ValueError("Not a valid domain")

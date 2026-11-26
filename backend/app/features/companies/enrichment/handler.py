@@ -36,6 +36,7 @@ STATS = (
     "funding",
     "operating_geographies",
     "hq_location",
+    "sector",
     "companies_house_by_name",
     "flagged",
     "exa_companies",
@@ -65,7 +66,13 @@ def payload_ids(payload: dict[str, Any]) -> list[UUID] | None:
 def filled_fields(values: dict[str, Any]) -> set[str]:
     fields = {
         f
-        for f in ("linkedin_url", "size_band", "operating_geographies", "hq_location")
+        for f in (
+            "linkedin_url",
+            "size_band",
+            "operating_geographies",
+            "hq_location",
+            "sector",
+        )
         if f in values
     }
     if {"funding_note", "funding_stage"} & values.keys():

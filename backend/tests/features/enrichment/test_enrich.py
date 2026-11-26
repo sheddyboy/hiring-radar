@@ -1,6 +1,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from app.config import get_settings
 from app.features.companies.enrichment.enrich import gather_company, site_sources
 from app.features.companies.enrichment.shapes import (
@@ -8,6 +10,7 @@ from app.features.companies.enrichment.shapes import (
     Funding,
     Geography,
     Headcount,
+    Sector,
 )
 from tests.features.enrichment.conftest import DOMAIN, HOME, company, site
 
@@ -37,6 +40,9 @@ def good_facts() -> EnrichmentFacts:
             Geography(place="Berlin", source_url=CONTACT, quote="Dublin and Berlin"),
             Geography(place="berlin", source_url=NEWS, quote="an office in Berlin"),
         ],
+        sector=Sector(
+            label=" payments ", source_url=HOME, quote="Payments for small businesses"
+        ),
     )
 
 
@@ -168,6 +174,7 @@ async def test_made_up_quotes_and_unknown_sources_are_dropped(world, spans) -> N
             employees=40, source_url=AU_NEWS, quote="now has 40 employees"
         ),
         geographies=[],
+        sector=None,
     )
     found = await gather_company(company())
     assert "funding_note" not in found["values"]
@@ -184,12 +191,14 @@ async def test_filled_fields_are_not_looked_up(world) -> None:
         linkedin_url="https://www.linkedin.com/company/mine",
         size_band="Consultant says 200",
         funding_note="Series A",
+        sector="Consultant's sector",
         companies_house_number="12345678",
         field_sources={"companies_house_number": HOME},
     )
     world["replies"]["EnrichmentFacts"] = good_facts()
     found = await gather_company(full)
-    # Only geographies are wanted, and they come from the site's pages.
+    # Only geographies are wanted, and they come from the site's pages; the
+    # consultant's sector is never looked up again.
     assert set(found["values"]) == {"operating_geographies"}
 
 
@@ -199,6 +208,7 @@ async def test_nothing_wanted_means_no_calls(world) -> None:
         size_band="Small",
         funding_stage="Seed",
         operating_geographies=["UK"],
+        sector="Payments",
         companies_house_number="12345678",
         field_sources={"companies_house_number": HOME},
     )
@@ -266,6 +276,7 @@ async def test_site_pages_are_sources(world, spans) -> None:
             ),
             headcount=None,
             geographies=[],
+            sector=None,
         )
 
     world["replies"]["EnrichmentFacts"] = reply
@@ -293,3 +304,30 @@ async def test_a_cited_url_with_www_added_still_matches(world) -> None:
     found = await gather_company(company())
     # Stored as the URL we supplied, not the one the LLM wrote.
     assert found["sources"]["funding_note"] == PRESS
+
+
+async def test_sector_is_a_short_label_quoted_from_the_site(world) -> None:
+    # 25 Nov review, finding 6: discovered companies had no sector at all.
+    world["replies"]["EnrichmentFacts"] = good_facts()
+    found = await gather_company(company())
+    assert found["values"]["sector"] == "Payments"
+    assert found["sources"]["sector"] == HOME
+    extracts = [e["extract"] for e in found["evidence"]]
+    assert "Payments for small businesses" in extracts
+
+
+@pytest.mark.parametrize(
+    ("label", "quote"),
+    [
+        ("Payments", "the leading global bank"),  # quote not on any page
+        ("Payments for small and medium businesses across Europe", "Payments"),
+        ("Payments, call ops@northwind.com", "Payments"),
+    ],
+)
+async def test_unquoted_or_odd_sectors_are_dropped(world, label, quote) -> None:
+    facts = good_facts()
+    facts.sector = Sector(label=label, source_url=HOME, quote=quote)
+    world["replies"]["EnrichmentFacts"] = facts
+    found = await gather_company(company())
+    assert "sector" not in found["values"]
+    assert any(d["fact"] == "sector" for d in found["report"]["dropped"])

@@ -40,7 +40,14 @@ class Geography(BaseModel):
     quote: str
 
 
+class Sector(BaseModel):
+    label: str  # two to four words, e.g. "Energy software"
+    source_url: str
+    quote: str
+
+
 class EnrichmentFacts(BaseModel):
     funding: Funding | None
     headcount: Headcount | None
     geographies: list[Geography]
+    sector: Sector | None

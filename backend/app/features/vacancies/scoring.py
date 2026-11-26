@@ -20,7 +20,7 @@ from app.features.vacancies import prompts, queries
 from app.features.vacancies.corrections import apply_corrections
 from app.features.vacancies.matching import allowed_levels, rule_reason
 from app.features.vacancies.prompts import RoleScore, RoleScoreList
-from app.features.vacancies.schemas import DIMENSIONS
+from app.features.vacancies.schemas import DIMENSIONS, FILTER_REASON
 from app.integrations.llm import call_llm
 from app.streaming import emit_event
 
@@ -73,7 +73,7 @@ def score_row(vacancy: dict[str, Any], score: RoleScore | None) -> dict | None:
 def filtered_row(vacancy: dict[str, Any], rule: str) -> dict[str, Any]:
     # Score 0 hides the role from default views and keeps its review status.
     # Parts are filled, not empty, so the query does not treat it as unscored.
-    reason = f"Excluded by project filter: {rule}"
+    reason = f"{FILTER_REASON}: {rule}"
     return {
         "vacancy_id": vacancy["id"],
         "relevance_score": 0,

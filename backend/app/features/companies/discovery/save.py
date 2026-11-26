@@ -10,6 +10,7 @@ from pydantic import ValidationError
 from sqlalchemy.ext.asyncio import AsyncConnection
 
 from app.features.companies import queries as company_queries
+from app.features.companies.contact_text import strip_contact_details
 from app.features.companies.discovery import gates
 from app.features.companies.domains import domain_from_url
 from app.features.companies.enrichment import queries as enrichment_queries
@@ -57,7 +58,7 @@ def company_values(candidate: dict[str, Any]) -> dict[str, Any] | None:
         "name": candidate["name"],
         "domain": candidate["domain"],
         "website": candidate["site"]["home"]["url"],
-        "summary": candidate["description"] or None,
+        "summary": strip_contact_details(candidate["description"]) or None,
         "hq_location": place or None,
         "size_band": band_from_headcount(employees) if employees else None,
         "funding_stage": fact(candidate, "funding_stage"),

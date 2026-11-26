@@ -232,7 +232,7 @@
           "title": "Chief Financial Officer",
           "location": "London",
           "workplace": "hybrid",
-          "days": 6,
+          "days": 10,
           "status": "verified_live",
           "extract": "We are looking for our first CFO to lead finance, treasury and investor relations as we scale across Europe.",
           "scores": {
@@ -291,6 +291,18 @@
           "days": 18,
           "summary": "Northwind Pay's interim CFO is stepping down once a permanent CFO is found.",
           "site": "citydesk.example"
+        }
+      ],
+      "people": [
+        {
+          "name": "Tamsin Okonkwo-Reyes",
+          "title": "Co-founder and CEO",
+          "email": "tamsin@northwindpay.example"
+        },
+        {
+          "name": "Hector Vallance",
+          "title": "Chair of the Board",
+          "email": "hector@northwindpay.example"
         }
       ]
     },
@@ -357,6 +369,18 @@
           "days": 120,
           "summary": "Ledgerline closed a Series B and a debt facility to grow lending.",
           "site": "fintechwire.example"
+        }
+      ],
+      "people": [
+        {
+          "name": "Calloway Brisk",
+          "title": "CEO",
+          "email": "calloway@ledgerline.example"
+        },
+        {
+          "name": "Priyanka Seddon",
+          "title": "Chief Financial Officer",
+          "email": "priyanka@ledgerline.example"
         }
       ]
     },
@@ -429,6 +453,18 @@
           "days": 12,
           "summary": "Brightvault plans to grow its Manchester team by 80 people this year.",
           "site": "northernbiz.example"
+        }
+      ],
+      "people": [
+        {
+          "name": "Isolde Brannigan",
+          "title": "Chief Executive Officer",
+          "email": "isolde@brightvault.example"
+        },
+        {
+          "name": "Femi Ashgrove",
+          "title": "Chief Financial Officer",
+          "email": "femi@brightvault.example"
         }
       ]
     },
@@ -589,6 +625,13 @@
           "days": 20,
           "summary": "Tallyhawk opened a Berlin office.",
           "site": "eurotech.example"
+        }
+      ],
+      "people": [
+        {
+          "name": "Rosalind Achterberg",
+          "title": "Co-founder and CEO",
+          "email": "rosalind@tallyhawk.example"
         }
       ]
     },
@@ -751,6 +794,13 @@
           "summary": "Pennant Insure appointed a new Chief Financial Officer.",
           "site": "citydesk.example"
         }
+      ],
+      "people": [
+        {
+          "name": "Mireille Oduya",
+          "title": "Chief Executive Officer",
+          "email": "mireille@pennant.example"
+        }
       ]
     },
     {
@@ -907,6 +957,18 @@
           "days": 9,
           "summary": "Lumen Clinic's founding CTO moved to an advisory role.",
           "site": "healthwire.example"
+        }
+      ],
+      "people": [
+        {
+          "name": "Anouk Delacroix-Hale",
+          "title": "Chief Executive Officer",
+          "email": "anouk@lumenclinic.example"
+        },
+        {
+          "name": "Soren Whitlock",
+          "title": "Founding CTO, Advisor",
+          "email": "soren@lumenclinic.example"
         }
       ]
     },
@@ -1275,6 +1337,13 @@
           "summary": "Gridspring opened a Madrid office.",
           "site": "eurotech.example"
         }
+      ],
+      "people": [
+        {
+          "name": "Declan Moraitis",
+          "title": "CEO",
+          "email": "declan@gridspring.example"
+        }
       ]
     },
     {
@@ -1472,6 +1541,404 @@
       ]
     }
   ],
+  "discoverable": [
+    {
+      "key": "kestrel",
+      "name": "Kestrel Ledger",
+      "domain": "kestrelledger.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Fintech",
+      "summary": "Accounts payable automation for UK mid-market finance teams.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 240,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "greenhouse",
+      "vacancies": [
+        {
+          "title": "Chief Financial Officer",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 6,
+          "status": "verified_live",
+          "extract": "Lead finance through our next raise and the move into Ireland.",
+          "scores": {
+            "any": {
+              "score": 88,
+              "why": "First CFO at a Series B fintech, inside the project's target roles."
+            }
+          }
+        },
+        {
+          "title": "Financial Controller",
+          "location": "London",
+          "workplace": "hybrid",
+          "days": 12,
+          "status": "verified_live",
+          "extract": "Own month-end close and audit for a team of 140.",
+          "scores": {
+            "any": {
+              "score": 52,
+              "why": "Finance role one level below the target seniority."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Maren Quist",
+          "title": "Chief Executive Officer",
+          "email": "maren@kestrelledger.example"
+        },
+        {
+          "name": "Tobin Ashcroft",
+          "title": "Chief Financial Officer",
+          "email": "tobin@kestrelledger.example"
+        }
+      ]
+    },
+    {
+      "key": "thistledown",
+      "name": "Thistledown Pay",
+      "domain": "thistledownpay.example",
+      "hq_location": "Edinburgh, United Kingdom",
+      "sector": "Payments",
+      "summary": "Business accounts and FX payments for UK exporters.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C",
+      "funding_days_ago": 130,
+      "geographies": [
+        "United Kingdom",
+        "Ireland"
+      ],
+      "ats": "ashby",
+      "vacancies": [
+        {
+          "title": "Chief Operating Officer",
+          "location": "Edinburgh",
+          "workplace": "hybrid",
+          "days": 4,
+          "status": "verified_live",
+          "extract": "Run operations, compliance and customer service as we scale to Europe.",
+          "scores": {
+            "any": {
+              "score": 84,
+              "why": "Senior operations hire at a Series C payments company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Ailsa Morven",
+          "title": "Chief Executive Officer",
+          "email": "ailsa@thistledownpay.example"
+        }
+      ],
+      "replay_conflict": {
+        "funding_stage": "Series D"
+      }
+    },
+    {
+      "key": "copperleaf",
+      "name": "Copperleaf Credit",
+      "domain": "copperleafcredit.example",
+      "hq_location": "Leeds, United Kingdom",
+      "sector": "Lending",
+      "summary": "Point-of-sale finance for home improvement retailers.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 95,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "lever",
+      "vacancies": [
+        {
+          "title": "VP Finance",
+          "location": "Leeds",
+          "workplace": "on-site",
+          "days": 9,
+          "status": "verified_live",
+          "extract": "Build funding lines and investor reporting for our lending book.",
+          "scores": {
+            "any": {
+              "score": 79,
+              "why": "VP Finance at a Series A lender, a target role."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Rhodri Vance",
+          "title": "Chief Executive Officer",
+          "email": "rhodri@copperleafcredit.example"
+        }
+      ]
+    },
+    {
+      "key": "ridgewell",
+      "name": "Ridgewell Pay",
+      "domain": "ridgewellpay.example",
+      "hq_location": "New York, United States",
+      "sector": "Payments",
+      "summary": "Card issuing for US marketplaces.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 200,
+      "geographies": [
+        "United States"
+      ],
+      "ats": "greenhouse",
+      "vacancies": [],
+      "signals": [],
+      "people": []
+    },
+    {
+      "key": "wellmark",
+      "name": "Wellmark Diagnostics",
+      "domain": "wellmarkdx.example",
+      "hq_location": "Cambridge, United Kingdom",
+      "sector": "Diagnostics",
+      "summary": "At-home blood testing with results reviewed by UK clinicians.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 180,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "workable",
+      "vacancies": [
+        {
+          "title": "Chief Financial Officer",
+          "location": "Cambridge",
+          "workplace": "hybrid",
+          "days": 5,
+          "status": "verified_live",
+          "extract": "Lead finance as we sign NHS contracts and prepare a Series C.",
+          "scores": {
+            "any": {
+              "score": 86,
+              "why": "CFO at a Series B diagnostics company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Priya Halloran",
+          "title": "Chief Executive Officer",
+          "email": "priya@wellmarkdx.example"
+        }
+      ]
+    },
+    {
+      "key": "carebridge",
+      "name": "Carebridge Health",
+      "domain": "carebridge.example",
+      "hq_location": "Bristol, United Kingdom",
+      "sector": "Digital health",
+      "summary": "Remote monitoring for care homes, cutting avoidable hospital visits.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series C",
+      "funding_note": "Series C",
+      "funding_days_ago": 300,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "greenhouse",
+      "vacancies": [
+        {
+          "title": "Chief Operating Officer",
+          "location": "Bristol",
+          "workplace": "hybrid",
+          "days": 3,
+          "status": "verified_live",
+          "extract": "Scale delivery to 2,000 care homes across the UK.",
+          "scores": {
+            "any": {
+              "score": 83,
+              "why": "COO at a Series C digital health company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Callum Brierley",
+          "title": "Chief Executive Officer",
+          "email": "callum@carebridge.example"
+        }
+      ]
+    },
+    {
+      "key": "pellucid",
+      "name": "Pellucid Health",
+      "domain": "pellucidhealth.example",
+      "hq_location": "London, United Kingdom",
+      "sector": "Healthtech",
+      "summary": "Symptom-tracking app for long-term conditions.",
+      "size_band": "11-50 employees",
+      "funding_stage": "Seed",
+      "funding_note": "Seed",
+      "funding_days_ago": 60,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": null,
+      "vacancies": [],
+      "signals": [],
+      "people": []
+    },
+    {
+      "key": "tideline",
+      "name": "Tideline Power",
+      "domain": "tidelinepower.example",
+      "hq_location": "Glasgow, United Kingdom",
+      "sector": "Energy",
+      "summary": "Software that schedules grid batteries against wholesale prices.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series B",
+      "funding_note": "Series B",
+      "funding_days_ago": 110,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "ashby",
+      "vacancies": [
+        {
+          "title": "VP Finance",
+          "location": "Glasgow",
+          "workplace": "hybrid",
+          "days": 7,
+          "status": "verified_live",
+          "extract": "Own project finance and reporting for a growing battery portfolio.",
+          "scores": {
+            "any": {
+              "score": 81,
+              "why": "VP Finance at a Series B energy software company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Isla Raeburn",
+          "title": "Chief Executive Officer",
+          "email": "isla@tidelinepower.example"
+        }
+      ]
+    },
+    {
+      "key": "heathfield",
+      "name": "Heathfield Heat",
+      "domain": "heathfieldheat.example",
+      "hq_location": "Birmingham, United Kingdom",
+      "sector": "Clean tech",
+      "summary": "A network of heat pump installers with fixed-price home upgrades.",
+      "size_band": "201-500 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 210,
+      "geographies": [
+        "United Kingdom"
+      ],
+      "ats": "lever",
+      "vacancies": [
+        {
+          "title": "Chief Operating Officer",
+          "location": "Birmingham",
+          "workplace": "on-site",
+          "days": 2,
+          "status": "verified_live",
+          "extract": "Run installer operations across 40 regions.",
+          "scores": {
+            "any": {
+              "score": 85,
+              "why": "COO at a Series A clean tech company."
+            }
+          }
+        },
+        {
+          "title": "Finance Director",
+          "location": "Birmingham",
+          "workplace": "hybrid",
+          "days": 10,
+          "status": "verified_live",
+          "extract": "Own cash, margins and the grant-funded schemes.",
+          "scores": {
+            "any": {
+              "score": 77,
+              "why": "Finance Director at a growing clean tech company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Owen Thackery",
+          "title": "Chief Executive Officer",
+          "email": "owen@heathfieldheat.example"
+        }
+      ]
+    },
+    {
+      "key": "saltmarsh",
+      "name": "Saltmarsh Carbon",
+      "domain": "saltmarshcarbon.example",
+      "hq_location": "Oxford, United Kingdom",
+      "sector": "Climate tech",
+      "summary": "Carbon accounting for food and drink manufacturers.",
+      "size_band": "51-200 employees",
+      "funding_stage": "Series A",
+      "funding_note": "Series A",
+      "funding_days_ago": 75,
+      "geographies": [
+        "United Kingdom",
+        "Netherlands"
+      ],
+      "ats": "teamtailor",
+      "vacancies": [
+        {
+          "title": "Head of Finance",
+          "location": "Oxford",
+          "workplace": "remote",
+          "days": 8,
+          "status": "verified_live",
+          "extract": "First finance hire to run reporting, payroll and the next raise.",
+          "scores": {
+            "any": {
+              "score": 74,
+              "why": "Head of Finance at a Series A climate company."
+            }
+          }
+        }
+      ],
+      "signals": [],
+      "people": [
+        {
+          "name": "Nell Garside",
+          "title": "Chief Executive Officer",
+          "email": "nell@saltmarshcarbon.example"
+        }
+      ]
+    }
+  ],
   "research": {
     "company": "lumen",
     "project": "healthtech",
@@ -1533,6 +2000,288 @@
       ]
     }
   },
+  "opportunities": [
+    {
+      "project": "fintech",
+      "company": "northwind",
+      "vacancy": "Chief Financial Officer",
+      "days": 9,
+      "stage": "open",
+      "hiring_manager": {
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A first CFO after a Series C, scaling across Europe, reports to the CEO, who owns the fundraising and board relationship the role supports.",
+        "alternatives": [
+          "Chair of the board"
+        ]
+      },
+      "candidate": {
+        "key": "cfo_payments",
+        "score": 92,
+        "reasons": [
+          "Took a UK payments scale-up from Series B to C, the stage Northwind Pay has just reached.",
+          "Has set up multi-entity reporting for an EU expansion, as Northwind opens in the Netherlands."
+        ]
+      },
+      "draft": {
+        "status": "sent",
+        "contact": "Co-founder and CEO",
+        "sent_working_days_ago": 3,
+        "subject": "A CFO for Northwind Pay's next stage",
+        "middle": "Congratulations on the $90m Series C and the new Amsterdam office. As Northwind Pay looks for a permanent CFO, I am working with a finance leader who took a UK payments scale-up from Series B to C and set up multi-entity reporting for an EU expansion.\n\nThey also led a $70m Series C process, so they know the investor side of the role as well as the operating side.\n\nWould a short call next week be useful?",
+        "claims": [
+          {
+            "text": "Northwind Pay raised a $90m Series C",
+            "fact": "raised a $90m Series C"
+          },
+          {
+            "text": "Northwind Pay opened an Amsterdam office",
+            "fact": "opened an Amsterdam office"
+          },
+          {
+            "text": "Northwind Pay is looking for a permanent CFO",
+            "fact": "interim CFO is stepping down"
+          },
+          {
+            "text": "took a UK payments scale-up from Series B to C",
+            "fact": "Candidate: CFO who took a UK payments scale-up"
+          },
+          {
+            "text": "set up multi-entity reporting for an EU expansion",
+            "fact": "multi-entity reporting"
+          },
+          {
+            "text": "led a $70m Series C process",
+            "fact": "Led a $70m Series C process"
+          }
+        ]
+      }
+    },
+    {
+      "project": "climate",
+      "company": "gridspring",
+      "vacancy": "Chief Revenue Officer",
+      "days": 3,
+      "stage": "open",
+      "hiring_manager": {
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A first CRO at a Series B company entering Spain and Australia is an executive hire the CEO owns.",
+        "alternatives": []
+      }
+    },
+    {
+      "project": "healthtech",
+      "company": "lumen",
+      "vacancy": "VP Engineering",
+      "days": 2,
+      "stage": "open",
+      "hiring_manager": {
+        "role": "CEO",
+        "confidence": "medium",
+        "reason": "A VP Engineering would usually report to the CTO, but Lumen Clinic's founding CTO has moved to an advisory role, so the CEO most likely owns this hire.",
+        "alternatives": [
+          "CTO"
+        ]
+      }
+    },
+    {
+      "project": "fintech",
+      "company": "tallyhawk",
+      "signal": "expansion",
+      "days": 1,
+      "stage": "open",
+      "hiring_manager": {
+        "role": "CEO",
+        "confidence": "medium",
+        "reason": "A new Berlin office after a Series B extension points to a country lead or COO hire, which the CEO of a company this size owns.",
+        "alternatives": [
+          "COO"
+        ]
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "key": "cfo_payments",
+      "headline": "CFO who took a UK payments scale-up from Series B to C and through its first audit as a regulated firm",
+      "current_title": "Chief Financial Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Payments",
+        "Fintech"
+      ],
+      "locations": [
+        "London"
+      ],
+      "summary": "Finance leader in regulated payments. Built the finance team from five to twenty and led two funding rounds.",
+      "achievements": [
+        "Led a $70m Series C process",
+        "Set up multi-entity reporting for an EU expansion",
+        "Brought month-end close down from fifteen days to five"
+      ],
+      "availability": "open_to_offers"
+    },
+    {
+      "key": "cfo_lending",
+      "headline": "CFO for SME lenders: debt facilities, treasury and investor relations",
+      "current_title": "Chief Financial Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Lending",
+        "Fintech"
+      ],
+      "locations": [
+        "London",
+        "Edinburgh"
+      ],
+      "summary": "Raised and managed forward-flow and warehouse facilities at two venture-backed lenders.",
+      "achievements": [
+        "Closed a £150m warehouse facility",
+        "Built the treasury function from scratch"
+      ],
+      "availability": "available"
+    },
+    {
+      "key": "coo_consumer",
+      "headline": "COO who launched regulated investing products at a consumer fintech",
+      "current_title": "Chief Operating Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Consumer fintech",
+        "Wealth"
+      ],
+      "locations": [
+        "Manchester",
+        "London"
+      ],
+      "summary": "Operator across customer operations, compliance and product launches at a Series C consumer app.",
+      "achievements": [
+        "Took an ISA product live with the regulator in seven months",
+        "Scaled customer operations to support a million users",
+        "Ran the operating plan with the CEO and board"
+      ],
+      "availability": "open_to_offers"
+    },
+    {
+      "key": "vpf_europe",
+      "headline": "VP Finance who opened and runs finance for EU entities of UK fintechs",
+      "current_title": "VP Finance",
+      "seniority": "vp",
+      "sectors": [
+        "Fintech",
+        "Payments"
+      ],
+      "locations": [
+        "Amsterdam",
+        "London"
+      ],
+      "summary": "Statutory reporting, VAT and entity set-up across the Netherlands and Ireland.",
+      "achievements": [
+        "Set up two EU entities and their audits",
+        "Built a shared-service finance team"
+      ],
+      "availability": "not_looking"
+    },
+    {
+      "key": "cto_diagnostics",
+      "headline": "CTO who took a diagnostics platform through medical device certification",
+      "current_title": "Chief Technology Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Healthtech",
+        "Diagnostics"
+      ],
+      "locations": [
+        "Cambridge",
+        "London"
+      ],
+      "summary": "Engineering leader for regulated health software, from a ten-person team to sixty.",
+      "achievements": [
+        "Led the platform to UKCA certification",
+        "Built the data platform behind the clinical trials"
+      ],
+      "availability": "open_to_offers"
+    },
+    {
+      "key": "vpe_digital_health",
+      "headline": "VP Engineering for digital health: grew a clinical product team through a Series B",
+      "current_title": "VP Engineering",
+      "seniority": "vp",
+      "sectors": [
+        "Digital health",
+        "Healthtech"
+      ],
+      "locations": [
+        "London"
+      ],
+      "summary": "Hands-on engineering manager turned VP; known for hiring and for shipping clinical features safely.",
+      "achievements": [
+        "Grew engineering from twelve to forty",
+        "Shipped specialist referrals with NHS integrations"
+      ],
+      "availability": "available"
+    },
+    {
+      "key": "cpo_health",
+      "headline": "Chief Product Officer who built employer-paid health products",
+      "current_title": "Chief Product Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Healthtech",
+        "Insurtech"
+      ],
+      "locations": [
+        "London"
+      ],
+      "summary": "Product leader across B2B2C health and insurance.",
+      "achievements": [
+        "Launched an employer health plan to two hundred clients"
+      ],
+      "availability": "open_to_offers"
+    },
+    {
+      "key": "cro_energy",
+      "headline": "CRO who built international sales for an energy software company",
+      "current_title": "Chief Revenue Officer",
+      "seniority": "executive",
+      "sectors": [
+        "Energy software",
+        "Climate tech"
+      ],
+      "locations": [
+        "London",
+        "Madrid"
+      ],
+      "summary": "Revenue leader who opened Spain and Australia for a grid software company.",
+      "achievements": [
+        "Took ARR from £8m to £30m",
+        "Opened two new countries in eighteen months",
+        "Built partnerships with three utilities"
+      ],
+      "availability": "open_to_offers"
+    },
+    {
+      "key": "cd_cleantech",
+      "headline": "Commercial Director for consumer clean tech: heat pumps and solar",
+      "current_title": "Commercial Director",
+      "seniority": "director",
+      "sectors": [
+        "Clean tech",
+        "Climate tech"
+      ],
+      "locations": [
+        "Glasgow",
+        "Manchester"
+      ],
+      "summary": "Runs consumer sales and installer partnerships for home energy products.",
+      "achievements": [
+        "Doubled installs in a year",
+        "Set up a national installer network"
+      ],
+      "availability": "available"
+    }
+  ],
   "runs": [
     {
       "kind": "discovery",
@@ -1926,6 +2675,30 @@
         "site": "medtechnews.example",
         "title": "Cardiola opens a Berlin office",
         "text": "Cambridge diagnostics company Cardiola (cardiola.example) has opened a Berlin office to support German clinics."
+      },
+      {
+        "company": "kestrel",
+        "kind": "funding",
+        "days": 20,
+        "site": "fintechwire.example",
+        "title": "Kestrel Ledger raises £28m Series B",
+        "text": "Accounts payable start-up Kestrel Ledger (kestrelledger.example) has raised £28m to expand into Ireland."
+      },
+      {
+        "company": "carebridge",
+        "kind": "expansion",
+        "days": 12,
+        "site": "healthbiz.example",
+        "title": "Carebridge Health signs deal with 300 more care homes",
+        "text": "Bristol-based Carebridge Health (carebridge.example) will roll out remote monitoring to 300 more care homes this year."
+      },
+      {
+        "company": "tideline",
+        "kind": "funding",
+        "days": 30,
+        "site": "energynews.example",
+        "title": "Tideline Power closes Series B to grow its battery software",
+        "text": "Glasgow's Tideline Power (tidelinepower.example) closed a Series B round to expand its battery scheduling software."
       }
     ],
     "research": [
@@ -2021,6 +2794,302 @@
       "open_questions": [
         "Try Research on Northwind Pay or Gridspring to see a full note."
       ]
+    },
+    "hiring_manager": [
+      {
+        "company": "brightvault",
+        "title": "Chief Operating Officer",
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A COO at a Series C consumer fintech launching regulated products usually reports to the CEO, who owns the operating plan.",
+        "alternatives": [
+          "Founder"
+        ]
+      },
+      {
+        "company": "tallyhawk",
+        "title": "Chief Operating Officer",
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A Series B company entering Germany hires its COO to run expansion, a hire the CEO owns.",
+        "alternatives": []
+      },
+      {
+        "company": "ledgerline",
+        "title": "Head of Finance",
+        "role": "CFO",
+        "confidence": "medium",
+        "reason": "A head of finance at a Series B lender usually reports to the CFO; with no CFO in place it would be the CEO.",
+        "alternatives": [
+          "CEO"
+        ]
+      },
+      {
+        "company": "pennant",
+        "title": "Chief Financial Officer",
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A CFO at a Series B insurtech reports to the CEO, who also runs the board relationship the role supports.",
+        "alternatives": [
+          "Chair of the board"
+        ]
+      },
+      {
+        "company": "cardiola",
+        "title": "Chief Technology Officer",
+        "role": "CEO",
+        "confidence": "high",
+        "reason": "A CTO at a Series B diagnostics company is an executive hire owned by the CEO.",
+        "alternatives": []
+      },
+      {
+        "company": "solace",
+        "title": "Commercial Director",
+        "role": "Chief Revenue Officer",
+        "confidence": "medium",
+        "reason": "A commercial director at a Series C company with a consumer sales team often reports to a revenue leader; at a smaller company it is the CEO.",
+        "alternatives": [
+          "CEO"
+        ]
+      }
+    ],
+    "hiring_manager_fallback": {
+      "role": "CEO",
+      "confidence": "low",
+      "reason": "Demo replay: no recorded answer for this one, so this is the usual owner of a senior hire at a scale-up. With DEMO_LIVE_LLM on, OpenAI answers instead.",
+      "alternatives": []
+    },
+    "candidate_match": [
+      {
+        "company": "brightvault",
+        "title": "Chief Operating Officer",
+        "candidate": "coo_consumer",
+        "score": 90,
+        "reasons": [
+          "Launched regulated investing products at a consumer fintech, as Brightvault is doing with its ISAs.",
+          "Ran the operating plan with the CEO and board, the hiring manager here."
+        ]
+      },
+      {
+        "company": "gridspring",
+        "title": "Chief Revenue Officer",
+        "candidate": "cro_energy",
+        "score": 93,
+        "reasons": [
+          "Opened Spain and Australia for a grid software company, the markets Gridspring is entering."
+        ]
+      },
+      {
+        "company": "lumen",
+        "title": "VP Engineering",
+        "candidate": "vpe_digital_health",
+        "score": 86,
+        "reasons": [
+          "Grew a clinical product team through a Series B, Lumen Clinic's stage.",
+          "Shipped specialist referrals, Lumen's new product line."
+        ]
+      }
+    ],
+    "outreach_draft": [
+      {
+        "company": "brightvault",
+        "title": "Chief Operating Officer",
+        "subject": "A COO who has launched ISAs before",
+        "middle": "Brightvault's launch of stocks and shares ISAs caught my eye. I am working with a COO who took an ISA product live with the regulator in seven months and scaled customer operations to support a million users.\n\nWith your plan to grow the Manchester team by 80 people this year, their experience of running the operating plan with a CEO and board could be useful.\n\nWould a short call next week help?",
+        "claims": [
+          {
+            "text": "Brightvault launched stocks and shares ISAs",
+            "fact": "launched stocks and shares ISAs"
+          },
+          {
+            "text": "took an ISA product live with the regulator in seven months",
+            "fact": "Took an ISA product live"
+          },
+          {
+            "text": "scaled customer operations to support a million users",
+            "fact": "Scaled customer operations"
+          },
+          {
+            "text": "Brightvault plans to grow its Manchester team by 80 people",
+            "fact": "grow its Manchester team by 80"
+          },
+          {
+            "text": "ran the operating plan with a CEO and board",
+            "fact": "Ran the operating plan"
+          }
+        ]
+      },
+      {
+        "company": "gridspring",
+        "title": "Chief Revenue Officer",
+        "subject": "A CRO for Gridspring's expansion",
+        "middle": "Congratulations on the Madrid office. I am working with a revenue leader who built international sales for an energy software company, opening two new countries in eighteen months, and took ARR from £8m to £30m.\n\nAs Gridspring expands into Spain and Australia after its Series B, they could help you build sales in those markets.\n\nWould a short call next week be useful?",
+        "claims": [
+          {
+            "text": "Gridspring opened a Madrid office",
+            "fact": "opened a Madrid office"
+          },
+          {
+            "text": "built international sales for an energy software company",
+            "fact": "Candidate: CRO who built international sales"
+          },
+          {
+            "text": "opened two new countries in eighteen months",
+            "fact": "Opened two new countries"
+          },
+          {
+            "text": "took ARR from £8m to £30m",
+            "fact": "Took ARR from £8m to £30m"
+          },
+          {
+            "text": "Gridspring is expanding into Spain and Australia after its Series B",
+            "fact": "expand into Spain and Australia"
+          }
+        ]
+      },
+      {
+        "company": "northwind",
+        "title": "Chief Financial Officer",
+        "subject": "A CFO for Northwind Pay's next stage",
+        "middle": "Congratulations on the $90m Series C and the new Amsterdam office. As Northwind Pay looks for a permanent CFO, I am working with a finance leader who took a UK payments scale-up from Series B to C and set up multi-entity reporting for an EU expansion.\n\nThey also led a $70m Series C process, so they know the investor side of the role as well as the operating side.\n\nWould a short call next week be useful?",
+        "claims": [
+          {
+            "text": "Northwind Pay raised a $90m Series C",
+            "fact": "raised a $90m Series C"
+          },
+          {
+            "text": "Northwind Pay opened an Amsterdam office",
+            "fact": "opened an Amsterdam office"
+          },
+          {
+            "text": "Northwind Pay is looking for a permanent CFO",
+            "fact": "interim CFO is stepping down"
+          },
+          {
+            "text": "took a UK payments scale-up from Series B to C",
+            "fact": "Candidate: CFO who took a UK payments scale-up"
+          },
+          {
+            "text": "set up multi-entity reporting for an EU expansion",
+            "fact": "multi-entity reporting"
+          },
+          {
+            "text": "led a $70m Series C process",
+            "fact": "Led a $70m Series C process"
+          }
+        ]
+      }
+    ],
+    "follow_up_draft": [
+      {
+        "company": "northwind",
+        "title": "Chief Financial Officer",
+        "step": 1,
+        "subject": "A CFO for Northwind Pay's next stage",
+        "middle": "A short follow-up to my note last week. One more thing about the CFO I mentioned: they brought month-end close down from fifteen days to five, which tends to matter once a business runs entities in more than one country, as Northwind Pay now does with its Amsterdam office.\n\nIf a permanent CFO is still on your list, I would be glad to share more on a short call.",
+        "claims": [
+          {
+            "text": "brought month-end close down from fifteen days to five",
+            "fact": "month-end close"
+          },
+          {
+            "text": "Northwind Pay opened an Amsterdam office",
+            "fact": "Amsterdam office"
+          },
+          {
+            "text": "Northwind Pay is looking for a permanent CFO",
+            "fact": "interim CFO is stepping down"
+          }
+        ]
+      },
+      {
+        "company": "northwind",
+        "title": "Chief Financial Officer",
+        "step": 2,
+        "subject": "A CFO for Northwind Pay's next stage",
+        "middle": "One last note from me, so I do not crowd your inbox. If the CFO search is already in hand, there is no need to reply.\n\nIf it would help to compare notes on the finance leader who took a UK payments scale-up from Series B to C, I am happy to find a time whenever suits.",
+        "claims": [
+          {
+            "text": "took a UK payments scale-up from Series B to C",
+            "fact": "Candidate: CFO who took a UK payments scale-up"
+          }
+        ]
+      }
+    ],
+    "reply_classify": [
+      {
+        "match": "Tuesday morning",
+        "reply_class": "meeting",
+        "confidence": "high",
+        "reason": "They find the profile relevant and propose a call on Tuesday morning.",
+        "next_step": "Confirm a Tuesday morning slot before 11 and prepare the candidate brief."
+      },
+      {
+        "match": "out of the office until",
+        "reply_class": "out_of_office",
+        "confidence": "high",
+        "reason": "An automatic away message with a return date.",
+        "next_step": "Follow-ups wait until they are back.",
+        "return_working_days": 3
+      },
+      {
+        "match": "hold senior hires",
+        "reply_class": "not_now",
+        "confidence": "high",
+        "reason": "Senior hiring is on hold until the new financial year.",
+        "next_step": "Add a call task to check in again in the spring."
+      },
+      {
+        "match": "Chair of the Board, who is running",
+        "reply_class": "referral",
+        "confidence": "high",
+        "reason": "They say the Chair of the Board runs this search.",
+        "next_step": "Find the Chair of the Board and contact them about the CFO search.",
+        "referral_role": "Chair of the Board"
+      },
+      {
+        "match": "remove me from your list",
+        "reply_class": "unsubscribe",
+        "confidence": "high",
+        "reason": "They ask to be removed and not emailed again.",
+        "next_step": "Do not contact this person again."
+      }
+    ]
+  },
+  "example_replies": [
+    {
+      "key": "meeting",
+      "label": "Asks for a call",
+      "company": "northwind",
+      "text": "Hi,\n\nThanks for sending this over. The profile is relevant: our interim CFO steps down in the new year. Could we speak on Tuesday morning? Any time before 11 works.\n\nTamsin"
+    },
+    {
+      "key": "out_of_office",
+      "label": "Out of office",
+      "company": "brightvault",
+      "text": "Thank you for your email. I am out of the office until {return_date} with limited access to email. For anything urgent please contact the office.\n\nIsolde"
+    },
+    {
+      "key": "not_now",
+      "label": "Not now",
+      "company": "northwind",
+      "text": "Thanks for thinking of us. We have just agreed to hold senior hires until the new financial year, so the timing is not right. Happy to reconnect in the spring."
+    },
+    {
+      "key": "referral",
+      "label": "Points to someone else",
+      "company": "northwind",
+      "text": "Thanks. Hiring for this role sits with our Chair of the Board, who is running the search. I would suggest reaching out there."
+    },
+    {
+      "key": "unsubscribe",
+      "label": "Unsubscribe",
+      "company": "brightvault",
+      "text": "Please remove me from your list. I do not want to receive these emails."
     }
+  ],
+  "sender": {
+    "name": "Demo Consultant",
+    "firm": "Demo Search Partners"
   }
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { useOrgSchedule } from "@/features/settings/api";
+import { useMe } from "@/lib/auth";
 
 // SCHEDULES_ENABLED=false on the API: the worker queues no scheduled runs.
 function useSchedulesOff(): boolean {
@@ -11,7 +12,10 @@ function useSchedulesOff(): boolean {
 }
 
 export function SchedulesOffBadge() {
-  if (!useSchedulesOff()) return null;
+  const off = useSchedulesOff();
+  const me = useMe(true);
+  // In the replay demo the banner already says nothing runs live.
+  if (!off || me.data?.demo_mode) return null;
   return (
     <Link href="/activity" title="Scheduled runs are off in this environment">
       <Badge variant="outline" className="border-amber-500 text-amber-700 dark:text-amber-400">

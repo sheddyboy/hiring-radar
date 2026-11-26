@@ -10,6 +10,7 @@ import { useCompany, type CompanyDetail } from "@/features/companies/api";
 import { AtsForm } from "@/features/companies/ats-form";
 import { CompanyVacancies } from "@/features/companies/company-vacancies";
 import { FillDetailsButton } from "@/features/companies/fill-details-button";
+import { fundingField, fundingText, monthYear, newerFundingNews } from "@/features/companies/funding";
 import { RefreshScheduleForm } from "@/features/companies/refresh-schedule-form";
 import { HistoryList } from "@/features/history/history-list";
 import { ResearchButton } from "@/features/research/research-button";
@@ -18,6 +19,7 @@ import { useCompanySignals } from "@/features/signals/api";
 import { CheckNewsButton } from "@/features/signals/check-news-button";
 import { SignalsList } from "@/features/signals/signals-list";
 import { ExternalLink, safeHref } from "@/lib/links";
+import { formatDate } from "@/lib/dates";
 
 const COMPANIES_HOUSE_URL = "https://find-and-update.company-information.service.gov.uk/company/";
 
@@ -108,6 +110,49 @@ function FactSource({ company, field }: { company: CompanyDetail; field: string 
   );
 }
 
+// The stored funding (note, else stage and month) with its source, and any
+// newer funding round in the news beside it. The news never replaces the
+// stored value: a consultant judges it (25 Nov review, finding 5).
+function Funding({
+  company,
+  fromProject,
+  missing,
+}: {
+  company: CompanyDetail;
+  fromProject: boolean;
+  missing: string;
+}) {
+  const signals = useCompanySignals(company.id);
+  const text = fundingText(company);
+  const field = fundingField(company);
+  const news = newerFundingNews(signals.data ?? [], company.funding_date);
+  const newsHref = safeHref(news?.source_url);
+  return (
+    <>
+      {text && field ? (
+        <>
+          {text}
+          <FactSource company={company} field={field} />
+        </>
+      ) : (
+        <MissingFact company={company} missing={missing} enriched fromProject={fromProject} />
+      )}
+      {news && (
+        <p className="text-xs text-muted-foreground">
+          Newer in the news: {news.summary}{" "}
+          {monthYear(news.published_at)}
+          {newsHref && (
+            <>
+              {" · "}
+              <ExternalLink href={newsHref}>source</ExternalLink>
+            </>
+          )}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Signals({ companyId, fromProject }: { companyId: string; fromProject: boolean }) {
   const signals = useCompanySignals(companyId);
   if (signals.isPending) return <p className="text-sm text-muted-foreground">Loading news…</p>;
@@ -131,7 +176,7 @@ function Evidence({ company }: { company: CompanyDetail }) {
             <div className="flex items-center gap-2">
               <Badge variant="outline">{item.source_type.replaceAll("_", " ")}</Badge>
               <span className="text-xs text-muted-foreground">
-                {new Date(item.retrieved_at).toLocaleDateString()}
+                {formatDate(item.retrieved_at)}
               </span>
               {href && (
                 <span className="text-xs">
@@ -187,7 +232,9 @@ export default function CompanyPage() {
               <div key={key} className="contents">
                 <dt className="text-muted-foreground">{label}</dt>
                 <dd>
-                  {hasValue(c[key]) ? (
+                  {key === "funding_note" ? (
+                    <Funding company={c} fromProject={Boolean(projectId)} missing={missing} />
+                  ) : hasValue(c[key]) ? (
                     <>
                       <FactValue company={c} field={key} />
                       <FactSource company={c} field={key} />

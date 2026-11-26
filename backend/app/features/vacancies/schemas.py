@@ -56,9 +56,12 @@ class ScoreReason(BaseModel):
 
 
 # The parts of a relevance score, in the order they are stored and shown.
-Dimension = Literal["sector", "location", "seniority", "commercial", "agency_demand"]
+Dimension = Literal[
+    "sector", "role_fit", "location", "seniority", "commercial", "agency_demand"
+]
 DIMENSIONS: tuple[Dimension, ...] = (
     "sector",
+    "role_fit",
     "location",
     "seniority",
     "commercial",
@@ -94,10 +97,17 @@ class CompanyVacancyOut(VacancyOut):
     shown_in_project: bool | None = None
 
 
+# How a role the project's rules filtered out is marked in score_reasons, so
+# counts can tell it from a role the LLM scored low (scoring.filtered_row).
+FILTER_REASON = "Excluded by project filter"
+
+
 class VacancySummaryOut(BaseModel):
-    # Open roles in a project: shown by default, hidden below min_score, and
+    # Open roles in a project: shown by default; hidden, either ruled out by
+    # the project's filters (never scored) or scored below min_score; and
     # live roles at monitored companies the next refresh will score.
     shown: int
+    ruled_out: int
     below_threshold: int
     awaiting_score: int
     min_score: int

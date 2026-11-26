@@ -1,10 +1,17 @@
 import type { Schemas } from "@/lib/api";
+import { formatDate, formatDateTime } from "@/lib/dates";
 
 export type AuditEntry = Schemas["AuditEntryOut"];
 type Values = Record<string, unknown> | null | undefined;
 
 // Keys that say where a change happened rather than what changed.
-const CONTEXT_KEYS = new Set(["project_id", "company_id", "vacancy_title", "bulk"]);
+const CONTEXT_KEYS = new Set([
+  "project_id",
+  "company_id",
+  "company_name",
+  "vacancy_title",
+  "bulk",
+]);
 
 const FIELD_LABELS: Record<string, string> = {
   title: "title",
@@ -33,7 +40,7 @@ export function formatValue(key: string, value: unknown): string {
   if (value === null || value === undefined || value === "") return "none";
   if (typeof value === "boolean") return value ? "yes" : "no";
   if (key.endsWith("_at") && typeof value === "string") {
-    return new Date(value).toLocaleDateString();
+    return formatDate(value);
   }
   if (typeof value === "object") return "updated";
   return String(value).replaceAll("_", " ");
@@ -112,6 +119,53 @@ export function describeEntry(entry: AuditEntry): string {
     }
     case "template.delete":
       return `Deleted the template ${before.name}`;
+    case "opportunity.create":
+      if (after.vacancy_title) {
+        const at = after.company_name ? ` at ${after.company_name}` : "";
+        return `Pursued ${after.vacancy_title}${at}`;
+      }
+      return after.signal_summary
+        ? `Pursued the news "${after.signal_summary}"`
+        : "Pursued an opportunity";
+    case "opportunity.update": {
+      const at = after.company_name ? ` at ${after.company_name}` : "";
+      if ("hiring_manager_role" in after) {
+        return `Set the hiring manager${at} to ${after.hiring_manager_role}`;
+      }
+      if ("stage" in after) {
+        return `Moved the opportunity${at} from ${formatValue("stage", before.stage)} to ${formatValue("stage", after.stage)}`;
+      }
+      return `Updated the opportunity${at}: ${changes}`;
+    }
+    case "opportunity.find_contact": {
+      const at = after.company_name ? ` at ${after.company_name}` : "";
+      const found = Number(after.found ?? 0);
+      return `Looked for the hiring manager${at}: found ${found} ${found === 1 ? "person" : "people"}`;
+    }
+    case "opportunity.choose_contact":
+      return `Changed the contact${after.company_name ? ` at ${after.company_name}` : ""}`;
+    case "contact.delete":
+      return `Removed a contact (${before.job_title ?? "a person"})`;
+    case "candidate.create":
+      return `Added the candidate "${after.headline}"`;
+    case "candidate.update":
+      return `Edited the candidate "${after.headline}"`;
+    case "candidate.archive":
+      return `Archived the candidate "${after.headline}"`;
+    case "candidate.restore":
+      return `Restored the candidate "${after.headline}"`;
+    case "opportunity.choose_candidate":
+      return `Chose the candidate "${after.headline}"${after.company_name ? ` for ${after.company_name}` : ""}`;
+    case "opportunity.edit_draft":
+      return `Edited the outreach draft${after.company_name ? ` for ${after.company_name}` : ""}`;
+    case "opportunity.submit_draft":
+      return `Submitted the outreach email${after.company_name ? ` for ${after.company_name}` : ""}`;
+    case "opportunity.approve_draft":
+      return `Approved the outreach email${after.company_name ? ` for ${after.company_name}` : ""}`;
+    case "opportunity.reject_draft":
+      return `Sent back the outreach email${after.company_name ? ` for ${after.company_name}` : ""}`;
+    case "opportunity.send_email":
+      return `Sent the outreach email${after.company_name ? ` for ${after.company_name}` : ""}`;
     case "run.create":
       return `Started a ${formatValue("kind", after.kind)} run`;
     default:
@@ -122,5 +176,5 @@ export function describeEntry(entry: AuditEntry): string {
 }
 
 export function when(value: string): string {
-  return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  return formatDateTime(value);
 }

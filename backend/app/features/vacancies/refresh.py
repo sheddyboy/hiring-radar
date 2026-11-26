@@ -271,13 +271,14 @@ async def refresh_company(
     org_id: UUID,
     company: dict[str, Any],
     budget: dict[str, Any] | None = None,
+    target_roles: list[str] | None = None,
 ) -> dict[str, int]:
     # Its feed first, then a search for roles elsewhere, whatever the feed did:
     # a company with no board or a failed fetch is searched too. budget is the
     # run's Exa search budget (spend.search_budget).
     counts = await refresh_feed(conn, org_id, company)
     found = await search_roles.search_company_roles(
-        conn, org_id, company, datetime.now(UTC), budget
+        conn, org_id, company, datetime.now(UTC), budget, target_roles
     )
     counts = {**counts, **found}
     # Search roles the feed now lists, or that repeat each other, are hidden.
@@ -292,6 +293,7 @@ async def traced_refresh_company(
     org_id: UUID,
     company: dict[str, Any],
     budget: dict[str, Any] | None = None,
+    target_roles: list[str] | None = None,
 ) -> dict[str, int]:
     # One span per company, so its ATS spans sit under the company they were
     # for and the trace shows the domain they were checked against.
@@ -306,7 +308,7 @@ async def traced_refresh_company(
             span.set_attribute(
                 "company.ats", f"{company['ats_provider']}/{company['ats_board']}"
             )
-        counts = await refresh_company(conn, org_id, company, budget)
+        counts = await refresh_company(conn, org_id, company, budget, target_roles)
         set_json_output(span, {"summary": summary(counts), **counts})
     return counts
 
@@ -359,13 +361,17 @@ async def run(conn: AsyncConnection, run: dict[str, Any]) -> dict[str, Any]:
     org = await schedule_queries.get_org_settings(conn, org_id)
     now = datetime.now(UTC)
     budget = await search_budget.open_budget(conn, org_id)
+    # The role search names what this project hires for (25 Nov review).
+    target_roles = (project.get("criteria") or {}).get("target_roles") or []
     for company in monitored:
         if company_ids is None and up_to_date(
             company, org["run_time"], org["weekly_day"], now
         ):
             counts = {"up_to_date": 1}
         else:
-            counts = await traced_refresh_company(conn, org_id, company, budget)
+            counts = await traced_refresh_company(
+                conn, org_id, company, budget, target_roles
+            )
             await company_queries.set_company_refreshed(conn, org_id, company["id"])
         for key, value in counts.items():
             stats[key] += value

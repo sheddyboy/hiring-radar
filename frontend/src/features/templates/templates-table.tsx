@@ -28,6 +28,7 @@ import {
   useUpdateTemplate,
   type Template,
 } from "@/features/templates/api";
+import { formatDate } from "@/lib/dates";
 
 function summary(template: Template): string {
   const { sectors = [], locations = [] } = template.criteria;
@@ -154,7 +155,7 @@ export function TemplatesTable({
               {summary(template) && <span className="text-xs">{summary(template)}</span>}
             </TableCell>
             <TableCell>{template.created_by_name}</TableCell>
-            <TableCell>{new Date(template.updated_at).toLocaleDateString()}</TableCell>
+            <TableCell>{formatDate(template.updated_at)}</TableCell>
             <TableCell>
               {canChange(template, me) && (
                 <div className="flex justify-end gap-1">

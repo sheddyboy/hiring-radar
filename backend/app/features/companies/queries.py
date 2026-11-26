@@ -16,6 +16,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, insert
 from sqlalchemy.ext.asyncio import AsyncConnection
 
+from app.features.companies.contact_text import strip_contact_details
 from app.features.companies.tables import (
     companies,
     company_aliases,
@@ -288,7 +289,16 @@ async def add_evidence(
     # Returns how many new pieces were stored; repeats of a source_url are skipped.
     if not items:
         return 0
-    rows = [{**item, "org_id": org_id, "company_id": company_id} for item in items]
+    # Every extract loses any sentence with an email or phone number first.
+    rows = [
+        {
+            **item,
+            "extract": strip_contact_details(item["extract"]),
+            "org_id": org_id,
+            "company_id": company_id,
+        }
+        for item in items
+    ]
     stmt = (
         insert(evidence)
         .values(rows)

@@ -18,12 +18,18 @@ from sqlalchemy.ext.asyncio import AsyncConnection
 from app import cron
 from app.config import get_settings
 from app.db import get_engine, open_conn
+from app.features.accounts.queries import mode_org_ids
+from app.features.candidates import candidate_match
 from app.features.companies.discovery import handler as discovery
 from app.features.companies.enrichment import handler as enrichment
 from app.features.demo.limits import UNAVAILABLE, demo_refuses
+from app.features.opportunities import hiring_manager
+from app.features.outreach import draft as outreach_draft
+from app.features.replies import classify as reply_classify
 from app.features.research import handler as research
 from app.features.runs import demo, llm_demo, queries
 from app.features.signals import handler as signals
+from app.features.tasks import follow_up, stops
 from app.features.vacancies import refresh
 from app.integrations.http import close_http_client
 from app.logging import org_id_var, project_id_var, run_id_var, setup_logging
@@ -48,6 +54,11 @@ RUN_HANDLERS: dict[str, Handler] = {
     "enrich": enrichment.run,
     "signals": signals.run,
     "research": research.run,
+    "hiring_manager": hiring_manager.run,
+    "candidate_match": candidate_match.run,
+    "outreach_draft": outreach_draft.run,
+    "follow_up_draft": follow_up.run,
+    "reply_classify": reply_classify.run,
 }
 
 MAX_ERROR_LENGTH = 500
@@ -141,6 +152,27 @@ async def schedule_loop(
             await asyncio.wait_for(stop.wait(), every)
 
 
+async def stop_loop(stop: asyncio.Event, every: float) -> None:
+    # Applies the follow-up stop rules to every open task in this worker's
+    # orgs, so an exclusion added, a role closed by refresh or a stage change
+    # stops follow-ups within `every` seconds.
+    if every <= 0:
+        logger.info("Follow-up stop checks are off")
+        return
+    while not stop.is_set():
+        try:
+            async with open_conn() as conn:
+                stopped = await stops.sweep(conn, mode_org_ids())
+            if stopped:
+                logger.info(
+                    "Stop check: follow-ups stopped on %s opportunities", stopped
+                )
+        except Exception:
+            logger.error("Stop check failed", exc_info=True)
+        with suppress(TimeoutError):
+            await asyncio.wait_for(stop.wait(), every)
+
+
 async def main() -> None:
     settings = get_settings()
     setup_logging(settings)
@@ -155,6 +187,7 @@ async def main() -> None:
     schedules = asyncio.create_task(
         schedule_loop(stop, settings.schedule_check_seconds, settings.schedules_enabled)
     )
+    stop_checks = asyncio.create_task(stop_loop(stop, settings.stop_check_seconds))
     logger.info("Worker started")
     # A run in progress finishes before the worker stops.
     while not stop.is_set():
@@ -169,6 +202,7 @@ async def main() -> None:
             await asyncio.wait_for(stop.wait(), settings.worker_poll_seconds)
     await beats
     await schedules
+    await stop_checks
     await close_http_client()
     await get_engine().dispose()
     shutdown_tracing()

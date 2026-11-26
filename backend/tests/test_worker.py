@@ -157,3 +157,39 @@ async def test_schedule_loop_off_when_schedules_disabled(
 
     monkeypatch.setattr(cron, "queue_due", queue_due)
     await worker.schedule_loop(asyncio.Event(), 0.001, enabled=False)
+
+
+async def test_stop_loop_sweeps_the_workers_orgs_then_stops(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from app.features.tasks import stops
+
+    stop = asyncio.Event()
+    sweeps: list[object] = []
+
+    @asynccontextmanager
+    async def open_conn():
+        yield None
+
+    async def sweep(conn, org_ids):
+        sweeps.append(org_ids)
+        if len(sweeps) == 1:
+            raise ConnectionError("database restarting")
+        stop.set()
+        return 1
+
+    monkeypatch.setattr(worker, "open_conn", open_conn)
+    monkeypatch.setattr(stops, "sweep", sweep)
+    await worker.stop_loop(stop, 0.001)
+    # A failed sweep doesn't stop the loop; it is given the mode's org select.
+    assert len(sweeps) == 2 and "organisations" in str(sweeps[0])
+
+
+async def test_stop_loop_off_at_zero(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.features.tasks import stops
+
+    async def sweep(conn, org_ids):
+        raise AssertionError("should not sweep")
+
+    monkeypatch.setattr(stops, "sweep", sweep)
+    await worker.stop_loop(asyncio.Event(), 0)

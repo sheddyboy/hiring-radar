@@ -24,6 +24,7 @@ from app.features.companies.schemas import (
     ImportResult,
     ImportSkip,
 )
+from app.features.demo.limits import wrong_server
 from app.features.exclusions import queries as exclusion_queries
 from app.features.projects.routes import load_editable
 from app.features.runs import queries as run_queries
@@ -171,16 +172,21 @@ async def import_companies(
         ],
     )
     # New rows get their details filled (website, Exa, Companies House).
-    enrich_queued = bool(company_ids) and (
-        await run_queries.create_run(
-            conn,
-            org_id,
-            project_id,
-            user.user_id,
-            "enrich",
-            {"company_ids": [str(i) for i in company_ids]},
+    # Not on a server whose worker would never run it (demo/server.py).
+    enrich_queued = (
+        bool(company_ids)
+        and wrong_server(user.org_is_demo) is None
+        and (
+            await run_queries.create_run(
+                conn,
+                org_id,
+                project_id,
+                user.user_id,
+                "enrich",
+                {"company_ids": [str(i) for i in company_ids]},
+            )
+            is not None
         )
-        is not None
     )
     logger.info(
         "Imported companies to project %s: %d added, %d skipped, enrich queued %s",

@@ -29,21 +29,42 @@ KINDS = ("discovery", "refresh", "signals")
 Counts = dict[str, int]
 
 
-async def queue_due_companies(
+async def due_project_runs(
     conn: AsyncConnection, org_id: UUID | None = None, now: datetime | None = None
-) -> Counts:
-    # Companies due on their own schedule, one refresh run per host project
-    # (their first active monitoring project) naming them in company_ids. A
-    # host whose refresh is already active is skipped: that run reaches them
-    # anyway, since they are not up to date.
+) -> list[tuple[dict, str]]:
+    # (project row, kind) for every project run that is due now.
     now = now or datetime.now(UTC)
-    counts = {"queued": 0, "skipped": 0}
+    return [
+        (project, kind)
+        for project in await schedule_queries.list_project_schedules(conn, org_id)
+        for kind in KINDS
+        if schedule_for(project, kind, now)["state"] == "due"
+    ]
+
+
+async def due_company_hosts(
+    conn: AsyncConnection, org_id: UUID | None = None, now: datetime | None = None
+) -> dict[tuple[UUID, UUID], list[str]]:
+    # Companies due on their own schedule, grouped by host project (their
+    # first active monitoring project): {(org_id, project_id): company ids}.
+    now = now or datetime.now(UTC)
     hosts: dict[tuple[UUID, UUID], list[str]] = {}
     for company in await schedule_queries.list_company_schedules(conn, org_id):
         if company_schedule_for(company, now)["state"] != "due":
             continue
         host = (company["org_id"], company["host_project_id"])
         hosts.setdefault(host, []).append(str(company["id"]))
+    return hosts
+
+
+async def queue_due_companies(
+    conn: AsyncConnection, org_id: UUID | None = None, now: datetime | None = None
+) -> Counts:
+    # One refresh run per host project naming its due companies in
+    # company_ids. A host whose refresh is already active is skipped: that run
+    # reaches them anyway, since they are not up to date.
+    counts = {"queued": 0, "skipped": 0}
+    hosts = await due_company_hosts(conn, org_id, now)
     for (org, project_id), company_ids in hosts.items():
         run = await run_queries.create_run(
             conn, org, project_id, None, "refresh", {"company_ids": company_ids}
@@ -59,18 +80,15 @@ async def queue_due(
     # already queued or running for the project.
     now = now or datetime.now(UTC)
     counts = {kind: {"queued": 0, "skipped": 0} for kind in KINDS}
-    for project in await schedule_queries.list_project_schedules(conn, org_id):
-        for kind in KINDS:
-            if schedule_for(project, kind, now)["state"] != "due":
-                continue
-            # created_by None marks a system run. A scheduled discovery asks
-            # Exa for at most exa_scheduled_count, appended to the project's
-            # webset. None back means a run of this kind is already active.
-            payload = {"scheduled": True} if kind == "discovery" else {}
-            run = await run_queries.create_run(
-                conn, project["org_id"], project["id"], None, kind, payload
-            )
-            counts[kind]["queued" if run else "skipped"] += 1
+    for project, kind in await due_project_runs(conn, org_id, now):
+        # created_by None marks a system run. A scheduled discovery asks Exa
+        # for at most exa_scheduled_count, appended to the project's webset.
+        # None back means a run of this kind is already active.
+        payload = {"scheduled": True} if kind == "discovery" else {}
+        run = await run_queries.create_run(
+            conn, project["org_id"], project["id"], None, kind, payload
+        )
+        counts[kind]["queued" if run else "skipped"] += 1
     counts["company_refresh"] = await queue_due_companies(conn, org_id, now)
     return counts
 

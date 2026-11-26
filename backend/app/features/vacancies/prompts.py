@@ -26,6 +26,7 @@ class RoleScore(BaseModel):
     score: int
     reasons: list[str]
     sector: DimensionScore
+    role_fit: DimensionScore
     location: DimensionScore
     seniority: DimensionScore
     commercial: DimensionScore
@@ -68,14 +69,18 @@ def score_relevance(
             "roles open to those locations count. Score low when the role is "
             "junior, outside the target functions or clearly in another country. "
             "Give 1 to 3 short reasons per role for the overall score.\n\n"
-            "Also score each role from 0 to 100 on five parts, each with one "
+            "Also score each role from 0 to 100 on six parts, each with one "
             "short reason:\n"
             "- sector: the company and role against the project's sectors and "
             "description.\n"
+            "- role_fit: the role's function against the project's target roles "
+            "and description: high for a target role, middling for a close "
+            "neighbour (e.g. Chief of Staff against COO), low for another "
+            "function.\n"
             "- location: the role's location and workplace model against the "
             "project's locations; remote roles open to them count.\n"
-            "- seniority: the role's level against the project's seniority levels "
-            "and target roles.\n"
+            "- seniority: the role's level against the project's seniority "
+            "levels, whatever its function.\n"
             "- commercial: how valuable a search assignment this would be for "
             "the firm: senior, hard to fill, central to the business.\n"
             "- agency_demand: how likely the company is to use an external search "
@@ -86,7 +91,8 @@ def score_relevance(
             "senior people through a search firm.\n"
             "The overall score is your own judgement, not an average: a role in "
             "the wrong country or far too junior scores low overall even if other "
-            "parts are high.\n\n"
+            "parts are high. When the overall is well below most parts, the first "
+            "reason must say which part or fact holds it down.\n\n"
             "Base every reason only on the role details and company news given. "
             "Return one score per role, keyed by its id exactly as given, e.g. R1."
         ),

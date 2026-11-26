@@ -4,7 +4,39 @@ Upcoming slices, grouped by when they can start. Each slice lists the `coverage.
 
 Work top to bottom unless priorities change.
 
-## Current focus: portfolio, phase A (agreed 22 Nov 2026)
+## Current focus: stages 4 to 11 (agreed 23 Nov 2026)
+
+Build the rest of the flow so the whole journey can be demoed from a laptop and recorded on the demo org "Demo Search Partners". One branch each, in order; each slice's plan is approved before code, adds fictional data to `features/demo/data.json` and a scene to `demo-video.md`.
+
+Everything from stage 4 hangs off an **opportunity**: a project pursuing a company, through a vacancy or a signal. Later slices add a card to the opportunity page and kinds to its timeline.
+
+Rules: no paid enterprise accounts; no real people's data stored or shown (people features off by default, fictional fixtures only, shown only in the demo org); outreach only to a local Mailpit; no LinkedIn or WhatsApp automation. None of these slices call Exa.
+
+LLM in the video: the replay setup with `DEMO_LIVE_LLM=true`, which sends the generative nodes listed in `demo/limits.LIVE_LLM_NODES` to OpenAI on fictional data while HTTP and the older nodes still replay. Each slice also adds a replay reply, so replay with no key keeps working.
+
+| # | Branch | Scope | Closes | LLM in video | Status |
+| --- | --- | --- | --- | --- | --- |
+| 28 | `slice/28-opportunities-hiring-manager` | `opportunities` and `opportunity_events`; "Pursue" on a vacancy and on a Signals row; `hiring_manager` run (fast LLM, role only); override; Pipeline tab and opportunity page; `DEMO_LIVE_LLM` | S4.01 to S4.04 | Live | Done |
+| 29 | `slice/29-contacts-fake-provider` | `PEOPLE_FEATURES_ENABLED` (off), `integrations/contacts/` with `PROVIDERS` and a fake provider over fictional people, `contacts` table, "Find contact" card, exclusion check, trace hiding | S4.05, S5.01 to S5.04 | None | Done |
+| 30 | `slice/30-candidate-pool` | `candidates` table, /candidates page (add, edit, archive), best candidate per opportunity with reasons | S6.01, S6.02 | Live | Done |
+| 31 | `slice/31-outreach-drafts` | `outreach_messages` (status `draft`), drafting run, editor card, fact check against what we hold | S6.03, S6.04 | Live | Done |
+| 32 | `slice/32-approval-mailpit` | Statuses `pending`, `approved`, `rejected`, `sent`; /outreach queue page; stdlib SMTP to localhost only, `.example` recipients only; Mailpit setup | S7.01 to S7.03 | None | Done |
+| 33 | `slice/33-follow-ups-stop-rules` | `tasks` table and page, follow-up schedule after a send, stop rules, follow-up drafts through the queue | S8.01 to S8.03 | Live (draft) | Done |
+| 34 | `slice/34-reply-classification` | Paste a reply, classify run, stage change, stop rules (call `tasks/stops.apply_stops`; an out-of-office reply pauses rather than stops, see `slices/33.md`), override | S9.01 to S9.03 | Live | Done |
+| 35 | `slice/35-call-notes` | Upload or paste notes (read as text in the browser), summary run | S10.01, S10.02 | Live | Paused |
+| 36 | `slice/36-proposal-pdf` | Standard terms in Settings, proposal run and editor, PDF export with `fpdf2` | S11.01, S11.02 | Live | Paused |
+| 37 | `slice/37-signed-terms` | Upload a signed PDF (5 MB cap, stored in Postgres), opportunity won, download | S11.03 | None | Paused |
+| 38 | `docs/demo-video-run` | Full dry run of `demo-video.md` on a freshly loaded demo org, fixes only | | Live | Done |
+
+Paused 25 Nov 2026 (the user's call): slices 35 to 37. The demo story ends at scene 7, a booked meeting; to show a deal closing, set the stage to Won on camera. Slice 36 (proposal PDF) is the candidate if a stronger final shot is wanted later, built without call notes. Slice 37 is not needed for the demo.
+
+## Later, optional
+
+| # | Branch | Scope | Status |
+| --- | --- | --- | --- |
+| 27c | `slice/27c-demo-discovery` | Replay for discovery, its preview and enrichment (Exa webset, items and enrichments for new fictional companies), so the demo starts from a blank project; live servers refuse demo-org runs | Done |
+
+## Previous focus: portfolio, phase A (agreed 22 Nov 2026, done)
 
 The project is now a public portfolio piece, Hiring Radar. One branch each, in order.
 
@@ -14,9 +46,8 @@ The project is now a public portfolio piece, Hiring Radar. One branch each, in o
 | 2 | `fix/roles-only-people` | Research notes and signals store roles, never people's names | | Done |
 | 27a | `slice/27a-demo-seed` | Fictional demo dataset and seed CLI, `organisations.is_demo` | | Done |
 | 27b | `slice/27b-demo-replay` | `DEMO_MODE=replay` for refresh, news and research, answered from the demo dataset; other runs refused; demo banner | | Done |
-| 27c | `slice/27c-demo-discovery` | Replay for discovery, its preview and enrichment (Exa webset, items and enrichments for new fictional companies) | | Todo |
 | 4 | `docs/readme-case-study` | README as a case study with screenshots and a GIF | | Done |
-| 5 | `feat/public-release` | Fresh public repo and free-tier demo hosting (ask before anything public): scrub, MIT licence, CI, Docker and Render files, Try the demo, nightly reset | | In progress |
+| 5 | `feat/public-release` | Fresh public repo and free-tier demo hosting (ask before anything public): scrub, MIT licence, CI, Docker and Render files, Try the demo, nightly reset. Left as it is from 23 Nov 2026; sync only when asked | | Done |
 
 ## Previous focus: Exa rebuild (agreed 21 Nov 2026, done)
 

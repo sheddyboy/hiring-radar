@@ -30,6 +30,8 @@ class CurrentUser(BaseModel):
     role: str
     org_id: UUID
     org_name: str
+    # Only demo orgs may use people features (slice 29).
+    org_is_demo: bool = False
 
 
 def issuer() -> str:
@@ -84,6 +86,7 @@ async def load_user(
         role=profile["role"],
         org_id=profile["org_id"],
         org_name=profile["org_name"],
+        org_is_demo=profile.get("org_is_demo", False),
     )
 
 

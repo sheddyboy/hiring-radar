@@ -1,5 +1,5 @@
 import { formatTime } from "@/features/runs/format";
-import type { ScheduleCheck, ScheduleItem } from "@/features/activity/api";
+import type { CheckPreview, ScheduleCheck, ScheduleItem } from "@/features/activity/api";
 
 export function timeAgo(value: string, now: Date = new Date()): string {
   const seconds = Math.max(0, Math.round((now.getTime() - new Date(value).getTime()) / 1000));
@@ -59,6 +59,36 @@ export function checkSummary(check: ScheduleCheck): string {
   const listed =
     parts.length > 1 ? `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}` : parts[0];
   return `Queued ${listed}${already}`;
+}
+
+const KIND_LABELS = {
+  discovery: ["discovery", "discoveries"],
+  refresh: ["vacancy refresh", "vacancy refreshes"],
+  signals: ["news check", "news checks"],
+  company_refresh: ["company refresh", "company refreshes"],
+} as const;
+
+export type PreviewLine = { label: string; projects: string[]; dollars: number };
+
+// One line per kind of run the check would queue: how many, for which
+// projects, and the Exa estimate. Runs already queued or running are left out.
+export function previewLines(preview: CheckPreview): PreviewLine[] {
+  const lines: PreviewLine[] = [];
+  for (const kind of Object.keys(KIND_LABELS) as (keyof typeof KIND_LABELS)[]) {
+    const items = preview.items.filter((i) => i.kind === kind && !i.already_active);
+    if (items.length === 0) continue;
+    const [one, many] = KIND_LABELS[kind];
+    lines.push({
+      label: plural(items.length, one, many),
+      projects: items.map((i) => i.project_name),
+      dollars: items.reduce((sum, i) => sum + i.exa_estimate, 0),
+    });
+  }
+  return lines;
+}
+
+export function dollars(value: number): string {
+  return `$${value.toFixed(2)}`;
 }
 
 // How often the worker checks schedules by itself.

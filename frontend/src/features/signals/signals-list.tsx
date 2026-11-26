@@ -1,6 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { SIGNAL_KIND_LABELS, type Signal } from "@/features/signals/api";
 import { ExternalLink, safeHref } from "@/lib/links";
+import { formatDate } from "@/lib/dates";
 
 type Props = { signals: Signal[]; empty?: string };
 
@@ -17,7 +18,7 @@ export function SignalsList({ signals, empty }: Props) {
           <li key={signal.id} className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm">
             <Badge variant="outline">{SIGNAL_KIND_LABELS[signal.kind]}</Badge>
             <span className="text-xs text-muted-foreground tabular-nums">
-              {new Date(signal.published_at).toLocaleDateString()}
+              {formatDate(signal.published_at)}
             </span>
             <span>{signal.summary}</span>
             {href && (

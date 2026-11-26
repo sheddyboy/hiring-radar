@@ -18,6 +18,7 @@ HAS_BLANK = or_(
     companies.c.operating_geographies.is_(None),
     companies.c.companies_house_number.is_(None),
     companies.c.hq_location.is_(None),
+    companies.c.sector.is_(None),
 )
 SKIPPED_STATUSES = ("excluded", "archived")
 

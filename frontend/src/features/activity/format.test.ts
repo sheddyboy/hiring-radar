@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import {
   checkEvery,
   checkSummary,
+  dollars,
   pausedLabel,
+  previewLines,
   scheduleLabel,
   timeAgo,
 } from "@/features/activity/format";
@@ -99,5 +101,42 @@ describe("checkEvery", () => {
     expect(checkEvery(300)).toBe("A running worker checks schedules every 5 minutes.");
     expect(checkEvery(0)).toContain("off");
     expect(checkEvery(300, false)).toContain("no scheduled runs");
+  });
+});
+
+describe("previewLines", () => {
+  const item = (project_name: string, kind: string, exa_estimate: number, already_active = false) => ({
+    project_id: project_name,
+    project_name,
+    kind: kind as "discovery",
+    companies: null,
+    already_active,
+    exa_estimate,
+  });
+
+  it("groups the runs to queue by kind, with projects and the Exa estimate", () => {
+    const preview = {
+      items: [
+        item("Fintech", "discovery", 1.4),
+        item("Healthtech", "discovery", 1.4),
+        item("Fintech", "refresh", 0.09),
+        item("Climate", "discovery", 1.4, true),
+      ],
+      runs_to_queue: 3,
+      exa_estimate: 2.89,
+      month_spent: 6.52,
+      monthly_cap: 15,
+    };
+    expect(previewLines(preview)).toEqual([
+      { label: "2 discoveries", projects: ["Fintech", "Healthtech"], dollars: 2.8 },
+      { label: "1 vacancy refresh", projects: ["Fintech"], dollars: 0.09 },
+    ]);
+    expect(dollars(2.8)).toBe("$2.80");
+  });
+
+  it("is empty when nothing is due", () => {
+    expect(
+      previewLines({ items: [], runs_to_queue: 0, exa_estimate: 0, month_spent: 0, monthly_cap: 15 }),
+    ).toEqual([]);
   });
 });

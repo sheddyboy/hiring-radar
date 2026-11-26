@@ -21,8 +21,10 @@ import {
   type SignalKind,
   type SignalPeriod,
 } from "@/features/signals/api";
+import { PursueButton } from "@/features/opportunities/pursue-button";
 import { FilterSelect } from "@/features/vacancies/vacancies-tab";
 import { ExternalLink, safeHref } from "@/lib/links";
+import { formatDate } from "@/lib/dates";
 
 const PERIODS: Record<string, string> = {
   "30": "Last 30 days",
@@ -46,7 +48,7 @@ function SignalRow({ projectId, signal }: { projectId: string; signal: ProjectSi
   return (
     <TableRow>
       <TableCell className="whitespace-nowrap text-muted-foreground tabular-nums">
-        {new Date(signal.published_at).toLocaleDateString()}
+        {formatDate(signal.published_at)}
       </TableCell>
       <TableCell>
         <Badge variant="outline">{SIGNAL_KIND_LABELS[signal.kind]}</Badge>
@@ -69,6 +71,9 @@ function SignalRow({ projectId, signal }: { projectId: string; signal: ProjectSi
       </TableCell>
       <TableCell className="whitespace-nowrap">
         <Roles count={signal.relevant_roles} />
+      </TableCell>
+      <TableCell className="text-right">
+        <PursueButton projectId={projectId} signalId={signal.id} />
       </TableCell>
     </TableRow>
   );
@@ -130,6 +135,7 @@ export function SignalsTab({ projectId }: { projectId: string }) {
               <TableHead>Company</TableHead>
               <TableHead>News</TableHead>
               <TableHead>Roles</TableHead>
+              <TableHead />
             </TableRow>
           </TableHeader>
           <TableBody>

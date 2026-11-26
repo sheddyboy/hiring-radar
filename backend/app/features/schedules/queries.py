@@ -67,11 +67,22 @@ async def list_project_schedules(
         pc.c.org_id == projects.c.org_id,
         is_monitored(),
     )
+    monitored_count = (
+        select(func.count())
+        .select_from(pc)
+        .where(
+            pc.c.project_id == projects.c.id,
+            pc.c.org_id == projects.c.org_id,
+            is_monitored(),
+        )
+        .scalar_subquery()
+    )
     stmt = (
         select(
             projects.c.id,
             projects.c.org_id,
             projects.c.name,
+            projects.c.target_volume,
             projects.c.search_frequency,
             projects.c.refresh_frequency,
             projects.c.run_time,
@@ -80,6 +91,7 @@ async def list_project_schedules(
             org_value("run_time").label("org_run_time"),
             org_value("weekly_day").label("org_weekly_day"),
             monitors.label("monitors_companies"),
+            monitored_count.label("monitored_count"),
             last_run_of("discovery").label("last_discovery_at"),
             last_run_of("refresh").label("last_refresh_at"),
             last_run_of("signals").label("last_signals_at"),

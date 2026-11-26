@@ -9,6 +9,7 @@ export type ProjectSchedule = Schemas["ProjectScheduleOut"];
 export type CompanySchedule = Schemas["CompanyScheduleOut"];
 export type ScheduleCheck = Schemas["ScheduleCheckOut"];
 export type CancelQueued = Schemas["CancelQueuedOut"];
+export type CheckPreview = Schemas["CheckPreviewOut"];
 
 export function useActivity() {
   return useQuery({
@@ -16,6 +17,17 @@ export function useActivity() {
     queryFn: () => apiFetch<Activity>("/activity"),
     // A live view: keep statuses, the worker check and due times moving.
     refetchInterval: 5000,
+  });
+}
+
+// What the schedule check would queue and its Exa estimate; queues nothing.
+// Fetched fresh each time the confirm dialog opens.
+export function useCheckPreview(enabled: boolean) {
+  return useQuery({
+    queryKey: ["activity", "check-preview"],
+    queryFn: () => apiFetch<CheckPreview>("/activity/schedule-check"),
+    enabled,
+    staleTime: 0,
   });
 }
 

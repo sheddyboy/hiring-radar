@@ -174,9 +174,11 @@ def progress_reporter(
         else:
             message = (
                 f"Exa found {state['found']} of {search.get('count')}, "
-                f"{state['analyzed']} analysed, about ${estimate:.2f} so far "
-                f"(cap ${cap:.2f})"
+                f"{state['analyzed']} analysed"
             )
+            # A replayed demo search costs nothing, so no live estimate there.
+            if get_settings().demo_mode != "replay":
+                message += f", about ${estimate:.2f} so far (cap ${cap:.2f})"
         state["cost_estimate"] = round(estimate, 4)
         await emit_event(conn, run["org_id"], run["id"], "progress", message, state)
         if not state["found"]:

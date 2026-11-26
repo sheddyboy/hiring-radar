@@ -13,6 +13,7 @@ from app.auth import CurrentUser, get_current_user, get_stream_user
 from app.config import get_settings
 from app.db import get_conn, open_conn
 from app.features.demo.limits import UNAVAILABLE, demo_refuses
+from app.features.demo.server import require_run_server
 from app.features.projects.routes import load_editable, load_project
 from app.features.runs import queries
 from app.features.runs.schemas import RunCreate, RunOut
@@ -35,6 +36,7 @@ KEEPALIVE_SECONDS = 15.0
 async def create(body: RunCreate, user: User, conn: Conn) -> RunOut:
     if body.kind not in RUN_HANDLERS:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "Unknown run kind")
+    require_run_server(user)
     if demo_refuses(body.kind):
         raise HTTPException(status.HTTP_409_CONFLICT, UNAVAILABLE)
     await load_editable(conn, user, body.project_id)

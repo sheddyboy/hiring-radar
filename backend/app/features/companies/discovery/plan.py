@@ -5,6 +5,7 @@ company profile only, so they are never treated as verification. The facts we
 store come from enrichments, which cite outside sources, and our own gates.
 """
 
+import re
 from typing import Any
 
 from app.config import get_settings
@@ -122,6 +123,37 @@ def drop_unlisted(plan: ExaPlan, criteria: dict[str, Any]) -> tuple[ExaPlan, int
     return plan.model_copy(update={"criteria": kept}), len(plan.criteria) - len(kept)
 
 
+# "..., and is not primarily a pharma company": the exclusion clause the
+# prompt allows only when the project lists companies to exclude. The LLM
+# copied the prompt's example into every plan (25 Nov review, finding 3).
+EXCLUSION_CLAUSE = re.compile(
+    r",?\s+(?:and|but)\s+(?:is\s+)?not\s+[^.;]*", re.IGNORECASE
+)
+
+
+def strip_unasked_exclusions(
+    plan: ExaPlan, criteria: dict[str, Any]
+) -> tuple[ExaPlan, int]:
+    # With no exclude keywords, removes "and is not ..." from the sector rule;
+    # returns the plan and how many rules lost a clause.
+    if criteria.get("exclude_keywords"):
+        return plan, 0
+    kept: list[PlannedCriterion] = []
+    stripped = 0
+    for c in plan.criteria:
+        # Only the sector rule may carry one; the ownership rule rightly says
+        # "and is not a subsidiary".
+        if c.checks != "sector":
+            kept.append(c)
+            continue
+        text = EXCLUSION_CLAUSE.sub("", c.description).strip()
+        if text != c.description.strip():
+            stripped += 1
+            text = text if text.endswith(".") else f"{text}."
+        kept.append(PlannedCriterion(description=text, checks=c.checks))
+    return plan.model_copy(update={"criteria": kept}), stripped
+
+
 def fallback_plan(criteria: dict[str, Any]) -> ExaPlan:
     # With no usable LLM reply, Exa derives criteria from the description.
     return ExaPlan(query=criteria["description"], criteria=[])
@@ -138,6 +170,9 @@ async def compile_plan(criteria: dict[str, Any]) -> tuple[ExaPlan, dict[str, int
     plan, dropped = drop_unlisted(plan, criteria)
     if dropped:
         usage = {**usage, "plan_rules_dropped": dropped}
+    plan, stripped = strip_unasked_exclusions(plan, criteria)
+    if stripped:
+        usage = {**usage, "plan_exclusions_stripped": stripped}
     return plan, usage
 
 

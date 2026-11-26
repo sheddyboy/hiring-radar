@@ -132,8 +132,9 @@ async def test_scoring_candidates_are_unscored_or_changed_live_roles() -> None:
     assert "LEFT OUTER JOIN project_vacancies" in sql
     assert "project_vacancies.vacancy_id IS NULL" in sql
     assert "vacancies.changed_at > project_vacancies.scored_at" in sql
-    # Roles scored before slice 17 are rescored to get their score parts.
-    assert "project_vacancies.score_dimensions = '[]'::jsonb" in sql
+    # Roles scored without the current parts (no role_fit) are rescored.
+    assert "NOT ((project_vacancies.score_dimensions @> " in sql
+    assert conn.params[0]["score_dimensions_1"] == [{"dimension": "role_fit"}]
     # Search roles too, but not duplicates (slice 19).
     assert "vacancies.source = " in sql and "vacancies.duplicate_of IS NULL" in sql
     # A news signal found after the score brings the role back, in this org only.
@@ -212,14 +213,17 @@ class OneRowConn(FakeConn):
         return self
 
     def one(self) -> dict:
-        return {"shown": 3, "below_threshold": 7}
+        return {"shown": 3, "ruled_out": 100, "below_threshold": 7}
 
 
 async def test_project_counts_split_open_roles_at_the_threshold() -> None:
     conn = OneRowConn()
     counts = await queries.count_project_vacancies(conn, ORG, uuid4(), 50)
-    assert counts == {"shown": 3, "below_threshold": 7}
+    assert counts == {"shown": 3, "ruled_out": 100, "below_threshold": 7}
     sql = conn.sql[0]
+    # Ruled-out roles are told apart by the filter's reason (25 Nov review).
+    assert "project_vacancies.score_reasons[" in sql
+    assert any("Excluded by project filter" in str(v) for v in conn.params[0].values())
     assert "count(*) FILTER (WHERE project_vacancies.relevance_score >=" in sql
     assert "count(*) FILTER (WHERE project_vacancies.relevance_score <" in sql
     assert "vacancies.status IN" in sql

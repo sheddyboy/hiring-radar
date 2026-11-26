@@ -24,6 +24,7 @@ async def get_profile(conn: AsyncConnection, user_id: UUID) -> dict | None:
             profiles.c.full_name,
             profiles.c.role,
             organisations.c.name.label("org_name"),
+            organisations.c.is_demo.label("org_is_demo"),
         )
         .join(organisations, organisations.c.id == profiles.c.org_id)
         .where(profiles.c.id == user_id)

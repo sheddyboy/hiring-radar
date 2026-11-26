@@ -23,6 +23,7 @@ from app.config import get_settings
 from app.features.companies.tables import companies, project_companies
 from app.features.projects.tables import projects
 from app.features.signals.tables import company_signals
+from app.features.vacancies.schemas import FILTER_REASON
 from app.features.vacancies.tables import project_vacancies, vacancies, vacancy_events
 
 # Project company statuses whose vacancies are refreshed.
@@ -339,14 +340,15 @@ async def list_scoring_candidates(
                     vacancies.c.duplicate_of.is_(None),
                 ),
             ),
-            # New, changed since scored, scored before slice 17 added the
-            # score parts (empty score_dimensions), or scored before the
+            # New, changed since scored, scored before its current score parts
+            # (no role_fit part, added after slice 17's first five), or scored
+            # before the
             # criteria last changed, so old scores catch up; or the company has
             # a signal found since it was scored, which may change its demand.
             or_(
                 pv.c.vacancy_id.is_(None),
                 vacancies.c.changed_at > pv.c.scored_at,
-                pv.c.score_dimensions == text("'[]'::jsonb"),
+                ~pv.c.score_dimensions.contains([{"dimension": "role_fit"}]),
                 pv.c.scored_at < projects.c.criteria_changed_at,
                 new_signal,
             ),
@@ -449,18 +451,29 @@ async def list_project_vacancies(
 async def count_project_vacancies(
     conn: AsyncConnection, org_id: UUID, project_id: UUID, min_score: int
 ) -> dict[str, int]:
-    # Open scored roles, split at the threshold the project list hides below.
+    # Open scored roles, split at the threshold the project list hides below;
+    # the hidden ones split again into those the project's rules ruled out
+    # (never scored by the LLM) and those scored below the threshold.
     score = project_vacancies.c.relevance_score
+    first_reason = project_vacancies.c.score_reasons[0]["reason"].astext
+    ruled = first_reason.startswith(FILTER_REASON)
     stmt = (
         project_vacancy_select(org_id, project_id)
         .with_only_columns(
             func.count().filter(score >= min_score).label("shown"),
-            func.count().filter(score < min_score).label("below_threshold"),
+            func.count().filter(score < min_score, ruled).label("ruled_out"),
+            func.count()
+            .filter(score < min_score, or_(~ruled, first_reason.is_(None)))
+            .label("below_threshold"),
         )
         .where(vacancies.c.status.in_(OPEN))
     )
     row = (await conn.execute(stmt)).mappings().one()
-    return {"shown": row["shown"], "below_threshold": row["below_threshold"]}
+    return {
+        "shown": row["shown"],
+        "ruled_out": row["ruled_out"],
+        "below_threshold": row["below_threshold"],
+    }
 
 
 async def get_project_vacancy(

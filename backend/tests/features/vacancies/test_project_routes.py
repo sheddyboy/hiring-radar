@@ -189,7 +189,7 @@ def summary(monkeypatch: pytest.MonkeyPatch, store: Store) -> list:
 
     async def count_project_vacancies(conn, org_id, project_id, min_score) -> dict:
         seen.append((org_id, project_id, min_score))
-        return {"shown": 2, "below_threshold": 5}
+        return {"shown": 2, "ruled_out": 9, "below_threshold": 5}
 
     async def list_scoring_candidates(conn, org_id, project_id) -> list[dict]:
         # One changed role already scored, two never scored.
@@ -210,6 +210,7 @@ async def test_summary_counts_hidden_and_awaiting_roles(
     assert res.status_code == 200
     assert res.json() == {
         "shown": 2,
+        "ruled_out": 9,
         "below_threshold": 5,
         "awaiting_score": 2,
         "min_score": 50,

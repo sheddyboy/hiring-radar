@@ -1,5 +1,7 @@
+import { formatDateTime } from "@/lib/dates";
+
 export function formatTime(value: string): string {
-  return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  return formatDateTime(value);
 }
 
 export function formatDuration(start: string | null, end: string | null): string {

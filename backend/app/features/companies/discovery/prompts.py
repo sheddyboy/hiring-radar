@@ -48,8 +48,10 @@ def plan(criteria: dict[str, Any], recent_years: int) -> list[BaseMessage]:
             '"likely to hire" into a rule.\n'
             "- One subject per rule. The size rule is headcount or revenue "
             "only, never growth; the funding rule is stage and recency only. "
-            "The only merge allowed: put excluded sectors or keywords into the "
-            'sector rule ("... and is not a pharma company").\n'
+            "The only merge allowed: when the project lists companies to "
+            'exclude, add them to the sector rule as "... and is not a <excluded '
+            "kind of company>\", using the project's own words. With none "
+            "listed, a rule never says what a company is not.\n"
             "- When funding stages are given, the funding rule says the latest "
             f"round was announced in the last {recent_years} years. When "
             "ownership is given or implied, include whether the company is "

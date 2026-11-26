@@ -34,7 +34,7 @@ from app.tracing import chain_span, set_json_output
 
 logger = logging.getLogger(__name__)
 
-FIELDS = ("linkedin_url", "size_band", "funding", "operating_geographies")
+FIELDS = ("linkedin_url", "size_band", "funding", "operating_geographies", "sector")
 # The column that shows a wanted field was filled.
 FILLED_BY = {"funding": "funding_note"}
 # search_failures counts Companies House lookups that failed, so the company
@@ -50,7 +50,7 @@ COUNTS = (
 
 def wanted_fields(company: dict[str, Any]) -> set[str]:
     want = set()
-    for field in ("linkedin_url", "size_band", "operating_geographies"):
+    for field in ("linkedin_url", "size_band", "operating_geographies", "sector"):
         if not company.get(field):
             want.add(field)
     if not (company.get("funding_note") or company.get("funding_stage")):

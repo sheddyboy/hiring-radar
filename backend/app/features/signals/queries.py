@@ -119,6 +119,16 @@ async def recent_signals(
     )
 
 
+async def get_signal(
+    conn: AsyncConnection, org_id: UUID, signal_id: UUID
+) -> dict | None:
+    stmt = select(company_signals).where(
+        company_signals.c.org_id == org_id, company_signals.c.id == signal_id
+    )
+    row = (await conn.execute(stmt)).mappings().first()
+    return dict(row) if row else None
+
+
 async def list_company_signals(
     conn: AsyncConnection, org_id: UUID, company_id: UUID
 ) -> list[dict]:

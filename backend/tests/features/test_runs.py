@@ -191,15 +191,41 @@ async def test_demo_mode_refuses_runs_it_cannot_replay(
 ) -> None:
     monkeypatch.setattr(get_settings(), "demo_mode", "replay")
     uid = add_user(store)
+    store.profiles[uid]["org_is_demo"] = True
     pid = str(add_project(store, uid))
-    body = {"project_id": pid, "kind": "discovery"}
+    body = {"project_id": pid, "kind": "llm_demo"}
     response = await client.post("/runs", json=body, headers=headers(uid))
     assert response.status_code == 409
     assert "Not available in the demo" in response.json()["detail"]
     assert store.runs == {}
-    body = {"project_id": pid, "kind": "demo"}
+    # Since slice 27c discovery replays too.
+    body = {"project_id": pid, "kind": "discovery"}
     response = await client.post("/runs", json=body, headers=headers(uid))
     assert response.status_code == 201
+
+
+@pytest.mark.parametrize(
+    ("mode", "demo_org", "says"),
+    [("off", True, "demo server"), ("replay", False, "only runs the demo")],
+)
+async def test_a_run_no_worker_here_would_take_is_refused(
+    client: AsyncClient,
+    store: Store,
+    monkeypatch: pytest.MonkeyPatch,
+    mode: str,
+    demo_org: bool,
+    says: str,
+) -> None:
+    # Workers claim only their own mode's orgs, so such a run would wait
+    # forever (25 Nov review, finding 9).
+    monkeypatch.setattr(get_settings(), "demo_mode", mode)
+    uid = add_user(store)
+    store.profiles[uid]["org_is_demo"] = demo_org
+    body = {"project_id": str(add_project(store, uid)), "kind": "discovery"}
+    response = await client.post("/runs", json=body, headers=headers(uid))
+    assert response.status_code == 409
+    assert says in response.json()["detail"]
+    assert store.runs == {}
 
 
 async def test_duplicate_active_run_conflicts(

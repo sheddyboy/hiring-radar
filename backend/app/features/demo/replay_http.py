@@ -2,8 +2,10 @@
 
 http.get_http_client() routes every request here when DEMO_MODE=replay. ATS
 feeds list the seeded roles plus the replay's new ones; Exa news search and
-research come from the replay section; Exa reports no cost. Anything else is a
-404 and a "demo replay miss" log line.
+research come from the replay section; Exa Websets (discovery, its preview and
+enrichment imports) from replay_websets; each demo company's own pages from
+sites. Exa reports no cost. Anything else is a 404 and a "demo replay miss"
+log line.
 """
 
 import json
@@ -16,8 +18,11 @@ from typing import Any
 import httpx
 
 from app.config import get_settings
+from app.features.demo import replay_websets
 from app.features.demo.build import ats_job, load_data
 from app.features.demo.feeds import board_body
+from app.features.demo.sites import site_page
+from app.integrations.companies_house import BASE_URL as COMPANIES_HOUSE
 
 logger = logging.getLogger(__name__)
 
@@ -33,8 +38,12 @@ ATS_ROUTES = (
 
 @lru_cache
 def data() -> dict[str, Any]:
-    companies = [c | {"index": i} for i, c in enumerate(load_data()["companies"])]
-    return load_data() | {"companies": companies}
+    # Seeded companies, then the discover-only ones (never seeded, only found
+    # by a replayed discovery run), numbered together so job ids stay unique.
+    raw = load_data()
+    every = raw["companies"] + raw.get("discoverable", [])
+    companies = [c | {"index": i} for i, c in enumerate(every)]
+    return raw | {"companies": companies}
 
 
 def company_by(field: str, value: str) -> dict[str, Any] | None:
@@ -102,6 +111,33 @@ def ats_feed(request: httpx.Request) -> httpx.Response | None:
     return respond(200, body, kind)
 
 
+# Board details a careers link is checked against (vacancies/sources/probe):
+# (host, path pattern, provider); group 1 is the board.
+BOARD_INFO_ROUTES = (
+    ("boards-api.greenhouse.io", r"/v1/boards/([^/]+)", "greenhouse"),
+    ("jobs.ashbyhq.com", r"/([^/]+)", "ashby"),
+    ("apply.workable.com", r"/api/v1/accounts/([^/]+)", "workable"),
+)
+
+
+def board_info(request: httpx.Request) -> httpx.Response | None:
+    # A board's name and website, for boards found on a demo careers page.
+    # The probe guesses slugs, so an unknown board is a quiet 404, not a miss.
+    for host, pattern, provider in BOARD_INFO_ROUTES:
+        match = re.fullmatch(pattern, request.url.path)
+        if request.url.host != host or not match:
+            continue
+        c = company_by("key", match.group(1))
+        if c is None or c["ats"] != provider:
+            return respond(404, {"error": "board not found"})
+        site = f"https://{c['domain']}/"
+        if provider == "ashby":
+            page = f'<script>window.__appData = {{"publicWebsite":"{site}"}}</script>'
+            return respond(200, page, "text/html")
+        return respond(200, {"name": c["name"], "url": site})
+    return None
+
+
 def news_results(body: dict[str, Any]) -> list[dict[str, Any]]:
     # Articles for the one company whose domain the query names.
     query = body.get("query", "")
@@ -149,6 +185,8 @@ def research_run(run_id: str) -> dict[str, Any]:
 
 def exa(request: httpx.Request) -> httpx.Response:
     path = request.url.path
+    if path.startswith(replay_websets.WEBSETS):
+        return replay_websets.handle(request, data()["companies"])
     body = json.loads(request.content or b"{}")
     if request.method == "POST" and path == "/search":
         found = news_results(body) if body.get("category") == "news" else []
@@ -163,10 +201,40 @@ def exa(request: httpx.Request) -> httpx.Response:
     return miss(request)
 
 
+def company_site(request: httpx.Request) -> httpx.Response | None:
+    # A demo company's own pages on its .example domain; None for other hosts.
+    c = company_by("domain", request.url.host.removeprefix("www."))
+    if c is None:
+        return None
+    html = site_page(c, request.url.path)
+    if html is None:
+        # A page the site lacks (/contact, /legal...) is a normal 404, not a miss.
+        return respond(404, "Not found", "text/html")
+    return respond(200, html, "text/html; charset=utf-8")
+
+
+def companies_house(request: httpx.Request) -> httpx.Response | None:
+    # Demo companies are fictional: the register knows none of them.
+    if request.url.host != httpx.URL(COMPANIES_HOUSE).host:
+        return None
+    if request.url.path == "/search/companies":
+        return respond(200, {"items": []})
+    return respond(404, {"errors": [{"error": "company-profile-not-found"}]})
+
+
 def handle(request: httpx.Request) -> httpx.Response:
-    if request.url.host == httpx.URL(get_settings().exa_base_url).host:
+    host = request.url.host
+    if host == httpx.URL(get_settings().exa_base_url).host:
         return exa(request)
-    return ats_feed(request) or miss(request)
+    if host == replay_websets.UPLOAD_HOST:
+        return replay_websets.upload(request)
+    return (
+        ats_feed(request)
+        or board_info(request)
+        or company_site(request)
+        or companies_house(request)
+        or miss(request)
+    )
 
 
 def replay_client() -> httpx.AsyncClient:

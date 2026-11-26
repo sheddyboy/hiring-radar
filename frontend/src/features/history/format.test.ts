@@ -86,3 +86,49 @@ describe("template entries", () => {
     ).toBe("Deleted the template UK fintech");
   });
 });
+
+describe("opportunity entries", () => {
+  it("name what was pursued and what changed", () => {
+    const created = entry({
+      entity: "opportunity",
+      action: "create",
+      after: { company_name: "Northwind Pay", vacancy_title: "Chief Financial Officer" },
+    });
+    expect(describeEntry(created)).toBe("Pursued Chief Financial Officer at Northwind Pay");
+    const news = entry({
+      entity: "opportunity",
+      action: "create",
+      after: { company_name: "Tallyhawk", signal_summary: "Tallyhawk opened a Berlin office." },
+    });
+    expect(describeEntry(news)).toBe('Pursued the news "Tallyhawk opened a Berlin office."');
+    const corrected = entry({
+      entity: "opportunity",
+      action: "update",
+      before: { company_name: "Northwind Pay", hiring_manager_role: "CEO" },
+      after: { company_name: "Northwind Pay", hiring_manager_role: "Founder and CEO" },
+    });
+    expect(describeEntry(corrected)).toBe(
+      "Set the hiring manager at Northwind Pay to Founder and CEO",
+    );
+    const moved = entry({
+      entity: "opportunity",
+      action: "update",
+      before: { company_name: "Gridspring", stage: "open" },
+      after: { company_name: "Gridspring", stage: "won" },
+    });
+    expect(describeEntry(moved)).toBe("Moved the opportunity at Gridspring from open to won");
+  });
+});
+
+describe("contact entries", () => {
+  it("say what happened without naming anyone", () => {
+    const found = entry({
+      entity: "opportunity",
+      action: "find_contact",
+      after: { company_name: "Brightvault", found: 1 },
+    });
+    expect(describeEntry(found)).toBe("Looked for the hiring manager at Brightvault: found 1 person");
+    const removed = entry({ entity: "contact", action: "delete", before: { job_title: "CEO" } });
+    expect(describeEntry(removed)).toBe("Removed a contact (CEO)");
+  });
+});

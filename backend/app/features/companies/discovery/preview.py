@@ -27,6 +27,7 @@ from app.features.companies.discovery.preview_schemas import (
 )
 from app.features.companies.domains import domain_from_url
 from app.features.demo.limits import UNAVAILABLE, demo_refuses
+from app.features.demo.server import require_run_server
 from app.features.projects.routes import load_editable
 from app.features.projects.schemas import ProjectCriteria
 from app.features.spend import queries as spend
@@ -126,6 +127,7 @@ async def call_preview(
 async def preview_discovery(
     project_id: UUID, user: User, conn: Conn
 ) -> DiscoveryPreviewOut:
+    require_run_server(user)
     if demo_refuses("discovery"):
         raise HTTPException(status.HTTP_409_CONFLICT, UNAVAILABLE)
     project, _ = await load_editable(conn, user, project_id)

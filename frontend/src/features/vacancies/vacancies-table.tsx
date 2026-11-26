@@ -32,11 +32,42 @@ import {
   type ProjectVacancy,
   type ReviewStatus,
 } from "@/features/vacancies/api";
+import { PursueButton } from "@/features/opportunities/pursue-button";
 import { SignalsList } from "@/features/signals/signals-list";
 import { CorrectVacancyDialog } from "@/features/vacancies/correct-vacancy-dialog";
 import { siteOf, sourceLabel } from "@/features/vacancies/format";
 import { VacancyTimeline } from "@/features/vacancies/vacancy-timeline";
+import { formatDate } from "@/lib/dates";
 import { ExternalLink, safeHref } from "@/lib/links";
+
+function OverallReasons({ vacancy }: { vacancy: ProjectVacancy }) {
+  // The overall is the model's own judgement, not an average of the parts,
+  // so its reasons sit under the number they explain.
+  if (vacancy.score_reasons.length === 0) return null;
+  return (
+    <div className="flex flex-col gap-1">
+      <h4 className="font-medium">Why {vacancy.relevance_score} overall</h4>
+      <ul className="flex flex-col gap-1.5">
+        {vacancy.score_reasons.map((item, index) => {
+          const href = safeHref(item.evidence_url);
+          return (
+            <li key={index}>
+              {item.reason}
+              {href && (
+                <>
+                  {" "}
+                  <span className="text-muted-foreground">
+                    (<ExternalLink href={href}>source</ExternalLink>)
+                  </span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
 
 function Dimensions({ vacancy }: { vacancy: ProjectVacancy }) {
   // Empty for manual roles and roles not yet rescored since the parts were added.
@@ -78,25 +109,8 @@ function Details({ vacancy }: { vacancy: ProjectVacancy }) {
       {vacancy.description_extract && (
         <p className="text-muted-foreground">{vacancy.description_extract}</p>
       )}
+      <OverallReasons vacancy={vacancy} />
       <Dimensions vacancy={vacancy} />
-      <ul className="flex flex-col gap-1.5">
-        {vacancy.score_reasons.map((item, index) => {
-          const href = safeHref(item.evidence_url);
-          return (
-            <li key={index}>
-              {item.reason}
-              {href && (
-                <>
-                  {" "}
-                  <span className="text-muted-foreground">
-                    (<ExternalLink href={href}>source</ExternalLink>)
-                  </span>
-                </>
-              )}
-            </li>
-          );
-        })}
-      </ul>
       {(vacancy.signals ?? []).length > 0 && (
         <div className="flex flex-col gap-1">
           <h4 className="font-medium">Hiring signals</h4>
@@ -122,7 +136,8 @@ function Row({ projectId, vacancy }: { projectId: string; vacancy: ProjectVacanc
     <Fragment>
       <TableRow>
         <TableCell className="whitespace-normal">
-          <div className="font-medium">
+          {/* A minimum width here, since tables ignore it on the header. */}
+          <div className="min-w-52 font-medium">
             {href ? <ExternalLink href={href}>{vacancy.title}</ExternalLink> : vacancy.title}
           </div>
           {(vacancy.status !== "verified_live" ||
@@ -156,9 +171,9 @@ function Row({ projectId, vacancy }: { projectId: string; vacancy: ProjectVacanc
         <TableCell>
           <ScoreBadge score={vacancy.relevance_score} />
         </TableCell>
-        <TableCell>{new Date(vacancy.first_seen_at).toLocaleDateString()}</TableCell>
+        <TableCell>{formatDate(vacancy.first_seen_at)}</TableCell>
         <TableCell>
-          {vacancy.closes_at ? new Date(vacancy.closes_at).toLocaleDateString() : "-"}
+          {vacancy.closes_at ? formatDate(vacancy.closes_at) : "-"}
         </TableCell>
         <TableCell>
           <Select
@@ -189,10 +204,13 @@ function Row({ projectId, vacancy }: { projectId: string; vacancy: ProjectVacanc
             onCheckedChange={(checked) => save({ own_role: checked === true })}
           />
         </TableCell>
-        <TableCell className="text-right">
-          <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? "Hide" : "Details"}
-          </Button>
+        <TableCell>
+          <div className="flex items-center justify-end gap-2">
+            <PursueButton projectId={projectId} vacancyId={vacancy.id} />
+            <Button variant="ghost" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {open ? "Hide" : "Details"}
+            </Button>
+          </div>
         </TableCell>
       </TableRow>
       {open && (
@@ -215,18 +233,21 @@ export function VacanciesTable({
 }) {
   return (
     // Fixed widths, so expanding a row's details never moves the controls.
+    // They total about 850px, leaving the role column (min-w-52, 208px) its
+    // room inside the page's ~1100px content width; past that, titles spill
+    // into Location (25 Nov review, finding 4).
     <Table className="table-fixed">
       <TableHeader>
         <TableRow>
           <TableHead>Role</TableHead>
-          <TableHead className="w-36">Location</TableHead>
+          <TableHead className="w-32">Location</TableHead>
           <TableHead className="w-24">Seniority</TableHead>
-          <TableHead className="w-24">Relevance</TableHead>
-          <TableHead className="w-28">First seen</TableHead>
-          <TableHead className="w-28">Closes</TableHead>
-          <TableHead className="w-36">Review</TableHead>
-          <TableHead className="w-28">Our role</TableHead>
-          <TableHead className="w-24" />
+          <TableHead className="w-20">Relevance</TableHead>
+          <TableHead className="w-24">First seen</TableHead>
+          <TableHead className="w-24">Closes</TableHead>
+          <TableHead className="w-32">Review</TableHead>
+          <TableHead className="w-20">Our role</TableHead>
+          <TableHead className="w-36" />
         </TableRow>
       </TableHeader>
       <TableBody>

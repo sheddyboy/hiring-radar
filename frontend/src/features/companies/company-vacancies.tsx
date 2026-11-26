@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/table";
 import { useCompanyVacancies, type Vacancy } from "@/features/companies/api";
 import { SEARCH_SOURCE, VACANCY_STATUS_LABELS } from "@/features/vacancies/api";
+import { formatDate } from "@/lib/dates";
 import { ExternalLink, safeHref } from "@/lib/links";
 
 const FILTERS = {
@@ -31,7 +32,7 @@ const FILTERS = {
 };
 
 function day(value: string | null): string {
-  return value ? new Date(value).toLocaleDateString() : "-";
+  return value ? formatDate(value) : "-";
 }
 
 // The role's score for the project. "Hidden" marks a role the project's

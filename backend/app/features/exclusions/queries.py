@@ -92,3 +92,27 @@ async def find_excluded(
         else:
             found_names.add(value.lower())
     return found_domains, found_names
+
+
+async def blocking_exclusion(
+    conn: AsyncConnection,
+    org_id: UUID,
+    domain: str,
+    name: str,
+    categories: tuple[str, ...],
+) -> str | None:
+    # The category of an exclusion in `categories` matching the company by
+    # domain (canonical) or name, else None. Used to stop contact lookups and
+    # outreach at do-not-contact and restricted companies.
+    stmt = select(exclusions.c.category).where(
+        exclusions.c.org_id == org_id,
+        exclusions.c.category.in_(categories),
+        or_(
+            and_(exclusions.c.kind == "domain", exclusions.c.value == domain),
+            and_(
+                exclusions.c.kind == "company",
+                func.lower(exclusions.c.value) == name.lower(),
+            ),
+        ),
+    )
+    return (await conn.execute(stmt.limit(1))).scalar_one_or_none()

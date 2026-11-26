@@ -52,7 +52,7 @@ def world(monkeypatch: pytest.MonkeyPatch) -> World:
     w = World()
     monkeypatch.setattr(get_settings(), "search_roles_enabled", True)
 
-    async def find(company, anchors, now, budget=None):
+    async def find(company, anchors, now, budget=None, target_roles=None):
         w.anchors.append(anchors)
         return w.found
 

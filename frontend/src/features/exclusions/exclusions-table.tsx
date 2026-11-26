@@ -18,6 +18,7 @@ import {
   useRemoveExclusion,
   type Exclusion,
 } from "@/features/exclusions/api";
+import { formatDate } from "@/lib/dates";
 
 // Two clicks to delete, without a browser confirm(): removing an exclusion can
 // put an existing client back into discovery.
@@ -84,7 +85,7 @@ export function ExclusionsTable({
             <TableCell className="whitespace-normal text-muted-foreground">
               {exclusion.reason ?? "-"}
             </TableCell>
-            <TableCell>{new Date(exclusion.created_at).toLocaleDateString()}</TableCell>
+            <TableCell>{formatDate(exclusion.created_at)}</TableCell>
             {canDelete && (
               <TableCell className="text-right">
                 <DeleteButton exclusion={exclusion} />

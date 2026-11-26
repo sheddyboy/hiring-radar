@@ -12,6 +12,25 @@ class Settings(BaseSettings):
     # "replay" answers every outbound HTTP and LLM call from the demo dataset
     # (features/demo/replay_*.py): no network, no keys, no cost.
     demo_mode: Literal["off", "replay"] = "off"
+    # In replay, send the LLM nodes in demo/limits.LIVE_LLM_NODES to OpenAI for
+    # real (fictional data, needs OPENAI_API_KEY); HTTP and other nodes replay.
+    demo_live_llm: bool = False
+    # In replay, how often a run polls a replayed Exa search (slice 27c). Each
+    # poll moves it on, so this sets how fast "found N" grows on screen.
+    demo_poll_seconds: float = 2.0
+    # Person-level features (contacts). Work only when this is on AND the org
+    # is a demo org, so a real org never stores a person (slice 29).
+    people_features_enabled: bool = False
+    # Where contacts come from; "fake" serves fictional people on .example
+    # domains only.
+    contact_provider: Literal["fake"] = "fake"
+    # Outreach email (slice 32). integrations/mail.py only ever connects to
+    # this machine and only sends to .example addresses, whatever these say;
+    # locally that is Mailpit (SMTP 1025, inbox http://localhost:8025).
+    smtp_host: str = "localhost"
+    smtp_port: int = 1025
+    smtp_timeout_seconds: float = 10.0
+    outreach_from: str = "outreach@hiringradar.example"
     log_level: str = "INFO"
     # App connection: asyncpg via the Supabase pooler.
     database_url: str
@@ -33,6 +52,10 @@ class Settings(BaseSettings):
     # search calls. Runs people start, and the Activity page's schedule check,
     # still work. The UI shows that schedules are off.
     schedules_enabled: bool = True
+    # How often each worker applies the follow-up stop rules to open tasks
+    # (tasks/stops.sweep); 0 is off. No external calls, so it runs even when
+    # schedules are off.
+    stop_check_seconds: float = 60.0
     sse_poll_seconds: float = 1.0
 
     # OpenAI. Keys are optional so the API runs without them; integrations fail
@@ -117,6 +140,10 @@ class Settings(BaseSettings):
     search_roles_recheck_hours: int = 24
     search_roles_results: int = 10
     search_role_fresh_days: int = 30
+    # Search results dated before this are dropped; undated ones are kept as
+    # unverified, since a company's own job page is often undated (Sunsave's
+    # Finance Director on Welcome to the Jungle, 25 Nov review).
+    search_role_max_age_days: int = 60
     search_role_close_days: int = 14
 
     # Vacancy refresh. Scoring stops at the call cap; the rest wait for a later

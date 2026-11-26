@@ -21,6 +21,7 @@ import {
   type StatusFilter,
   type VacancySummary,
 } from "@/features/vacancies/api";
+import { hiddenNote } from "@/features/vacancies/format";
 import { VacanciesTable } from "@/features/vacancies/vacancies-table";
 
 const REVIEW_FILTERS = { all: "Any review status", ...REVIEW_LABELS };
@@ -71,11 +72,8 @@ function roles(n: number): string {
 // What the open-roles view leaves out, so a short or empty list explains itself.
 function hiddenNotes(summary: VacancySummary, lowScores: boolean): string[] {
   const notes = [];
-  if (!lowScores && summary.below_threshold > 0) {
-    notes.push(
-      `${roles(summary.below_threshold)} scored below ${summary.min_score} are hidden. Tick “Include low scores” to see them.`,
-    );
-  }
+  const hidden = lowScores ? null : hiddenNote(summary);
+  if (hidden) notes.push(hidden);
   if (summary.awaiting_score > 0) {
     notes.push(`${roles(summary.awaiting_score)} will be scored on the next vacancy refresh.`);
   }
@@ -83,7 +81,7 @@ function hiddenNotes(summary: VacancySummary, lowScores: boolean): string[] {
 }
 
 function emptyMessage(summary: VacancySummary | undefined, lowScores: boolean): string {
-  if (summary && !lowScores && summary.below_threshold > 0) {
+  if (summary && !lowScores && summary.below_threshold + summary.ruled_out > 0) {
     return "No roles above the relevance threshold.";
   }
   if (summary && summary.awaiting_score > 0) return "No roles scored yet.";
